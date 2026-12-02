@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import { site, lisovskyi, eduard } from '../../lib/site';
 import { categories } from '../../lib/categories';
@@ -13,16 +14,18 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const d = entry.data;
 const cat = categories[d.category];
-const isPhone = d.category === 'smartfony';
-const master = isPhone
-  ? { name: `${eduard.name}, ремонт смартфонів`, phone: eduard.phone, phoneDisplay: eduard.phoneDisplay, href: eduard.path }
-  : { name: `${lisovskyi.master}, ${lisovskyi.name}`, phone: lisovskyi.phone, phoneDisplay: lisovskyi.phoneDisplay, href: lisovskyi.path };
+const masters = {
+  smartfony: { name: `${eduard.name}, ремонт смартфонів`, phone: eduard.phone, phoneDisplay: eduard.phoneDisplay, href: eduard.path },
+  vzuttia: { name: `${lisovskyi.master}, ${lisovskyi.name}`, phone: lisovskyi.phone, phoneDisplay: lisovskyi.phoneDisplay, href: lisovskyi.path },
+  remintsi: { name: `${lisovskyi.master}, ${lisovskyi.name}`, phone: lisovskyi.phone, phoneDisplay: lisovskyi.phoneDisplay, href: lisovskyi.path },
+} as const;
+const master = (masters as Record<string, (typeof masters)[keyof typeof masters]>)[d.category] ?? null;
 
 const url = `${site.url}/porady/${entry.id}/`;
 const all = await getCollection('porady');
 const related = all
-  .filter((e) => e.id !== entry.id && (e.data.category === d.category || (!isPhone && e.data.category !== 'smartfony')))
-  .sort((a, b) => a.data.order - b.data.order)
+  .filter((e) => e.id !== entry.id)
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category))
   .slice(0, 4);
 
 const fmt = (dt: Date) => dt.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -63,106 +66,106 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${d.title} — remont.services`} description={d.description} jsonld={jsonld}>
-  <nav class="wrap crumbs" aria-label="Навігація">
-    <a href="/">Головна</a> / <a href="/porady/">Поради</a> / <span>{cat.label}</span>
-  </nav>
+<Base title={`${d.title} — remont.services`} description={d.description} jsonld={jsonld} call={master ? { phone: master.phone, label: `Зателефонувати: ${master.name}` } : undefined}>
   <article class="wrap art">
-    <header>
-      <p class="eyebrow">{cat.label}</p>
-      <h1>{d.title}</h1>
-      <p class="meta muted">Оновлено <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time> · Редакція remont.services · на основі рекомендацій виробників</p>
-    </header>
+    <nav class="chips crumbs" aria-label="Навігація">
+      <a class="chip" href="/porady/">Поради</a>
+      <a class="chip" href={`/porady/#${d.category}`}><Icon name={cat.icon} size={16} /> {cat.long}</a>
+    </nav>
+    <h1>{d.title}</h1>
+    <p class="meta muted">Оновлено <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time> · Редакція remont.services · за інструкціями виробників</p>
 
-    <aside class="answer" aria-label="Коротка відповідь">
-      <strong>Коротко</strong>
+    <aside class="tile tile--yellow answer" aria-label="Коротка відповідь">
+      <span class="tile__label">Коротко</span>
       <p>{d.answer}</p>
     </aside>
 
     {toc.length > 2 && (
-      <nav class="toc card" aria-label="Зміст">
-        <strong>Зміст</strong>
-        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      <nav class="panel toc" aria-label="Зміст">
+        <h2>Зміст</h2>
+        {toc.map((h, i) => <a class="row" href={`#${h.slug}`}><span class="row__ic">{i + 1}</span><span><strong>{h.text}</strong></span></a>)}
       </nav>
     )}
 
-    <div class="prose"><Content /></div>
+    <div class="panel prose"><Content /></div>
 
     {d.faq.length > 0 && (
-      <section class="faq" aria-labelledby="faq-h">
+      <section class="panel faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Часті питання</h2>
         {d.faq.map((f) => (
-          <details class="card">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
+          <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>
         ))}
       </section>
     )}
 
-    <section class="cta">
-      <div>
-        <h2>Потрібен майстер?</h2>
-        <p>{master.name}. Опишіть проблему телефоном — майстер підкаже, чи варто ремонтувати.</p>
-      </div>
-      <div class="actions">
-        <a class="btn btn--light" href={`tel:${master.phone}`}>{master.phoneDisplay}</a>
-        <a class="btn btn--ghost" href={master.href}>Про майстра →</a>
-      </div>
-    </section>
+    {master ? (
+      <a class="tile tile--wide cta" href={`tel:${master.phone}`}>
+        <span class="tile__label">Потрібен майстер?</span>
+        <span class="dot dot--on" aria-hidden="true"></span>
+        <Icon name="call" size={26} />
+        <span class="tile__value">{master.phoneDisplay}</span>
+        <span class="tile__sub">{master.name} · опишіть проблему телефоном</span>
+      </a>
+    ) : (
+      <a class="tile tile--wide cta-soon" href="/">
+        <span class="tile__label">Майстер у цій темі</span>
+        <span class="dot" aria-hidden="true"></span>
+        <Icon name="wrench" size={26} />
+        <span class="tile__value">Скоро на сайті</span>
+        <span class="tile__sub">Ми підбираємо перевіреного майстра. Поки що — інші сервіси на головній.</span>
+      </a>
+    )}
 
     {d.sources.length > 0 && (
-      <section class="sources" aria-labelledby="src-h">
+      <section class="panel sources" aria-labelledby="src-h">
         <h2 id="src-h">Джерела</h2>
-        <p class="muted small">Ми спираємося на інструкції виробників матеріалів, взуття та техніки. Якщо на вашому виробі є власна інструкція — вона важливіша.</p>
+        <p class="panel__sub">Інструкції виробників і офіційні рекомендації. Якщо у вашого виробу є власна інструкція — вона важливіша.</p>
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
     )}
 
     {related.length > 0 && (
-      <section class="related">
-        <h2>Читайте також</h2>
-        <ul class="grid grid--2">
-          {related.map((r) => (
-            <li class="card"><a href={`/porady/${r.id}/`}>{r.data.title}</a><p class="muted small">{r.data.description}</p></li>
-          ))}
-        </ul>
+      <section class="panel" aria-labelledby="rel-h">
+        <h2 id="rel-h">Читайте також</h2>
+        {related.map((r) => (
+          <a class="row" href={`/porady/${r.id}/`}>
+            <span class="row__ic"><Icon name={categories[r.data.category].icon} size={20} /></span>
+            <span><strong>{r.data.title}</strong><span>{categories[r.data.category].long}</span></span>
+            <span class="row__go"><Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
       </section>
     )}
   </article>
 </Base>
 
 <style>
-  .crumbs { font-size: 14px; color: var(--muted); padding-top: 16px; }
-  .crumbs a { color: var(--muted); }
-  .art { max-width: 780px; padding-top: 24px; padding-bottom: 64px; }
-  .art h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
-  .meta { font-size: 14px; }
-  .answer { background: #fff3ec; border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
-  .answer p { margin: 6px 0 0; font-size: 1.08rem; }
-  .toc { margin: 24px 0; }
-  .toc ol { margin: 8px 0 0; padding-left: 20px; }
-  .toc a { color: var(--ink); }
-  .prose :global(h2) { margin-top: 2em; font-size: 1.6rem; }
-  .prose :global(h3) { margin-top: 1.5em; font-size: 1.2rem; }
-  .prose :global(li) { margin: 4px 0; }
-  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; margin: 16px 0; display: block; overflow-x: auto; }
-  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-  .prose :global(th) { background: var(--soft); }
-  .prose :global(blockquote) { margin: 16px 0; padding: 12px 16px; background: var(--soft); border-radius: 12px; }
-  .prose :global(blockquote p) { margin: 0; }
-  .faq { display: grid; gap: 12px; margin-top: 40px; }
-  .faq summary { font-weight: 600; cursor: pointer; }
-  .faq p { margin: 10px 0 0; color: var(--muted); }
-  .cta { background: var(--ink); color: #fff; border-radius: 24px; padding: 32px 28px; margin: 48px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
-  .cta h2 { margin: 0 0 6px; font-size: 1.5rem; }
-  .cta p { margin: 0; color: #d9d1c8; max-width: 32em; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
-  .btn--ghost { border-color: #fff; color: #fff; }
-  .sources ol { font-size: 15px; padding-left: 20px; }
-  .small { font-size: 14px; }
-  .related ul { list-style: none; padding: 0; }
-  .related a { font-weight: 600; color: var(--ink); }
-  .related p { margin: 6px 0 0; }
+  .art { padding-top: 20px; }
+  .crumbs { margin-bottom: 18px; }
+  .crumbs .chip { color: var(--ink); }
+  .art h1 { font-size: clamp(2rem, 6.4vw, 3rem); }
+  .meta { font-size: 13px; margin-bottom: 16px; }
+  .answer { min-height: 0; margin-bottom: 8px; }
+  .answer p { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--yellow-ink); }
+  .toc .row__ic { font-weight: 700; font-size: 14px; }
+  .prose { font-size: 17px; line-height: 1.6; }
+  .prose :global(h2) { margin-top: 1.6em; font-size: 1.45rem; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { margin-top: 1.3em; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; }
+  .prose :global(li) { margin: 5px 0; }
+  .prose :global(a) { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .prose :global(table) { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; margin: 14px 0; display: block; overflow-x: auto; border-radius: 16px; background: var(--soft); }
+  .prose :global(th), .prose :global(td) { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #e6e6e6; }
+  .prose :global(th) { font-weight: 600; }
+  .prose :global(tr:last-child td) { border-bottom: 0; }
+  .prose :global(blockquote) { margin: 14px 0; padding: 12px 16px; background: var(--soft); border-radius: 16px; }
+  .faq .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
+  .cta, .cta-soon { margin-bottom: 8px; }
+  .sources ol { padding-left: 20px; font-size: 14px; margin: 0; }
+  .sources li { margin: 6px 0; }
 </style>

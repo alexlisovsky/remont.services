@@ -1,15 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../lib/site';
-import { categories, type CategoryKey } from '../../lib/categories';
+import { categories, categoryKeys } from '../../lib/categories';
 
 const all = (await getCollection('porady')).sort((a, b) => a.data.order - b.data.order);
-const groups = (Object.keys(categories) as CategoryKey[]).map((k) => ({
-  key: k,
-  label: categories[k].label,
-  items: all.filter((e) => e.data.category === k),
-})).filter((g) => g.items.length);
+const groups = categoryKeys
+  .map((k) => ({ key: k, cat: categories[k], items: all.filter((e) => e.data.category === k) }))
+  .filter((g) => g.items.length);
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -21,33 +20,34 @@ const jsonld = {
 };
 ---
 <Base
-  title="Поради з догляду за взуттям, ремінцями та смартфонами — remont.services"
-  description="Перевірені інструкції: як доглядати за шкірою й замшею, сушити взуття, прибрати сіль, зберігати ремінець годинника, що робити, якщо телефон упав у воду."
+  title="Поради з ремонту і догляду: взуття, смартфони, ПК, генератори, батареї — remont.services"
+  description="Інструкції на основі рекомендацій виробників: догляд за взуттям і ремінцями, смартфони і планшети, ПК, генератори, сонячні панелі, інвертори, зарядні станції."
   jsonld={jsonld}
 >
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Поради</p>
-      <h1>Як продовжити життя речам</h1>
-      <p class="lead">Короткі й практичні інструкції на основі рекомендацій виробників. Якщо річ уже пошкоджена — у кожній статті є контакт майстра.</p>
+  <div class="wrap">
+    <h1 class="hello"><span class="grey">Поради,</span>як продовжити життя речам</h1>
+    <nav class="chips" aria-label="Теми">
       {groups.map((g) => (
-        <section class="group" id={g.key}>
-          <h2>{g.label}</h2>
-          <ul class="grid grid--2">
-            {g.items.map((e) => (
-              <li class="card"><a href={`/porady/${e.id}/`}>{e.data.title}</a><p class="muted">{e.data.description}</p></li>
-            ))}
-          </ul>
-        </section>
+        <a class="chip" href={`#${g.key}`}><Icon name={g.cat.icon} size={16} /> {g.cat.label}</a>
       ))}
-    </div>
-  </section>
+    </nav>
+    {groups.map((g) => (
+      <section class="panel" id={g.key} aria-labelledby={`h-${g.key}`}>
+        <h2 id={`h-${g.key}`}><Icon name={g.cat.icon} /> {g.cat.long}</h2>
+        <p class="panel__sub">{g.items.length} {g.items.length === 1 ? 'стаття' : g.items.length < 5 ? 'статті' : 'статей'}{g.cat.service && <> · майстер: <a href={g.cat.service.href}>{g.cat.service.name}</a></>}</p>
+        {g.items.map((e) => (
+          <a class="row" href={`/porady/${e.id}/`}>
+            <span><strong>{e.data.title}</strong><span>{e.data.description}</span></span>
+            <span class="row__go"><Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </section>
+    ))}
+  </div>
 </Base>
 
 <style>
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
-  .group { margin-top: 40px; }
-  ul { list-style: none; padding: 0; }
-  li a { font-weight: 600; color: var(--ink); font-size: 1.1rem; }
-  li p { margin: 6px 0 0; font-size: 15px; }
+  .panel { scroll-margin-top: 16px; }
+  .panel__sub a { color: var(--ink); }
+  .chips .chip { color: var(--ink); }
 </style>
