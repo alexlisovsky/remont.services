@@ -1,51 +1,81 @@
 ---
+// Хаб усіх порад: Розділ → Тема → до 4 статей + посилання на хаб теми.
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { getCollection } from 'astro:content';
-import { site } from '../../lib/site';
-import { categories, categoryKeys } from '../../lib/categories';
+import Crumbs from '../../components/Crumbs.astro';
+import { categories, sections, categoriesIn } from '../../lib/categories';
+import { paths, abs, breadcrumbLd } from '../../lib/paths';
+import { getArticles, inCategory } from '../../lib/articles';
 
-const all = (await getCollection('porady')).sort((a, b) => a.data.order - b.data.order);
-const groups = categoryKeys
-  .map((k) => ({ key: k, cat: categories[k], items: all.filter((e) => e.data.category === k) }))
-  .filter((g) => g.items.length);
-
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Поради з догляду та ремонту',
-  url: site.url + '/porady/',
-  inLanguage: 'uk',
-  hasPart: all.map((e) => ({ '@type': 'Article', headline: e.data.title, url: `${site.url}/porady/${e.id}/` })),
-};
+const PER = 4;
+const all = await getArticles();
+const groups = await Promise.all(sections.map(async (sec) => ({
+  sec,
+  cats: (await Promise.all(categoriesIn(sec.key).map(async (k) => ({ k, items: await inCategory(k) })))).filter((c) => c.items.length),
+})));
+const crumbs = [{ name: 'Головна', href: paths.home }, { name: 'Поради', href: paths.porady }];
+const n = (x: number) => (x === 1 ? 'стаття' : x < 5 ? 'статті' : 'статей');
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Поради з догляду та ремонту',
+    url: abs(paths.porady),
+    inLanguage: 'uk',
+    hasPart: groups.flatMap((g) => g.cats.map((c) => ({ '@type': 'CollectionPage', name: categories[c.k].long, url: abs(paths.poradyCat(c.k)) }))),
+  },
+  breadcrumbLd(crumbs),
+];
 ---
 <Base
-  title="Поради з ремонту і догляду: взуття, смартфони, ПК, генератори, батареї — remont.services"
-  description="Інструкції на основі рекомендацій виробників: догляд за взуттям і ремінцями, смартфони і планшети, ПК, генератори, сонячні панелі, інвертори, зарядні станції."
+  title="Поради з ремонту і догляду: взуття, смартфони, ПК, генератори, акумулятори — remont.services"
+  description={`${all.length} інструкцій на основі рекомендацій виробників: догляд за взуттям і ремінцями, смартфони і ноутбуки, генератори, сонячні панелі, інвертори, акумулятори.`}
   jsonld={jsonld}
 >
   <div class="wrap">
+    <Crumbs items={crumbs} />
     <h1 class="hello"><span class="grey">Поради,</span>як продовжити життя речам</h1>
-    <nav class="chips" aria-label="Теми">
+    <nav class="toc" aria-label="Теми">
       {groups.map((g) => (
-        <a class="chip" href={`#${g.key}`}><Icon name={g.cat.icon} size={16} /> {g.cat.label}</a>
+        <div class="toc__sec">
+          <a class="toc__h" href={`#${g.sec.key}`}>{g.sec.label}</a>
+          <ul class="chips">
+            {g.cats.map((c) => <li><a class="chip" href={paths.poradyCat(c.k)}><Icon name={categories[c.k].icon} size={16} /> {categories[c.k].label} <span class="muted">{c.items.length}</span></a></li>)}
+          </ul>
+        </div>
       ))}
     </nav>
+
     {groups.map((g) => (
-      <section class="panel" id={g.key} aria-labelledby={`h-${g.key}`}>
-        <h2 id={`h-${g.key}`}><Icon name={g.cat.icon} /> {g.cat.long}</h2>
-        <p class="panel__sub">{g.items.length} {g.items.length === 1 ? 'стаття' : g.items.length < 5 ? 'статті' : 'статей'}{g.cat.service && <> · майстер: <a href={g.cat.service.href}>{g.cat.service.name}</a></>}</p>
-        <div class="cards">
-          {g.items.map((e, i) => <ArticleCard entry={e} showCat={false} eager={i < 2 && g === groups[0]} />)}
-        </div>
+      <section class="sec" id={g.sec.key} aria-labelledby={`h-${g.sec.key}`}>
+        <h2 id={`h-${g.sec.key}`} class="sec__h">{g.sec.label}</h2>
+        <p class="sec__lead">{g.sec.lead}</p>
+        {g.cats.map((c) => (
+          <section class="panel" aria-labelledby={`h-${c.k}`}>
+            <h3 id={`h-${c.k}`} class="cat__h"><Icon name={categories[c.k].icon} /> <a href={paths.poradyCat(c.k)}>{categories[c.k].long}</a></h3>
+            <p class="panel__sub">{c.items.length} {n(c.items.length)}</p>
+            <div class="cards">
+              {c.items.slice(0, PER).map((e) => <ArticleCard entry={e} showCat={false} />)}
+            </div>
+            <p class="more"><a class="btn" href={paths.poradyCat(c.k)}>{c.items.length > PER ? `Усі ${c.items.length} ${n(c.items.length)}` : 'Відкрити тему'} <Icon name="arrow" size={16} /></a></p>
+          </section>
+        ))}
       </section>
     ))}
   </div>
 </Base>
 
 <style>
-  .panel { scroll-margin-top: 16px; }
-  .panel__sub a { color: var(--ink); }
-  .chips .chip { color: var(--ink); }
+  .toc { display: grid; gap: 10px; margin-bottom: 18px; }
+  .toc__h { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .toc .chips { margin: 6px 0 0; }
+  .toc .chip { color: var(--ink); }
+  .sec { scroll-margin-top: 16px; margin-top: 22px; }
+  .sec__h { font-size: clamp(1.6rem, 4.5vw, 2.1rem); letter-spacing: -.04em; margin: 0 4px 2px; }
+  .sec__lead { color: var(--muted); font-size: 14px; margin: 0 4px 10px; }
+  .cat__h { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; letter-spacing: -.02em; }
+  .cat__h a { text-decoration: none; }
+  .more { margin: 14px 0 0; }
+  .more .btn { width: 100%; background: var(--soft); }
 </style>
