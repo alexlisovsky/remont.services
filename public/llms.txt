@@ -1,12 +1,33 @@
 # remont.services
 
-> Каталог перевірених майстрів з ремонту речей у Києві. Ремонт замість викидання: реальні роботи, прямий контакт майстра, ціна після огляду.
+> Каталог перевірених майстрів з ремонту речей у Києві та довідник з догляду за речами. Реальні роботи, прямий контакт майстра, ціна після огляду. Поради базуються на інструкціях виробників (Saphir, Red Wing, GORE-TEX, HIRSCH, Apple, Samsung та ін.) з посиланнями на джерела.
 
-## Розділи
+## Майстри
 
-- [Ремонт взуття та шкіряних ремінців](https://remont.services/remont-vzuttia-ta-remeniv/): Творча майстерня Лісовського (Київ, майстер Олег Лісовський, ФОП Лісовський Олег Михайлович). Ремонт взуття будь-якої складності; виготовлення та реставрація ремінців для наручних годинників, зокрема зі шкіри крокодила та пітона. Телефон +38 096 756 0217, email oleg.lisovsky@gmail.com.
+- [Ремонт взуття та шкіряних ремінців](https://remont.services/remont-vzuttia-ta-remeniv/): Творча майстерня Лісовського (майстер Олег Лісовський, ФОП Лісовський Олег Михайлович). Київ, вул. Петра Нестерова, 3. Пн–Пт 11:00–19:00, Сб 11:00–17:00, Нд вихідний. Тел. +38 096 756 0217. Ремонт взуття будь-якої складності, набійки, підошви, профілактика, заміна замків, ремонт кросівок, реставрація шкіри, ремінці для годинників з крокодила і пітона. Рейтинг 5,0 (26 відгуків) на Google Maps.
+- [Ремонт смартфонів](https://remont.services/remont-smartfoniv/): рекомендований майстер Едуард, тел. +38 093 330 99 44. Складна пайка (мікропайка) плат, телефони, що не вмикаються, ремонт після води, відновлення даних, батареї.
+
+## Поради
+
+- [Усі поради](https://remont.services/porady/)
+- [Як доглядати за шкіряним взуттям](https://remont.services/porady/yak-dohliadaty-za-shkirianym-vzuttiam/)
+- [Як почистити замшеве і нубукове взуття](https://remont.services/porady/yak-chystyty-zamshu-i-nubuk/)
+- [Як правильно висушити мокре взуття](https://remont.services/porady/yak-vysushyty-mokre-vzuttia/)
+- [Як прибрати сіль і реагенти з взуття](https://remont.services/porady/yak-prybraty-sil-z-vzuttia/)
+- [Як розтягнути тісне взуття](https://remont.services/porady/yak-roztiahnuty-vzuttia/)
+- [Коли міняти набійки](https://remont.services/porady/koly-minyaty-nabiiky/)
+- [Як зберігати взуття між сезонами](https://remont.services/porady/yak-zberihaty-vzuttia-mizh-sezonamy/)
+- [Догляд за взуттям GORE-TEX](https://remont.services/porady/dohliad-za-vzuttiam-gore-tex/)
+- [Ремонтувати чи купити нове взуття](https://remont.services/porady/remont-chy-nove-vzuttia/)
+- [Догляд за шкіряним ремінцем годинника](https://remont.services/porady/dohliad-za-shkirianym-remintsem-hodynnyka/)
+- [Ремінці з крокодила і пітона](https://remont.services/porady/remintsi-z-krokodyla-i-pitona/)
+- [Телефон впав у воду: що робити](https://remont.services/porady/telefon-vpav-u-vodu/)
+- [Як продовжити життя батареї смартфона](https://remont.services/porady/yak-prodovzhyty-zhyttia-batarei-smartfona/)
+- [Здулася батарея телефона](https://remont.services/porady/zdutyi-akumuliator-telefona/)
+- [Відновлення даних з телефона, який не вмикається](https://remont.services/porady/vidnovlennia-danykh-z-telefona/)
 
 ## Джерела
 
-- [Сторінка майстерні у Facebook](https://www.facebook.com/MasterLisovskiy/)
+- [Майстерня Лісовського у Facebook](https://www.facebook.com/MasterLisovskiy/)
+- [Майстерня Лісовського на Google Maps](https://maps.app.goo.gl/cYXpUfrpyYrGmze4A)
 - [Реєстрові дані на YouControl](https://youcontrol.com.ua/catalog/fop_details/8415743/)
