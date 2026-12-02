@@ -1,0 +1,90 @@
+---
+import { site } from '../lib/site';
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  jsonld?: object | object[];
+}
+const { title, description, ogImage, jsonld } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = ogImage ? new URL(ogImage, site.url).href : undefined;
+---
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {Astro.url.pathname.startsWith("/404") && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#1f1a17" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={site.locale} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  {og && <meta property="og:image" content={og} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <a class="skip" href="#main">До змісту</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="logo" href="/" aria-label="remont.services — на головну">remont<span>.services</span></a>
+      <nav aria-label="Розділи">
+        <a href="/remont-vzuttia-ta-remeniv/">Взуття та ремінці</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>© {new Date().getFullYear()} remont.services · Київ</p>
+      <p class="muted">Каталог перевірених майстрів. Ціну й терміни майстер називає після огляду речі.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #faf7f2; --card: #fff; --ink: #1f1a17; --muted: #6b625b;
+    --accent: #a4472b; --accent-ink: #fff; --line: #e8e1d8; --soft: #f1ebe2;
+    --r: 18px; --max: 1120px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: 17px; line-height: 1.6; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  .muted { color: var(--muted); }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 9; }
+  .top { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+  .top__in { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 16px; }
+  .logo { font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .top nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .top nav a:hover { color: var(--accent); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); background: transparent; }
+  .btn--main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:hover { filter: brightness(1.08); }
+  .section { padding: 56px 0; }
+  .eyebrow { text-transform: uppercase; font-size: 13px; letter-spacing: .08em; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+  .grid { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .grid--2 { grid-template-columns: 1fr 1fr; } .grid--3 { grid-template-columns: repeat(3, 1fr); } }
+  .foot { border-top: 1px solid var(--line); padding: 32px 0; font-size: 15px; }
+  .foot p { margin: 4px 0; }
+</style>
