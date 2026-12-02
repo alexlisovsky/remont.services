@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import MasterCard from '../../components/MasterCard.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { masters } from '../../lib/masters';
+import { categories, categoryKeys } from '../../lib/categories';
+import { hasMaster } from '../../lib/masters';
+import { paths, abs, breadcrumbLd } from '../../lib/paths';
+
+const crumbs = [{ name: 'Головна', href: paths.home }, { name: 'Майстри', href: paths.maistry }];
+const soon = categoryKeys.filter((k) => !hasMaster(k));
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Майстри remont.services',
+    itemListElement: masters.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(paths.master(m.slug)), name: m.name })),
+  },
+  breadcrumbLd(crumbs),
+];
+---
+<Base title="Перевірені майстри з ремонту — remont.services" description={`Майстри з ремонту: ${masters.map((m) => `${m.name} (${m.categories.map((c) => categories[c].label.toLowerCase()).join(', ')})`).join('; ')}. Контакти напряму, відгуки, послуги.`} jsonld={jsonld}>
+  <div class="wrap">
+    <Crumbs items={crumbs} />
+    <h1 class="hello"><span class="grey">Майстри,</span>яким ми довіряємо</h1>
+    <section class="panel" aria-labelledby="m-h">
+      <h2 id="m-h" class="sr">Майстри</h2>
+      {masters.map((m) => <MasterCard master={m} />)}
+    </section>
+    <section class="panel" aria-labelledby="s-h">
+      <h2 id="s-h"><Icon name="wrench" /> Шукаємо майстрів</h2>
+      <p class="panel__sub">у цих темах поки є лише поради</p>
+      {soon.map((k) => (
+        <a class="row" href={paths.poradyCat(k)}>
+          <span class="row__ic"><Icon name={categories[k].icon} size={18} /></span>
+          <span><strong>{categories[k].repair}</strong><span>{categories[k].blurb}</span></span>
+          <span class="row__go"><Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
+    </section>
+  </div>
+</Base>
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

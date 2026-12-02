@@ -1,0 +1,204 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { servicesOf } from '../../lib/services';
+import { inCategory } from '../../lib/articles';
+import { paths } from '../../lib/paths';
+import ProfileHeader from '../../components/ProfileHeader.astro';
+import { photoFor } from '../../lib/unsplash';
+import { site, eduard as e } from '../../lib/site';
+
+const path = e.path;
+const cover = photoFor('vidnovlennia-danykh-z-telefona', 1400, 0.33)!;
+const articles = await inCategory('smartfony');
+
+const services = servicesOf('eduard');
+
+const faq = [
+  {
+    q: 'Що таке складна пайка (мікропайка) телефона?',
+    a: 'Це ремонт материнської плати на рівні окремих компонентів під мікроскопом: заміна мікросхем, конденсаторів, відновлення доріжок. Вона потрібна, коли телефон не вмикається, не заряджається чи пошкоджений водою, а заміна модуля не допомагає.',
+  },
+  {
+    q: 'Чи можна відновити дані з телефона, що не вмикається?',
+    a: 'Часто так: плату ремонтують до стану, коли телефон завантажується, і копіюють дані. У сучасних смартфонах пам\'ять зашифрована і прив\'язана до процесора, тому без ремонту рідної плати і без вашого пароля дані не прочитати.',
+  },
+  {
+    q: 'Скільки коштує ремонт плати?',
+    a: 'Залежить від моделі та несправності, тому ціну майстер називає після діагностики. Зателефонуйте й опишіть, що сталося, — це допоможе оцінити задачу заздалегідь.',
+  },
+  {
+    q: 'Телефон упав у воду — коли нести в ремонт?',
+    a: 'Якнайшвидше, особливо після солоної води, кави чи соку. Корозія плати розвивається навіть тоді, коли телефон іще працює. До сервісу — не заряджати і не класти в рис.',
+  },
+  {
+    q: 'Як передати телефон у ремонт?',
+    a: `Майстер Едуард працює через Нову Пошту: спершу зателефонуйте (${e.phoneDisplay}), опишіть проблему, і він підкаже, як надіслати телефон. Після ремонту телефон повертається так само.`,
+  },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': site.url + path + '#service',
+    name: 'Ремонт смартфонів: складна пайка і відновлення',
+    serviceType: 'Ремонт смартфонів, мікропайка плат, відновлення даних',
+    description: 'Складна пайка материнських плат смартфонів, ремонт після води, відновлення телефонів, що не вмикаються, і відновлення даних.',
+    url: site.url + path,
+    provider: {
+      '@type': 'Person',
+      name: e.name,
+      jobTitle: e.title,
+      telephone: e.phone,
+    },
+    areaServed: { '@type': 'Country', name: 'Україна' },
+    availableChannel: { '@type': 'ServiceChannel', name: 'Відправка Новою Поштою', servicePhone: { '@type': 'ContactPoint', telephone: e.phone } },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Роботи',
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Майстри', item: site.url + paths.maistry },
+      { '@type': 'ListItem', position: 3, name: 'Майстер Едуард', item: site.url + path },
+    ],
+  },
+];
+---
+<Base
+  title="Ремонт смартфонів: складна пайка і відновлення — remont.services"
+  description="Мікропайка плат, ремонт телефонів після води і тих, що не вмикаються, відновлення даних. Відправка Новою Поштою. Майстер Едуард, +38 093 330 99 44."
+  jsonld={jsonld}
+  call={{ phone: e.phone, label: 'Зателефонувати майстру Едуарду' }}
+  ogImage={cover.og}
+  wide
+>
+  <div class="layout">
+    <aside class="rail" aria-label="Звʼязатися з майстром">
+      <section class="panel">
+        <h2>Телефон не працює?</h2>
+        <p>Опишіть модель і що сталося. Едуард підкаже, чи є сенс у ремонті, і як надіслати телефон Новою Поштою.</p>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${e.phone}`}><Icon name="call" size={18} /> {e.phoneDisplay}</a>
+        </div>
+      </section>
+      <a class="pill water" href="/porady/smartfony/telefon-vpav-u-vodu/"><span aria-hidden="true">💧</span> Телефон у воді? Не кладіть у рис і не заряджайте</a>
+      <section class="panel">
+        <h2>Інші майстри</h2>
+        <a class="row" href={paths.master('maisternia-lisovskoho')}><span class="row__ic"><Icon name="shoe" size={18} /></span><span><strong>Ремонт взуття</strong><span>Майстерня Лісовського · Київ</span></span></a>
+        <a class="row" href={paths.maistry}><span class="row__ic"><Icon name="user" size={18} /></span><span><strong>Усі майстри</strong><span>за розділами</span></span></a>
+      </section>
+    </aside>
+
+    <div class="col">
+    <ProfileHeader
+      cover={cover.src}
+      coverAlt={cover.alt}
+      coverCredit={{ label: cover.credit, href: cover.profile, site: 'Unsplash', siteHref: cover.page }}
+      avatarIcon="phone"
+      eyebrow="Складна пайка і відновлення смартфонів · вся Україна"
+      name="Майстер Едуард"
+      badges={['Рекомендований майстер', 'Нова Пошта', 'ремонт плати']}
+      actions={[
+        { href: `tel:${e.phone}`, label: 'Зателефонувати', primary: true, icon: 'call' },
+        { href: '#yak', label: 'Як надіслати' },
+      ]}
+      tabs={[
+        { href: '#ohliad', label: 'Огляд' },
+        { href: '#poslugy', label: 'Послуги' },
+        { href: '#dani', label: 'Дані' },
+        { href: '#yak', label: 'Як замовити' },
+        { href: '#porady', label: 'Поради' },
+        { href: '#faq', label: 'Питання' },
+      ]}
+    />
+
+    <section class="panel snap" id="ohliad" aria-labelledby="o-h">
+      <h2 id="o-h">Сервіс коротко</h2>
+      <div class="snap__top">
+        <div class="snap__score">
+          <b>Нова Пошта</b>
+          <span>надішліть телефон з будь-якого міста України</span>
+          <strong>ціна — після діагностики</strong>
+        </div>
+        <div class="snap__person">
+          <span class="snap__ic"><Icon name="phone" size={24} /></span>
+          <span><b>Едуард</b><span>майстер з ремонту смартфонів</span></span>
+        </div>
+      </div>
+      <div class="facts">
+        <a class="fact" href="#poslugy"><Icon name="wrench" size={22} /><b>Мікропайка</b><span>Ремонт плати</span></a>
+        <a class="fact" href="/porady/smartfony/telefon-vpav-u-vodu/"><Icon name="zap" size={22} /><b>Після води</b><span>Чистка від корозії</span></a>
+        <a class="fact" href="/porady/smartfony/vidnovlennia-danykh-z-telefona/"><Icon name="book" size={22} /><b>Дані</b><span>Відновлення</span></a>
+        <a class="fact" href={`tel:${e.phone}`}><Icon name="call" size={22} /><b>{e.phoneDisplay.replace('+38 ', '')}</b><span>Телефон</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="poslugy" aria-labelledby="s-h">
+      <h2 id="s-h"><Icon name="wrench" /> Що ремонтує</h2>
+      <p class="panel__sub">вашої задачі немає — зателефонуйте · розділ: <a href={paths.remontCat('smartfony')}>ремонт смартфонів</a></p>
+      {services.map((s) => <ServiceCard service={s} />)}
+    </section>
+
+    <section class="panel" id="dani" aria-labelledby="d-h">
+      <h2 id="d-h">Важливо про дані</h2>
+      <p>У сучасних смартфонах пам'ять зашифрована і прив'язана до процесора. Тому «замінити плату» означає втратити дані, а щоб їх врятувати, ремонтують рідну плату. Для доступу знадобиться ваш код-пароль.</p>
+      <a class="row" href="/porady/smartfony/vidnovlennia-danykh-z-telefona/"><span><strong>Відновлення даних з телефона, який не вмикається</strong><span>як це працює і як зробити резервну копію</span></span><span class="row__go"><Icon name="arrow" size={18} /></span></a>
+    </section>
+
+    <section class="panel" id="yak" aria-labelledby="y-h">
+      <h2 id="y-h"><Icon name="wrench" /> Як замовити</h2>
+      <div class="row"><span class="row__ic">1</span><span><strong>Зателефонуйте</strong><span>Модель і що сталося: впав, у воді, не вмикається, не заряджається</span></span></div>
+      <div class="row"><span class="row__ic">2</span><span><strong>Надішліть Новою Поштою</strong><span>Майстер підкаже, як відправити і що вказати</span></span></div>
+      <div class="row"><span class="row__ic">3</span><span><strong>Діагностика</strong><span>Ціну і термін майстер назве до ремонту</span></span></div>
+      <div class="row"><span class="row__ic">4</span><span><strong>Ремонт і повернення</strong><span>Після перевірки телефон повертається Новою Поштою</span></span></div>
+    </section>
+
+    <section class="panel" id="porady" aria-labelledby="p-h">
+      <h2 id="p-h"><Icon name="book" /> Корисні поради</h2>
+      <div class="cards">
+        {articles.map((a) => <ArticleCard entry={a} showCat={false} />)}
+      </div>
+      <p class="more"><a class="btn" href={paths.poradyCat('smartfony')}>Усі поради про смартфони</a></p>
+    </section>
+
+    <section class="panel" id="faq" aria-labelledby="f-h">
+      <h2 id="f-h">Часті питання</h2>
+      {faq.map((f) => (<details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .crumbs { margin: 18px 0 0; }
+  .crumbs .chip { color: var(--ink); }
+  .crumbs .chip.is-on { color: #fff; }
+  .more { margin: 14px 0 0; }
+  .more .btn { width: 100%; background: var(--soft); }
+  .water { font-size: 13px; margin: 0; }
+  .snap__score b { font-size: 2rem; }
+  .tile__value { font-size: clamp(1.15rem, 4vw, 1.45rem); }
+  .tile--wide .tile__value { font-size: clamp(2rem, 7vw, 2.75rem); }
+  .row__ic { font-weight: 700; font-size: 14px; }
+  .map { width: 100%; height: 260px; border: 0; border-radius: 22px; background: var(--soft); }
+  .btn.soft { background: var(--soft); }
+  .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
+</style>

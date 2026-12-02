@@ -1,0 +1,320 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { servicesOf } from '../../lib/services';
+import { getArticles } from '../../lib/articles';
+import { paths } from '../../lib/paths';
+import { categories } from '../../lib/categories';
+import ProfileHeader from '../../components/ProfileHeader.astro';
+import { Image, getImage } from 'astro:assets';
+import { site, lisovskyi as m } from '../../lib/site';
+import g from '../../data/lisovskyi-google.json';
+
+import brogues from '../../assets/remont-vzuttia/brogues-restavratsiia.jpg';
+import broguesAfter from '../../assets/remont-vzuttia/brogues-pislia-remontu.jpg';
+import oxfords from '../../assets/remont-vzuttia/oxfords-patyna-syni.jpg';
+import strapFm from '../../assets/remont-vzuttia/remeshok-franck-muller.jpg';
+import strapRed from '../../assets/remont-vzuttia/remeshok-krokodyl-chervonyi.jpg';
+import strapBrown from '../../assets/remont-vzuttia/remeshok-krokodyl-korychnevyi.jpg';
+import strapTan from '../../assets/remont-vzuttia/remeshok-krokodyl-rudyi.jpg';
+import strapTeal from '../../assets/remont-vzuttia/remeshok-krokodyl-biruzovyi.jpg';
+import master from '../../assets/remont-vzuttia/maister-oleh-lisovskyi.jpg';
+import desk from '../../assets/remont-vzuttia/robochyi-stil.jpg';
+
+const path = m.path;
+const og = await getImage({ src: brogues, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const addressLine = `${g.address.street}, ${g.address.city}`;
+const mapEmbed = `https://www.google.com/maps?q=${g.geo.lat},${g.geo.lng}&z=16&output=embed&hl=uk`;
+
+const cats = ['vzuttia', 'remintsi'] as const;
+const articles = (await getArticles()).filter((e) => (cats as readonly string[]).includes(e.data.category)).slice(0, 6);
+
+const services = servicesOf('lisovskyi');
+
+const gallery = [
+  { src: brogues, alt: 'Броги кольору бордо на робочому столі шевця після реставрації' },
+  { src: oxfords, alt: 'Сині оксфорди з патиною на етапі доведення' },
+  { src: strapFm, alt: 'Темно-синій ремінець зі шкіри крокодила на годиннику з розкладною застібкою' },
+  { src: strapRed, alt: 'Червоний ремінець зі шкіри крокодила для годинника з корпусом у камінні' },
+  { src: strapBrown, alt: 'Темно-коричневий ремінець зі шкіри крокодила з рідною застібкою' },
+  { src: strapTan, alt: 'Рудий ремінець зі шкіри крокодила на годиннику з золотистим корпусом' },
+  { src: strapTeal, alt: 'Бірюзовий ремінець зі шкіри крокодила з металевою застібкою' },
+  { src: desk, alt: 'Робочий стіл майстерні: ножі, молоток і заготовки зі шкіри' },
+];
+
+const faq = [
+  {
+    q: 'Де знаходиться майстерня Лісовського?',
+    a: `У Києві: ${addressLine}. Працює з понеділка по п'ятницю 11:00–19:00, у суботу 11:00–17:00, неділя — вихідний. Перед візитом краще зателефонувати: ${m.phoneDisplay}.`,
+  },
+  {
+    q: 'Скільки коштує ремонт взуття?',
+    a: 'Ціна залежить від взуття, матеріалів і обсягу роботи, тому майстер називає її після огляду. Можна зателефонувати й описати задачу, щоб отримати орієнтир.',
+  },
+  {
+    q: 'Чи варто ремонтувати взуття, чи простіше купити нове?',
+    a: 'Якісне шкіряне взуття зі зшитою (рантовою) конструкцією зазвичай можна кілька разів перепідошвити, і ремонт виходить дешевшим за нову пару того ж рівня. Для дешевого клеєного взуття з пошкодженим верхом ремонт буває невигідним — майстер скаже чесно після огляду.',
+  },
+  {
+    q: 'Коли міняти набійки?',
+    a: 'Щойно гума стерлася майже до основи каблука або на шпильці показався металевий стрижень. Якщо чекати довше, стирається сам каблук, і ремонт стає складнішим і дорожчим.',
+  },
+  {
+    q: 'Чи можна зробити ремінець під мій годинник?',
+    a: 'Так. Ремінець виготовляють під ширину вушок, довжину й рідну застібку. Принесіть годинник або застібку на примірку.',
+  },
+  {
+    q: 'Чи беруть складний ремонт, від якого відмовились в інших майстернях?',
+    a: 'Майстерня заявляє ремонт будь-якої складності, і у відгуках на Google Maps клієнти згадують саме такі випадки. Найкраще — показати річ майстру і вирішити разом.',
+  },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': site.url + path + '#business',
+    name: m.name,
+    alternateName: g.placeName,
+    description: 'Ремонт взуття будь-якої складності, заміна набійок, підошви і замків, реставрація шкіри, виготовлення та реставрація ремінців для наручних годинників зі шкіри крокодила та пітона.',
+    url: site.url + path,
+    telephone: m.phone,
+    email: m.email,
+    image: new URL(og.src, site.url).href,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: g.address.street,
+      addressLocality: g.address.city,
+      postalCode: g.address.postalCode,
+      addressCountry: g.address.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: g.geo.lat, longitude: g.geo.lng },
+    hasMap: g.mapsUrl,
+    openingHoursSpecification: g.hours
+      .filter((h) => h.opens)
+      .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+    areaServed: { '@type': 'City', name: 'Київ' },
+    founder: { '@type': 'Person', name: m.master, jobTitle: 'Майстер-шевець, майстер шкіряних виробів' },
+    legalName: m.legal,
+    sameAs: [m.facebook, g.mapsUrl],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Послуги майстерні',
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Майстри', item: site.url + paths.maistry },
+      { '@type': 'ListItem', position: 3, name: m.name, item: site.url + path },
+    ],
+  },
+];
+---
+<Base
+  title="Ремонт взуття у Києві, вул. Нестерова 3 — Майстерня Лісовського"
+  description="Ремонт взуття будь-якої складності: набійки, підошви, замки. Ремінці для годинників з крокодила та пітона. Київ, вул. Петра Нестерова, 3. Рейтинг 5,0 у Google."
+  ogImage={og.src}
+  jsonld={jsonld}
+  call={{ phone: m.phone, label: `Зателефонувати в ${m.name}` }}
+  wide
+>
+  <div class="layout">
+    <aside class="rail" aria-label="Звʼязатися з майстернею">
+      <section class="panel">
+        <h2>Потрібен ремонт?</h2>
+        <p>Зателефонуйте або надішліть фото у Viber — майстер підкаже, чи можна відремонтувати. Ціна — після огляду.</p>
+        <a class="pill status" href={g.mapsUrl} rel="noopener" data-open-status>
+          <span data-status-ic aria-hidden="true">🕘</span> <span data-status-text>Пн–Пт 11–19, Сб 11–17</span>
+        </a>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${m.phone}`}><Icon name="call" size={18} /> {m.phoneDisplay}</a>
+          <a class="btn btn--line" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Viber</a>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Інші майстри</h2>
+        <a class="row" href={paths.master('eduard')}><span class="row__ic"><Icon name="phone" size={18} /></span><span><strong>Ремонт смартфонів</strong><span>Едуард · Нова Пошта</span></span></a>
+        <a class="row" href={paths.maistry}><span class="row__ic"><Icon name="user" size={18} /></span><span><strong>Усі майстри</strong><span>за розділами</span></span></a>
+      </section>
+    </aside>
+
+    <div class="col">
+    <ProfileHeader
+      cover={broguesAfter}
+      coverAlt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва"
+      avatar={master}
+      avatarAlt="Майстер Олег Лісовський"
+      eyebrow="Ремонт взуття і ремінців для годинників · Київ"
+      name={m.name}
+      badges={['Перевірений майстер', `★ ${g.rating.toFixed(1).replace('.', ',')} · ${g.reviewCount} відгуків`, 'ФОП · КВЕД 15.20, 95.23']}
+      actions={[
+        { href: `tel:${m.phone}`, label: 'Зателефонувати', primary: true, icon: 'call' },
+        { href: g.mapsUrl, label: 'Відгук у Google', rel: 'noopener' },
+      ]}
+      tabs={[
+        { href: '#ohliad', label: 'Огляд' },
+        { href: '#poslugy', label: 'Послуги' },
+        { href: '#vidguky', label: 'Відгуки' },
+        { href: '#roboty', label: 'Роботи' },
+        { href: '#kontakty', label: 'Контакти' },
+        { href: '#porady', label: 'Поради' },
+        { href: '#faq', label: 'Питання' },
+      ]}
+    />
+
+    <section class="panel snap" id="ohliad" aria-labelledby="o-h">
+      <h2 id="o-h">Майстерня коротко</h2>
+      <div class="snap__top">
+        <a class="snap__score" href={g.mapsUrl} rel="noopener">
+          <b>{g.rating.toFixed(1).replace('.', ',')}<small>★</small></b>
+          <span>на основі {g.reviewCount} відгуків на Google Maps</span>
+          <strong>{g.reviews.length} відгуків є на цій сторінці</strong>
+        </a>
+        <div class="snap__person">
+          <Image src={master} alt="" width={104} height={104} />
+          <span><b>{m.master}</b><span>майстер і власник</span></span>
+        </div>
+      </div>
+      <div class="facts">
+        <a class="fact" href={g.mapsUrl} rel="noopener"><Icon name="pin" size={22} /><b>Нестерова, 3</b><span>Адреса</span></a>
+        <div class="fact"><Icon name="clock" size={22} /><b>11:00–19:00</b><span>Сб до 17:00 · Нд вихідний</span></div>
+        <a class="fact" href={`tel:${m.phone}`}><Icon name="call" size={22} /><b>096 756 02 17</b><span>Телефон, Viber</span></a>
+        <a class="fact" href={m.facebook} rel="noopener"><Icon name="book" size={22} /><b>Facebook</b><span>Роботи і новини</span></a>
+        <a class="fact" href={m.youcontrol} rel="noopener"><Icon name="star" size={22} /><b>YouControl</b><span>Реєстрові дані</span></a>
+      </div>
+    </section>
+
+    <p class="lead panel intro">Майстер Олег Лісовський повертає до життя улюблене взуття і вручну робить ремінці для годинників, зокрема з крокодила й пітона. Ціну називає після огляду речі, напряму, без посередників.</p>
+
+    <section class="panel" id="poslugy" aria-labelledby="svc-h">
+      <h2 id="svc-h"><Icon name="wrench" /> Що ремонтують</h2>
+      <p class="panel__sub">типові роботи · вашої задачі немає — зателефонуйте · розділи: {cats.map((c, i) => <>{i > 0 && ', '}<a href={paths.remontCat(c)}>{categories[c].repair.toLowerCase()}</a></>)}</p>
+      {services.map((s) => <ServiceCard service={s} />)}
+    </section>
+
+    <section class="panel" id="vidguky" aria-labelledby="rv-h">
+      <h2 id="rv-h"><Icon name="star" /> Відгуки клієнтів</h2>
+      <p class="panel__sub">з Google Maps, мовою оригіналу · публікуємо з дозволу власника майстерні</p>
+      {g.reviews.map((r) => (
+        <blockquote class="review">
+          <span class="stars" aria-label={`Оцінка ${r.rating} з 5`}>{'★'.repeat(r.rating)}</span>
+          <p>{r.text}</p>
+          <footer><cite>{r.author}</cite> · Google Maps, {r.when}</footer>
+        </blockquote>
+      ))}
+      <p class="more"><a class="btn" href={g.mapsUrl} rel="noopener">Усі відгуки на Google Maps</a></p>
+    </section>
+
+    <section class="panel" id="roboty" aria-labelledby="w-h">
+      <h2 id="w-h">Роботи майстерні</h2>
+      <p class="panel__sub">фото зі сторінки майстерні у <a href={m.facebook} rel="noopener">Facebook</a></p>
+      <div class="gallery">
+        {gallery.map((gi) => (
+          <figure><Image src={gi.src} alt={gi.alt} widths={[360, 600]} sizes="(min-width: 800px) 180px, 50vw" loading="lazy" /></figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel master" aria-labelledby="m-h">
+      <Image src={master} alt="Майстер Олег Лісовський тримає шкіру пітона в майстерні" widths={[360, 738]} sizes="(min-width: 640px) 300px, 100vw" class="master__img" loading="lazy" />
+      <div>
+        <p class="eyebrow">Майстер</p>
+        <h2 id="m-h">{m.master}</h2>
+        <p>Власник Творчої майстерні Лісовського у Києві. Займається виробництвом і ремонтом взуття та шкіряних виробів, а ще — ремінцями для годинників з екзотичної шкіри.</p>
+        <p class="muted small">Офіційно: {m.legal}, КВЕД {m.kved.map((k) => `${k.code} (${k.label})`).join(', ')}. <a href={m.youcontrol} rel="noopener">Дані на YouControl</a>.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="kontakty" aria-labelledby="c-h">
+      <h2 id="c-h"><Icon name="pin" /> Як знайти</h2>
+      <p class="panel__sub">{addressLine}, {g.address.postalCode} · графік за Google Maps на {new Date(g.checked).toLocaleDateString('uk-UA')}</p>
+      <iframe class="map" src={mapEmbed} title={`Карта: ${m.name}, ${addressLine}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="hours">
+        {g.hours.map((h) => <div class="row"><span><strong>{h.days}</strong></span><span class="row__go">{h.time}</span></div>)}
+      </div>
+      <div class="actions">
+        <a class="btn btn--main" href={`tel:${m.phone}`}>Зателефонувати</a>
+        <a class="btn soft" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Viber</a>
+        <a class="btn soft" href={`mailto:${m.email}`}>Email</a>
+      </div>
+    </section>
+
+    <section class="panel" id="porady" aria-labelledby="p-h">
+      <h2 id="p-h"><Icon name="book" /> Поради з догляду</h2>
+      <p class="panel__sub">щоб ремонт знадобився якомога пізніше</p>
+      <div class="cards">
+        {articles.map((a) => <ArticleCard entry={a} />)}
+      </div>
+      <p class="more">{cats.map((c) => <a class="btn" href={paths.poradyCat(c)}>Усі поради: {categories[c].long.toLowerCase()}</a>)}</p>
+    </section>
+
+    <section class="panel" id="faq" aria-labelledby="f-h">
+      <h2 id="f-h">Часті питання</h2>
+      {faq.map((f) => (
+        <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </section>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ hours: g.hours }}>
+    (function () {
+      try {
+        var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Kyiv' }));
+        var map = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        var day = map[now.getDay()];
+        var mins = now.getHours() * 60 + now.getMinutes();
+        var today = hours.find(function (h) { return h.schema.indexOf(day) !== -1; });
+        var t = document.querySelector('[data-status-text]'), ic = document.querySelector('[data-status-ic]');
+        var toM = function (s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; };
+        if (today && mins >= toM(today.opens) && mins < toM(today.closes)) { ic.textContent = '🟢'; t.textContent = 'Відчинено · до ' + today.closes; }
+        else { ic.textContent = '⚪'; t.textContent = 'Зачинено зараз · Пн–Пт 11–19, Сб 11–17'; }
+      } catch (e) {}
+    })();
+  </script>
+</Base>
+
+<style>
+  .crumbs { margin: 18px 0 0; }
+  .crumbs .chip { color: var(--ink); }
+  .crumbs .chip.is-on { color: #fff; }
+  .status { margin: 4px 0 0; font-size: 13px; background: var(--soft); }
+  .snap__score { text-decoration: none; }
+  .intro { color: #333; }
+  .review { margin: 8px 0 0; background: var(--soft); border-radius: 18px; padding: 14px 16px; }
+  .review p { margin: 6px 0; }
+  .review footer { font-size: 12px; color: var(--muted); }
+  .review cite { font-style: normal; font-weight: 600; color: var(--ink); }
+  .stars { color: #e7a500; letter-spacing: 2px; font-size: 13px; }
+  .more { margin: 12px 0 0; }
+  .more .btn, .btn.soft { background: var(--soft); }
+  .more { display: grid; gap: 8px; }
+  .more .btn { width: 100%; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  @media (min-width: 640px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .master { display: grid; gap: 16px; align-items: center; }
+  @media (min-width: 640px) { .master { grid-template-columns: 260px 1fr; } }
+  .master__img { width: 100%; max-height: 380px; object-fit: cover; object-position: top; border-radius: 22px; }
+  .master h2 { display: block; }
+  .map { width: 100%; height: 260px; border: 0; border-radius: 22px; background: var(--soft); }
+  .hours .row { margin-top: 6px; }
+  .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
+  .panel__sub a { color: var(--ink); }
+</style>
