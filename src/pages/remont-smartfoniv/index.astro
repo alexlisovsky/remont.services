@@ -36,8 +36,8 @@ const faq = [
     a: 'Якнайшвидше, особливо після солоної води, кави чи соку. Корозія плати розвивається навіть тоді, коли телефон іще працює. До сервісу — не заряджати і не класти в рис.',
   },
   {
-    q: 'Де знаходиться майстер?',
-    a: `У Києві: ${e.address.street}, ${e.address.note}. Перед візитом зателефонуйте: ${e.phoneDisplay}.`,
+    q: 'Як передати телефон у ремонт?',
+    a: `Майстер Едуард працює через Нову Пошту: спершу зателефонуйте (${e.phoneDisplay}), опишіть проблему, і він підкаже, як надіслати телефон. Після ремонту телефон повертається так само.`,
   },
 ];
 
@@ -55,10 +55,9 @@ const jsonld = [
       name: e.name,
       jobTitle: e.title,
       telephone: e.phone,
-      address: { '@type': 'PostalAddress', streetAddress: `${e.address.street} (${e.address.note})`, addressLocality: e.address.city, addressCountry: e.address.country },
     },
-    areaServed: { '@type': 'City', name: 'Київ' },
-    hasMap: e.mapsUrl,
+    areaServed: { '@type': 'Country', name: 'Україна' },
+    availableChannel: { '@type': 'ServiceChannel', name: 'Відправка Новою Поштою', servicePhone: { '@type': 'ContactPoint', telephone: e.phone } },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Роботи',
@@ -82,7 +81,7 @@ const jsonld = [
 ---
 <Base
   title="Ремонт смартфонів: складна пайка і відновлення — remont.services"
-  description="Мікропайка плат, ремонт телефонів після води і тих, що не вмикаються, відновлення даних. Київ, Чоколівський бульвар, 29. Майстер Едуард, +38 093 330 99 44."
+  description="Мікропайка плат, ремонт телефонів після води і тих, що не вмикаються, відновлення даних. Відправка Новою Поштою. Майстер Едуард, +38 093 330 99 44."
   jsonld={jsonld}
   call={{ phone: e.phone, label: 'Зателефонувати майстру Едуарду' }}
 >
@@ -93,7 +92,7 @@ const jsonld = [
     </nav>
     <h1 class="hello"><span class="grey">Майстер Едуард,</span>складна пайка і відновлення смартфонів</h1>
     <ul class="chips">
-      <li class="chip">Київ, Чоколівський бульвар</li>
+      <li class="chip">через Нову Пошту</li>
       <li class="chip">рекомендований майстер</li>
       <li class="chip">ремонт плати</li>
       <li class="chip">ціна після діагностики</li>
@@ -110,12 +109,12 @@ const jsonld = [
         <span class="tile__value">{e.phoneDisplay}</span>
         <span class="tile__sub">опишіть модель і що сталося</span>
       </a>
-      <a class="tile tile--wide tile--yellow" href={e.mapsUrl} rel="noopener">
-        <span class="tile__label">Адреса · Київ</span><span class="dot dot--on" aria-hidden="true"></span>
+      <div class="tile tile--wide tile--yellow">
+        <span class="tile__label">Доставка</span><span class="dot dot--on" aria-hidden="true"></span>
         <Icon name="pin" size={26} />
-        <span class="tile__value">{e.address.street}</span>
-        <span class="tile__sub">{e.address.note} · маршрут у Google Maps</span>
-      </a>
+        <span class="tile__value">Нова Пошта</span>
+        <span class="tile__sub">надішліть телефон з будь-якого міста · деталі — телефоном</span>
+      </div>
       {services.map((s, i) => (
         <a class:list={['tile', { 'tile--pink': i === 2 }]} href={s.a ? `/porady/${s.a}/` : `tel:${e.phone}`}>
           <span class="tile__label">{s.a ? 'Послуга · порада' : 'Послуга'}</span><span class="dot" aria-hidden="true"></span>
@@ -132,22 +131,12 @@ const jsonld = [
       <a class="row" href="/porady/vidnovlennia-danykh-z-telefona/"><span><strong>Відновлення даних з телефона, який не вмикається</strong><span>як це працює і як зробити резервну копію</span></span><span class="row__go"><Icon name="arrow" size={18} /></span></a>
     </section>
 
-    <section class="panel" id="kontakty" aria-labelledby="c-h">
-      <h2 id="c-h"><Icon name="pin" /> Як знайти</h2>
-      <p class="panel__sub">{e.address.city}, {e.address.street} · {e.address.note}</p>
-      <iframe class="map" src={e.mapEmbed} title={`Карта: ${e.address.street}, ${e.address.city}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <div class="actions">
-        <a class="btn btn--main" href={`tel:${e.phone}`}>Зателефонувати</a>
-        <a class="btn soft" href={e.mapsUrl} rel="noopener">Маршрут</a>
-        <a class="btn soft" href={`viber://chat?number=%2B${e.phone.slice(1)}`}>Viber</a>
-      </div>
-    </section>
-
     <section class="panel" id="yak" aria-labelledby="y-h">
       <h2 id="y-h"><Icon name="wrench" /> Як замовити</h2>
       <div class="row"><span class="row__ic">1</span><span><strong>Зателефонуйте</strong><span>Модель і що сталося: впав, у воді, не вмикається, не заряджається</span></span></div>
-      <div class="row"><span class="row__ic">2</span><span><strong>Діагностика</strong><span>Майстер знайде несправність і назве ціну та термін до ремонту</span></span></div>
-      <div class="row"><span class="row__ic">3</span><span><strong>Ремонт і перевірка</strong><span>Зарядка, зв'язок, камери і звук після складання</span></span></div>
+      <div class="row"><span class="row__ic">2</span><span><strong>Надішліть Новою Поштою</strong><span>Майстер підкаже, як відправити і що вказати</span></span></div>
+      <div class="row"><span class="row__ic">3</span><span><strong>Діагностика</strong><span>Ціну і термін майстер назве до ремонту</span></span></div>
+      <div class="row"><span class="row__ic">4</span><span><strong>Ремонт і повернення</strong><span>Після перевірки телефон повертається Новою Поштою</span></span></div>
     </section>
 
     <section class="panel" id="porady" aria-labelledby="p-h">
