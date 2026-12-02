@@ -1,0 +1,15 @@
+---
+import type { Crumb } from '../lib/paths';
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+---
+<nav class="chips crumbs" aria-label="Хлібні крихти">
+  {items.map((c, i) => i === items.length - 1
+    ? <span class="chip is-on" aria-current="page">{c.name}</span>
+    : <a class="chip" href={c.href}>{c.name}</a>)}
+</nav>
+<style>
+  .crumbs { margin: 18px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .crumbs .chip { color: var(--ink); white-space: nowrap; }
+  .crumbs .chip.is-on { color: #fff; }
+</style>

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Master } from '../lib/masters';
+import { categories } from '../lib/categories';
+import { paths } from '../lib/paths';
+interface Props { master: Master }
+const { master: m } = Astro.props;
+---
+<article class="master-card">
+  <a class="master-card__main" href={paths.master(m.slug)}>
+    <span class="master-card__av">
+      {m.avatar ? <Image src={m.avatar} alt="" width={128} height={128} /> : <Icon name={m.icon} size={26} />}
+    </span>
+    <span class="master-card__id">
+      <strong>{m.name}</strong>
+      <span>{m.role}</span>
+      <span class="master-card__meta">
+        {m.rating && <>★ {m.rating.value.toFixed(1).replace('.', ',')} · {m.rating.count} відгуків · </>}{m.area}
+      </span>
+    </span>
+  </a>
+  <p class="master-card__sum">{m.summary}</p>
+  <ul class="master-card__cats">
+    {m.categories.map((c) => <li class="badge">{categories[c].label}</li>)}
+  </ul>
+  <div class="master-card__act">
+    <a class="btn btn--sm btn--main" href={`tel:${m.phone}`}><Icon name="call" size={16} /> Зателефонувати</a>
+    <a class="btn btn--sm btn--line" href={paths.master(m.slug)}>Профіль</a>
+  </div>
+</article>
+
+<style>
+  .master-card { background: var(--soft); border-radius: 22px; padding: 16px; margin-top: 8px; }
+  .master-card__main { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); }
+  .master-card__av { flex: none; width: 60px; height: 60px; border-radius: 18px; overflow: hidden; background: var(--yellow); display: grid; place-items: center; }
+  .master-card__av img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .master-card__id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .master-card__id strong { font-size: 17px; letter-spacing: -.01em; }
+  .master-card__id span { font-size: 13px; color: #5f5f5f; }
+  .master-card__id .master-card__meta { font-size: 12px; color: var(--muted); }
+  .master-card__sum { font-size: 14px; color: #444; margin: 12px 0 8px; }
+  .master-card__cats { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12px; font-weight: 500; background: #fff; border-radius: 8px; padding: 4px 9px; }
+  .master-card__act { display: flex; gap: 8px; }
+  .master-card__act .btn { flex: 1; }
+  @media (min-width: 560px) { .master-card__act .btn { flex: none; } }
+</style>

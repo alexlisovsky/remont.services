@@ -3,13 +3,15 @@ import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import { categories } from '../lib/categories';
 import { photoFor } from '../lib/unsplash';
+import { paths } from '../lib/paths';
+import type { CategoryKey } from '../lib/categories';
 
 interface Props { entry: CollectionEntry<'porady'>; eager?: boolean; showCat?: boolean; extra?: boolean }
 const { entry, eager = false, showCat = true, extra = false } = Astro.props;
 const cat = categories[entry.data.category];
 const ph = photoFor(entry.id);
 ---
-<a class="acard" href={`/porady/${entry.id}/`} data-cat={entry.data.category} data-extra={extra ? '' : undefined} hidden={extra || undefined}>
+<a class="acard" href={paths.article(entry.data.category as CategoryKey, entry.id)} data-cat={entry.data.category} data-extra={extra ? '' : undefined} hidden={extra || undefined}>
   <span class="acard__media">
     {ph ? (
       <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 760px) 360px, (min-width: 560px) 46vw, 92vw"

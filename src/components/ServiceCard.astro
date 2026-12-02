@@ -1,0 +1,9 @@
+---
+import MediaCard from './MediaCard.astro';
+import type { Service } from '../lib/services';
+import { hrefById } from '../lib/articles';
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const href = s.article ? await hrefById(s.article) : undefined;
+---
+<MediaCard title={s.title} text={s.text} href={href} more={href ? 'Порада' : undefined} image={s.image} />
