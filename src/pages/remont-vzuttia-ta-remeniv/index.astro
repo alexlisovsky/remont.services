@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import { site, lisovskyi as m } from '../../lib/site';
+import g from '../../data/lisovskyi-google.json';
 
 import brogues from '../../assets/remont-vzuttia/brogues-restavratsiia.jpg';
 import broguesAfter from '../../assets/remont-vzuttia/brogues-pislia-remontu.jpg';
@@ -14,26 +16,26 @@ import strapTeal from '../../assets/remont-vzuttia/remeshok-krokodyl-biruzovyi.j
 import master from '../../assets/remont-vzuttia/maister-oleh-lisovskyi.jpg';
 import desk from '../../assets/remont-vzuttia/robochyi-stil.jpg';
 
-const path = '/remont-vzuttia-ta-remeniv/';
+const path = m.path;
 const og = await getImage({ src: brogues, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const addressLine = `${g.address.street}, ${g.address.city}`;
+const mapEmbed = `https://www.google.com/maps?q=${g.geo.lat},${g.geo.lng}&z=16&output=embed&hl=uk`;
 
+const articles = (await getCollection('porady'))
+  .filter((e) => e.data.category !== 'smartfony')
+  .sort((a, b) => a.data.order - b.data.order);
+const link = (id: string) => `/porady/${id}/`;
+
+// Типові роботи: формулювання = як люди шукають (JTBD + пошукові запити)
 const services = [
-  {
-    h: 'Ремонт взуття будь-якої складності',
-    p: 'Класичне чоловіче й жіноче взуття: підошви та набійки, шви, задники, фарбування й патина, відновлення шкіри після зношування.',
-  },
-  {
-    h: 'Ремінці для наручних годинників',
-    p: 'Виготовлення під конкретний годинник і реставрація старого ремінця. Можна залишити рідну застібку — ремінець зроблять під неї.',
-  },
-  {
-    h: 'Екзотична шкіра: крокодил і пітон',
-    p: 'Ремінці зі шкіри крокодила та пітона різних кольорів: класичний чорний і коричневий, рудий, червоний, бірюзовий.',
-  },
-  {
-    h: 'Шкіряні вироби',
-    p: 'Ремонт і пошиття дрібних шкіряних речей. Що саме можна зробити з вашою річчю — уточніть у майстра телефоном.',
-  },
+  { h: 'Профілактика підошви', p: 'Тонка гумова накладка на нову чи відремонтовану шкіряну підошву: менше ковзає і довше служить.', a: 'remont-chy-nove-vzuttia' },
+  { h: 'Заміна набійок', p: 'Чоловічі й жіночі набійки, зокрема на шпильках. Вчасна заміна береже сам каблук.', a: 'koly-minyaty-nabiiky' },
+  { h: 'Ремонт і заміна підошви', p: 'Підклейка, прошивка, повна заміна підошви на класичному і повсякденному взутті.', a: 'remont-chy-nove-vzuttia' },
+  { h: 'Заміна замків (блискавок)', p: 'На чоботях, черевиках, кросівках і шкіряних виробах.', a: null },
+  { h: 'Ремонт кросівок', p: 'Підклейка, прошивка, відновлення задників і підошви.', a: null },
+  { h: 'Реставрація і фарбування шкіри', p: 'Подряпини, потертості, вигорання кольору, патина.', a: 'yak-dohliadaty-za-shkirianym-vzuttiam' },
+  { h: 'Ремінці для годинників', p: 'Виготовлення під ваш годинник і рідну застібку, реставрація старих ремінців.', a: 'dohliad-za-shkirianym-remintsem-hodynnyka' },
+  { h: 'Крокодил і пітон', p: 'Ремінці та дрібні вироби з екзотичної шкіри: класичні й яскраві кольори.', a: 'remintsi-z-krokodyla-i-pitona' },
 ];
 
 const gallery = [
@@ -49,24 +51,28 @@ const gallery = [
 
 const faq = [
   {
-    q: 'Скільки коштує ремонт взуття або новий ремінець?',
-    a: 'Ціна залежить від речі, матеріалу та обсягу роботи, тому майстер називає її після огляду. Можна зателефонувати й описати задачу, щоб отримати орієнтир.',
+    q: 'Де знаходиться майстерня Лісовського?',
+    a: `У Києві: ${addressLine}. Працює з понеділка по п'ятницю 11:00–19:00, у суботу 11:00–17:00, неділя — вихідний. Перед візитом краще зателефонувати: ${m.phoneDisplay}.`,
+  },
+  {
+    q: 'Скільки коштує ремонт взуття?',
+    a: 'Ціна залежить від взуття, матеріалів і обсягу роботи, тому майстер називає її після огляду. Можна зателефонувати й описати задачу, щоб отримати орієнтир.',
+  },
+  {
+    q: 'Чи варто ремонтувати взуття, чи простіше купити нове?',
+    a: 'Якісне шкіряне взуття зі зшитою (рантовою) конструкцією зазвичай можна кілька разів перепідошвити, і ремонт виходить дешевшим за нову пару того ж рівня. Для дешевого клеєного взуття з пошкодженим верхом ремонт буває невигідним — майстер скаже чесно після огляду.',
+  },
+  {
+    q: 'Коли міняти набійки?',
+    a: 'Щойно гума стерлася майже до основи каблука або на шпильці показався металевий стрижень. Якщо чекати довше, стирається сам каблук, і ремонт стає складнішим і дорожчим.',
   },
   {
     q: 'Чи можна зробити ремінець під мій годинник?',
-    a: 'Так. Ремінець виготовляють під конкретний годинник: ширину вушок, довжину й застібку. Принесіть годинник або стару застібку на примірку.',
-  },
-  {
-    q: 'З якої шкіри роблять ремінці?',
-    a: 'Майстерня працює зі шкірою крокодила та пітона, а також з класичною шкірою різних кольорів.',
+    a: 'Так. Ремінець виготовляють під ширину вушок, довжину й рідну застібку. Принесіть годинник або застібку на примірку.',
   },
   {
     q: 'Чи беруть складний ремонт, від якого відмовились в інших майстернях?',
-    a: 'Майстерня заявляє ремонт взуття будь-якої складності. Найкраще — показати річ майстру і разом вирішити, що варто робити.',
-  },
-  {
-    q: 'Де знаходиться майстерня?',
-    a: 'У Києві. Точну адресу та зручний час візиту майстер підкаже телефоном.',
+    a: 'Майстерня заявляє ремонт будь-якої складності, і у відгуках на Google Maps клієнти згадують саме такі випадки. Найкраще — показати річ майстру і вирішити разом.',
   },
 ];
 
@@ -76,16 +82,28 @@ const jsonld = [
     '@type': 'LocalBusiness',
     '@id': site.url + path + '#business',
     name: m.name,
-    description: 'Ремонт взуття будь-якої складності, виготовлення та реставрація ремінців для наручних годинників зі шкіри крокодила та пітона.',
+    alternateName: g.placeName,
+    description: 'Ремонт взуття будь-якої складності, заміна набійок, підошви і замків, реставрація шкіри, виготовлення та реставрація ремінців для наручних годинників зі шкіри крокодила та пітона.',
     url: site.url + path,
     telephone: m.phone,
     email: m.email,
     image: new URL(og.src, site.url).href,
-    address: { '@type': 'PostalAddress', addressLocality: m.city, addressCountry: 'UA' },
-    areaServed: { '@type': 'City', name: m.city },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: g.address.street,
+      addressLocality: g.address.city,
+      postalCode: g.address.postalCode,
+      addressCountry: g.address.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: g.geo.lat, longitude: g.geo.lng },
+    hasMap: g.mapsUrl,
+    openingHoursSpecification: g.hours
+      .filter((h) => h.opens)
+      .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+    areaServed: { '@type': 'City', name: 'Київ' },
     founder: { '@type': 'Person', name: m.master, jobTitle: 'Майстер-шевець, майстер шкіряних виробів' },
     legalName: m.legal,
-    sameAs: [m.facebook],
+    sameAs: [m.facebook, g.mapsUrl],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Послуги майстерні',
@@ -108,8 +126,8 @@ const jsonld = [
 ];
 ---
 <Base
-  title="Ремонт взуття та ремінці для годинників у Києві — Майстерня Лісовського"
-  description="Ремонт взуття будь-якої складності, виготовлення й реставрація ремінців для годинників зі шкіри крокодила та пітона. Київ, майстер Олег Лісовський, +38 096 756 0217."
+  title="Ремонт взуття у Києві, вул. Нестерова 3 — Майстерня Лісовського"
+  description="Ремонт взуття будь-якої складності, заміна набійок, підошви і замків, ремінці для годинників з крокодила та пітона. Київ, вул. Петра Нестерова, 3. 5,0 на Google Maps. +38 096 756 0217."
   ogImage={og.src}
   jsonld={jsonld}
 >
@@ -122,14 +140,14 @@ const jsonld = [
       <div>
         <p class="eyebrow">Київ · {m.name}</p>
         <h1>Ремонт взуття та шкіряні ремінці для годинників</h1>
-        <p class="lead">Майстер Олег Лісовський повертає до життя улюблене взуття і робить ремінці для годинників вручну, зокрема з крокодила й пітона. Телефонуйте напряму майстру.</p>
+        <p class="lead">Майстер Олег Лісовський повертає до життя улюблене взуття і вручну робить ремінці для годинників, зокрема з крокодила й пітона. Майстерня — у Києві на вулиці Петра Нестерова, 3.</p>
         <div class="actions">
           <a class="btn btn--main" href={`tel:${m.phone}`}>Зателефонувати {m.phoneDisplay}</a>
-          <a class="btn" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Написати у Viber</a>
+          <a class="btn" href={g.mapsUrl} rel="noopener">Маршрут у Google Maps</a>
         </div>
         <ul class="facts">
-          <li>Ремонт будь-якої складності</li>
-          <li>Ремінці під конкретний годинник</li>
+          <li><strong>★ {g.rating.toFixed(1).replace('.', ',')}</strong> — {g.reviewCount} відгуків на Google Maps</li>
+          <li>Пн–Пт 11:00–19:00, Сб 11:00–17:00</li>
           <li>Ціну називають після огляду речі</li>
         </ul>
       </div>
@@ -139,15 +157,45 @@ const jsonld = [
 
   <section class="section" id="poslugy">
     <div class="wrap">
-      <h2>З чим допоможуть</h2>
-      <div class="grid grid--2">
+      <h2>Що ремонтують у майстерні</h2>
+      <p class="muted">Типові роботи. Якщо вашої задачі немає в списку — зателефонуйте, майстер скаже, чи візьметься.</p>
+      <div class="grid grid--4">
         {services.map((s) => (
-          <div class="card">
+          <div class="card svc">
             <h3>{s.h}</h3>
             <p class="muted">{s.p}</p>
+            {s.a && <a class="more" href={link(s.a)}>Порада →</a>}
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="vidguky">
+    <div class="wrap">
+      <div class="rv-head">
+        <div>
+          <h2>Відгуки клієнтів</h2>
+          <p class="muted">З Google Maps, мовою оригіналу. Публікуємо з дозволу власника майстерні.</p>
+        </div>
+        <a class="rating card" href={g.mapsUrl} rel="noopener">
+          <span class="big">{g.rating.toFixed(1).replace('.', ',')}</span>
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="muted">{g.reviewCount} відгуків · Google</span>
+        </a>
+      </div>
+      <ul class="reviews">
+        {g.reviews.map((r) => (
+          <li class="card">
+            <blockquote>
+              <span class="stars" aria-label={`Оцінка ${r.rating} з 5`}>{'★'.repeat(r.rating)}</span>
+              <p>{r.text}</p>
+              <footer><cite>{r.author}</cite> · Google Maps, {r.when}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+      <p><a href={g.mapsUrl} rel="noopener">Усі відгуки на Google Maps →</a></p>
     </div>
   </section>
 
@@ -156,9 +204,9 @@ const jsonld = [
       <h2>Роботи майстерні</h2>
       <p class="muted">Фото зі сторінки майстерні у <a href={m.facebook} rel="noopener">Facebook</a>.</p>
       <div class="gallery">
-        {gallery.map((g) => (
+        {gallery.map((gi) => (
           <figure>
-            <Image src={g.src} alt={g.alt} widths={[360, 600]} sizes="(min-width: 860px) 25vw, 50vw" loading="lazy" />
+            <Image src={gi.src} alt={gi.alt} widths={[360, 600]} sizes="(min-width: 860px) 25vw, 50vw" loading="lazy" />
           </figure>
         ))}
       </div>
@@ -172,12 +220,25 @@ const jsonld = [
         <p class="eyebrow">Майстер</p>
         <h2>{m.master}</h2>
         <p>Власник Творчої майстерні Лісовського у Києві. Займається виробництвом і ремонтом взуття та шкіряних виробів, а ще — ремінцями для годинників з екзотичної шкіри.</p>
-        <blockquote class="card quote">
-          «Для них не існує нерозв'язних задач — є складні рішення».
-          <cite>— Олег Заремба, відгук на Facebook (переклад з російської)</cite>
-        </blockquote>
         <p class="muted small">Офіційно: {m.legal}, КВЕД {m.kved.map((k) => `${k.code} (${k.label})`).join(', ')}. <a href={m.youcontrol} rel="noopener">Дані на YouControl</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakty">
+    <div class="wrap grid grid--2 contact">
+      <div>
+        <h2>Як знайти</h2>
+        <dl>
+          <dt>Адреса</dt><dd>{addressLine}, {g.address.postalCode}</dd>
+          <dt>Графік</dt>
+          <dd>{g.hours.map((h) => <span class="hrow"><span>{h.days}</span><span>{h.time}</span></span>)}</dd>
+          <dt>Телефон</dt><dd><a href={`tel:${m.phone}`}>{m.phoneDisplay}</a></dd>
+          <dt>Email</dt><dd><a href={`mailto:${m.email}`}>{m.email}</a></dd>
+        </dl>
+        <p class="muted small">Графік — за даними Google Maps на {new Date(g.checked).toLocaleDateString('uk-UA')}. У свята краще уточнити телефоном.</p>
+      </div>
+      <iframe class="map" src={mapEmbed} title={`Карта: ${m.name}, ${addressLine}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 
@@ -185,10 +246,22 @@ const jsonld = [
     <div class="wrap">
       <h2>Як замовити</h2>
       <ol class="grid grid--3 steps">
-        <li class="card"><strong>Зателефонуйте або напишіть</strong><p class="muted">Опишіть, що сталося з річчю. Фото у Viber допоможе одразу оцінити роботу.</p></li>
+        <li class="card"><strong>Зателефонуйте</strong><p class="muted">Опишіть, що сталося з річчю. Фото у Viber допоможе одразу оцінити роботу.</p></li>
         <li class="card"><strong>Принесіть річ</strong><p class="muted">Майстер подивиться, запропонує варіанти й назве ціну та термін.</p></li>
         <li class="card"><strong>Заберіть готове</strong><p class="muted">Для ремінця візьміть годинник — підігнати довжину на місці.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="porady">
+    <div class="wrap">
+      <h2>Поради з догляду</h2>
+      <p class="muted">Щоб ремонт знадобився якомога пізніше. Інструкції спираються на рекомендації виробників взуття та засобів догляду.</p>
+      <ul class="grid grid--3 arts">
+        {articles.map((a) => (
+          <li class="card"><a href={link(a.id)}>{a.data.title}</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -215,7 +288,7 @@ const jsonld = [
         </div>
         <div class="actions">
           <a class="btn btn--light" href={`tel:${m.phone}`}>{m.phoneDisplay}</a>
-          <a class="btn btn--ghost" href={`mailto:${m.email}`}>{m.email}</a>
+          <a class="btn btn--ghost" href={g.mapsUrl} rel="noopener">Як дістатися</a>
         </div>
       </div>
     </div>
@@ -232,24 +305,46 @@ const jsonld = [
   @media (min-width: 860px) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
   .lead { font-size: 1.15rem; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 24px 0 0; list-style: none; font-size: 15px; }
+  .facts { display: grid; gap: 6px; padding: 0; margin: 24px 0 0; list-style: none; font-size: 15px; }
   .facts li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
   .hero__img { border-radius: var(--r); aspect-ratio: 16/10; object-fit: cover; width: 100%; }
-  h3 { font-size: 1.2rem; }
+  h3 { font-size: 1.1rem; }
   .card p { margin: 0; }
+  .grid--4 { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid--4 { grid-template-columns: repeat(4, 1fr); } }
+  .svc { display: flex; flex-direction: column; }
+  .svc .more { margin-top: 12px; font-weight: 600; font-size: 15px; }
+  .rv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .rating { display: grid; justify-items: center; text-decoration: none; color: var(--ink); min-width: 170px; }
+  .rating .big { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+  .stars { color: #e7a500; letter-spacing: 2px; }
+  .reviews { list-style: none; padding: 0; margin: 20px 0; columns: 1; column-gap: 16px; }
+  @media (min-width: 700px) { .reviews { columns: 2; } }
+  @media (min-width: 1000px) { .reviews { columns: 3; } }
+  .reviews li { break-inside: avoid; margin-bottom: 16px; }
+  .reviews blockquote { margin: 0; }
+  .reviews p { margin: 8px 0; }
+  .reviews footer { font-size: 14px; color: var(--muted); }
+  .reviews cite { font-style: normal; font-weight: 600; color: var(--ink); }
   .gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
   @media (min-width: 860px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
   .gallery figure { margin: 0; }
   .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
   .master { align-items: center; }
   .master__img { border-radius: var(--r); max-height: 560px; width: 100%; object-fit: cover; object-position: top; }
-  .quote { margin: 20px 0; font-size: 1.1rem; font-style: italic; }
-  .quote cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--muted); }
   .small { font-size: 14px; }
+  .contact dl { display: grid; grid-template-columns: 90px 1fr; gap: 10px 16px; margin: 0 0 12px; }
+  .contact dt { color: var(--muted); }
+  .contact dd { margin: 0; }
+  .hrow { display: flex; gap: 12px; } .hrow span:first-child { min-width: 52px; }
+  .map { width: 100%; min-height: 320px; border: 0; border-radius: var(--r); background: var(--soft); }
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
   .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; display: grid; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
   .steps p { margin-top: 6px; }
+  .arts { list-style: none; padding: 0; }
+  .arts a { font-weight: 600; color: var(--ink); }
   .faq { display: grid; gap: 12px; max-width: 820px; }
   .faq summary { font-weight: 600; cursor: pointer; }
   .faq p { margin-top: 10px; color: var(--muted); }
@@ -257,7 +352,7 @@ const jsonld = [
   .cta p { margin: 0; color: #d9d1c8; }
   .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
   .btn--ghost { border-color: #fff; color: #fff; }
-  .callbar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--accent); color: #fff; text-align: center; padding: 14px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .callbar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--accent); color: #fff; text-align: center; padding: 14px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); z-index: 4; }
   @media (min-width: 760px) { .callbar { display: none; } }
   @media (max-width: 759px) { :global(.foot) { padding-bottom: 90px; } }
 </style>
