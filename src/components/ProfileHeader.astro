@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+type Act = { href: string; label: string; primary?: boolean; icon?: string; rel?: string };
+interface Props {
+  cover: ImageMetadata | string;
+  coverAlt: string;
+  coverCredit?: { label: string; href: string; site: string; siteHref: string };
+  avatar?: ImageMetadata;
+  avatarAlt?: string;
+  avatarIcon?: string;
+  eyebrow: string;
+  name: string;
+  badges?: string[];
+  actions: Act[];
+  tabs: { href: string; label: string }[];
+}
+const { cover, coverAlt, coverCredit, avatar, avatarAlt = '', avatarIcon = 'wrench', eyebrow, name, badges = [], actions, tabs } = Astro.props;
+---
+<header class="profile">
+  <div class="profile__cover">
+    {typeof cover === 'string'
+      ? <img src={cover} alt={coverAlt} width="1200" height="400" fetchpriority="high" decoding="async" />
+      : <Image src={cover} alt={coverAlt} widths={[640, 1000, 1400]} sizes="(min-width: 980px) 790px, 100vw" loading="eager" />}
+    {coverCredit && <span class="profile__credit">Фото: <a href={coverCredit.href} rel="noopener">{coverCredit.label}</a> / <a href={coverCredit.siteHref} rel="noopener">{coverCredit.site}</a></span>}
+  </div>
+  <div class="profile__body">
+    <div class="profile__avatar">
+      {avatar ? <Image src={avatar} alt={avatarAlt} width={168} height={168} /> : <Icon name={avatarIcon} size={38} />}
+    </div>
+    <div class="profile__row">
+      <div class="profile__id">
+        <p class="profile__eyebrow">{eyebrow}</p>
+        <h1>{name}</h1>
+        {badges.length > 0 && (
+          <ul class="profile__badges">
+            {badges.map((b, i) => <li class:list={['badge', { 'badge--ok': i === 0 }]}>{i === 0 && <span aria-hidden="true">✓</span>}{b}</li>)}
+          </ul>
+        )}
+      </div>
+      <div class="profile__actions">
+        {actions.map((a) => (
+          <a class:list={['btn', 'btn--sm', a.primary ? 'btn--main' : 'btn--line']} href={a.href} rel={a.rel}>
+            {a.icon && <Icon name={a.icon} size={16} />}{a.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Розділи сторінки" data-tabs>
+    {tabs.map((t, i) => <a href={t.href} class:list={{ 'is-on': i === 0 }}>{t.label}</a>)}
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var nav = document.querySelector('[data-tabs]');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var links = [].slice.call(nav.querySelectorAll('a'));
+    var map = {};
+    links.forEach(function (a) { var el = document.querySelector(a.getAttribute('href')); if (el) map[el.id] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('is-on', l === map[e.target.id]); });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  })();
+</script>
+
+<style>
+  .profile { background: var(--card); border-radius: var(--r); overflow: hidden; margin: 18px 0 8px; }
+  .profile__cover { position: relative; height: 150px; background: #ddd; }
+  @media (min-width: 640px) { .profile__cover { height: 200px; } }
+  .profile__cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .profile__credit { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 999px; }
+  .profile__credit a { color: inherit; }
+  .profile__body { padding: 0 20px; }
+  .profile__avatar { width: 84px; height: 84px; margin-top: -42px; position: relative; border-radius: 24px; border: 4px solid var(--card); background: var(--yellow); display: grid; place-items: center; overflow: hidden; }
+  .profile__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .profile__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+  .profile__eyebrow { margin: 10px 0 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .profile h1 { font-size: clamp(1.75rem, 4.6vw, 2.4rem); letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 8px; }
+  .profile__badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; font-weight: 500; background: var(--soft); border-radius: 8px; padding: 4px 9px; }
+  .badge--ok { background: var(--green); color: var(--green-ink); }
+  .profile__actions { display: flex; gap: 8px; width: 100%; }
+  .profile__actions .btn { flex: 1; white-space: nowrap; }
+  @media (min-width: 640px) { .profile__actions { width: auto; } .profile__actions .btn { flex: none; } }
+  .tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; margin-top: 16px; padding: 0 20px; border-top: 1px solid var(--line); }
+  .tabs a { padding: 14px 0 11px; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; border-bottom: 2.5px solid transparent; white-space: nowrap; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a.is-on { color: var(--ink); border-color: var(--ink); }
+</style>
