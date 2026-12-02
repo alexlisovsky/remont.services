@@ -28,4 +28,12 @@ export const eduard = {
   phone: '+380933309944',
   phoneDisplay: '+38 093 330 99 44',
   path: '/remont-smartfoniv/',
+  address: {
+    street: 'Чоколівський бульвар, 29',
+    note: 'вхід з торця будинку, підвальне приміщення',
+    city: 'Київ',
+    country: 'UA',
+  },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Чоколівський бульвар 29, Київ'),
+  mapEmbed: 'https://www.google.com/maps?q=' + encodeURIComponent('Чоколівський бульвар 29, Київ') + '&z=16&output=embed&hl=uk',
 };
