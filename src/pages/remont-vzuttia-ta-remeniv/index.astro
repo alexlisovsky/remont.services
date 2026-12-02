@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import Icon from '../../components/Icon.astro';
+import ProfileHeader from '../../components/ProfileHeader.astro';
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site, lisovskyi as m } from '../../lib/site';
@@ -133,51 +135,73 @@ const jsonld = [
   ogImage={og.src}
   jsonld={jsonld}
   call={{ phone: m.phone, label: `Зателефонувати в ${m.name}` }}
+  wide
 >
-  <div class="wrap">
-    <nav class="chips crumbs" aria-label="Навігація">
-      <a class="chip" href="/">Головна</a>
-      <span class="chip is-on">Ремонт взуття</span>
-    </nav>
-    <h1 class="hello"><span class="grey">Майстерня Лісовського,</span>ремонт взуття і ремінців для годинників</h1>
-    <ul class="chips">
-      <li class="chip">Київ</li>
-      <li class="chip">★ {g.rating.toFixed(1).replace('.', ',')} · {g.reviewCount} відгуків</li>
-      <li class="chip">майстер Олег Лісовський</li>
-    </ul>
-    <a class="pill" href={g.mapsUrl} rel="noopener" data-open-status>
-      <span data-status-ic aria-hidden="true">🕘</span> <span data-status-text>Пн–Пт 11:00–19:00, Сб 11:00–17:00</span>
-      <span class="meta">за Google Maps</span>
-    </a>
+  <div class="layout">
+    <aside class="rail" aria-label="Звʼязатися з майстернею">
+      <section class="panel">
+        <h2>Потрібен ремонт?</h2>
+        <p>Зателефонуйте або надішліть фото у Viber — майстер підкаже, чи можна відремонтувати. Ціна — після огляду.</p>
+        <a class="pill status" href={g.mapsUrl} rel="noopener" data-open-status>
+          <span data-status-ic aria-hidden="true">🕘</span> <span data-status-text>Пн–Пт 11–19, Сб 11–17</span>
+        </a>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${m.phone}`}><Icon name="call" size={18} /> {m.phoneDisplay}</a>
+          <a class="btn btn--line" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Viber</a>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Інші майстри</h2>
+        <a class="row" href="/remont-smartfoniv/"><span class="row__ic"><Icon name="phone" size={18} /></span><span><strong>Ремонт смартфонів</strong><span>Едуард · Нова Пошта</span></span></a>
+        <a class="row" href="/porady/"><span class="row__ic"><Icon name="book" size={18} /></span><span><strong>Усі поради</strong><span>взуття, техніка, живлення</span></span></a>
+      </section>
+    </aside>
 
-    <Image src={broguesAfter} alt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва" widths={[480, 760, 946]} sizes="(min-width: 800px) 728px, 100vw" class="hero-img" loading="eager" />
+    <div class="col">
+    <ProfileHeader
+      cover={broguesAfter}
+      coverAlt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва"
+      avatar={master}
+      avatarAlt="Майстер Олег Лісовський"
+      eyebrow="Ремонт взуття і ремінців для годинників · Київ"
+      name={m.name}
+      badges={['Перевірений майстер', `★ ${g.rating.toFixed(1).replace('.', ',')} · ${g.reviewCount} відгуків`, 'ФОП · КВЕД 15.20, 95.23']}
+      actions={[
+        { href: `tel:${m.phone}`, label: 'Зателефонувати', primary: true, icon: 'call' },
+        { href: g.mapsUrl, label: 'Відгук у Google', rel: 'noopener' },
+      ]}
+      tabs={[
+        { href: '#ohliad', label: 'Огляд' },
+        { href: '#poslugy', label: 'Послуги' },
+        { href: '#vidguky', label: 'Відгуки' },
+        { href: '#roboty', label: 'Роботи' },
+        { href: '#kontakty', label: 'Контакти' },
+        { href: '#porady', label: 'Поради' },
+        { href: '#faq', label: 'Питання' },
+      ]}
+    />
 
-    <div class="tiles">
-      <a class="tile tile--yellow" href={g.mapsUrl} rel="noopener">
-        <span class="tile__label">Рейтинг</span><span class="dot dot--on" aria-hidden="true"></span>
-        <Icon name="star" />
-        <span class="tile__value">{g.rating.toFixed(1).replace('.', ',')}</span>
-        <span class="tile__sub">{g.reviewCount} відгуків на Google Maps</span>
-      </a>
-      <a class="tile" href={`tel:${m.phone}`}>
-        <span class="tile__label">Телефон</span><span class="dot dot--on" aria-hidden="true"></span>
-        <Icon name="call" />
-        <span class="tile__value">096 756 02 17</span>
-        <span class="tile__sub">Viber: надішліть фото</span>
-      </a>
-      <a class="tile" href={g.mapsUrl} rel="noopener">
-        <span class="tile__label">Адреса</span><span class="dot" aria-hidden="true"></span>
-        <Icon name="pin" />
-        <span class="tile__value">Нестерова, 3</span>
-        <span class="tile__sub">{g.address.city}, {g.address.postalCode} · маршрут</span>
-      </a>
-      <div class="tile">
-        <span class="tile__label">Графік</span><span class="dot" aria-hidden="true"></span>
-        <Icon name="clock" />
-        <span class="tile__value">11:00–19:00</span>
-        <span class="tile__sub">Сб до 17:00 · Нд вихідний</span>
+    <section class="panel snap" id="ohliad" aria-labelledby="o-h">
+      <h2 id="o-h">Майстерня коротко</h2>
+      <div class="snap__top">
+        <a class="snap__score" href={g.mapsUrl} rel="noopener">
+          <b>{g.rating.toFixed(1).replace('.', ',')}<small>★</small></b>
+          <span>на основі {g.reviewCount} відгуків на Google Maps</span>
+          <strong>{g.reviews.length} відгуків є на цій сторінці</strong>
+        </a>
+        <div class="snap__person">
+          <Image src={master} alt="" width={104} height={104} />
+          <span><b>{m.master}</b><span>майстер і власник</span></span>
+        </div>
       </div>
-    </div>
+      <div class="facts">
+        <a class="fact" href={g.mapsUrl} rel="noopener"><Icon name="pin" size={22} /><b>Нестерова, 3</b><span>Адреса</span></a>
+        <div class="fact"><Icon name="clock" size={22} /><b>11:00–19:00</b><span>Сб до 17:00 · Нд вихідний</span></div>
+        <a class="fact" href={`tel:${m.phone}`}><Icon name="call" size={22} /><b>096 756 02 17</b><span>Телефон, Viber</span></a>
+        <a class="fact" href={m.facebook} rel="noopener"><Icon name="book" size={22} /><b>Facebook</b><span>Роботи і новини</span></a>
+        <a class="fact" href={m.youcontrol} rel="noopener"><Icon name="star" size={22} /><b>YouControl</b><span>Реєстрові дані</span></a>
+      </div>
+    </section>
 
     <p class="lead panel intro">Майстер Олег Лісовський повертає до життя улюблене взуття і вручну робить ремінці для годинників, зокрема з крокодила й пітона. Ціну називає після огляду речі, напряму, без посередників.</p>
 
@@ -250,12 +274,9 @@ const jsonld = [
     <section class="panel" id="porady" aria-labelledby="p-h">
       <h2 id="p-h"><Icon name="book" /> Поради з догляду</h2>
       <p class="panel__sub">щоб ремонт знадобився якомога пізніше</p>
-      {articles.map((a) => (
-        <a class="row" href={link(a.id)}>
-          <span><strong>{a.data.title}</strong></span>
-          <span class="row__go"><Icon name="arrow" size={18} /></span>
-        </a>
-      ))}
+      <div class="cards">
+        {articles.map((a) => <ArticleCard entry={a} />)}
+      </div>
     </section>
 
     <section class="panel" id="faq" aria-labelledby="f-h">
@@ -264,6 +285,7 @@ const jsonld = [
         <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>
       ))}
     </section>
+    </div>
   </div>
 
   <script is:inline define:vars={{ hours: g.hours }}>
@@ -287,8 +309,8 @@ const jsonld = [
   .crumbs { margin: 18px 0 0; }
   .crumbs .chip { color: var(--ink); }
   .crumbs .chip.is-on { color: #fff; }
-  .hello { margin-top: 18px; }
-  .hero-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r); margin-bottom: 8px; }
+  .status { margin: 4px 0 0; font-size: 13px; background: var(--soft); }
+  .snap__score { text-decoration: none; }
   .intro { color: #333; }
   .review { margin: 8px 0 0; background: var(--soft); border-radius: 18px; padding: 14px 16px; }
   .review p { margin: 6px 0; }
