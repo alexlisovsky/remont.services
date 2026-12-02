@@ -7,7 +7,7 @@ const porady = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['vzuttia', 'remintsi', 'smartfony']),
+    category: z.enum(['vzuttia', 'remintsi', 'smartfony', 'planshety', 'pk', 'heneratory', 'soniachni-paneli', 'invertory', 'batarei']),
     answer: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
