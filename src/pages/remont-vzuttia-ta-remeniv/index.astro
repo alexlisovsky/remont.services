@@ -1,0 +1,263 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image, getImage } from 'astro:assets';
+import { site, lisovskyi as m } from '../../lib/site';
+
+import brogues from '../../assets/remont-vzuttia/brogues-restavratsiia.jpg';
+import broguesAfter from '../../assets/remont-vzuttia/brogues-pislia-remontu.jpg';
+import oxfords from '../../assets/remont-vzuttia/oxfords-patyna-syni.jpg';
+import strapFm from '../../assets/remont-vzuttia/remeshok-franck-muller.jpg';
+import strapRed from '../../assets/remont-vzuttia/remeshok-krokodyl-chervonyi.jpg';
+import strapBrown from '../../assets/remont-vzuttia/remeshok-krokodyl-korychnevyi.jpg';
+import strapTan from '../../assets/remont-vzuttia/remeshok-krokodyl-rudyi.jpg';
+import strapTeal from '../../assets/remont-vzuttia/remeshok-krokodyl-biruzovyi.jpg';
+import master from '../../assets/remont-vzuttia/maister-oleh-lisovskyi.jpg';
+import desk from '../../assets/remont-vzuttia/robochyi-stil.jpg';
+
+const path = '/remont-vzuttia-ta-remeniv/';
+const og = await getImage({ src: brogues, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const services = [
+  {
+    h: 'Ремонт взуття будь-якої складності',
+    p: 'Класичне чоловіче й жіноче взуття: підошви та набійки, шви, задники, фарбування й патина, відновлення шкіри після зношування.',
+  },
+  {
+    h: 'Ремінці для наручних годинників',
+    p: 'Виготовлення під конкретний годинник і реставрація старого ремінця. Можна залишити рідну застібку — ремінець зроблять під неї.',
+  },
+  {
+    h: 'Екзотична шкіра: крокодил і пітон',
+    p: 'Ремінці зі шкіри крокодила та пітона різних кольорів: класичний чорний і коричневий, рудий, червоний, бірюзовий.',
+  },
+  {
+    h: 'Шкіряні вироби',
+    p: 'Ремонт і пошиття дрібних шкіряних речей. Що саме можна зробити з вашою річчю — уточніть у майстра телефоном.',
+  },
+];
+
+const gallery = [
+  { src: brogues, alt: 'Броги кольору бордо на робочому столі шевця після реставрації' },
+  { src: oxfords, alt: 'Сині оксфорди з патиною на етапі доведення' },
+  { src: strapFm, alt: 'Темно-синій ремінець зі шкіри крокодила на годиннику з розкладною застібкою' },
+  { src: strapRed, alt: 'Червоний ремінець зі шкіри крокодила для годинника з корпусом у камінні' },
+  { src: strapBrown, alt: 'Темно-коричневий ремінець зі шкіри крокодила з рідною застібкою' },
+  { src: strapTan, alt: 'Рудий ремінець зі шкіри крокодила на годиннику з золотистим корпусом' },
+  { src: strapTeal, alt: 'Бірюзовий ремінець зі шкіри крокодила з металевою застібкою' },
+  { src: desk, alt: 'Робочий стіл майстерні: ножі, молоток і заготовки зі шкіри' },
+];
+
+const faq = [
+  {
+    q: 'Скільки коштує ремонт взуття або новий ремінець?',
+    a: 'Ціна залежить від речі, матеріалу та обсягу роботи, тому майстер називає її після огляду. Можна зателефонувати й описати задачу, щоб отримати орієнтир.',
+  },
+  {
+    q: 'Чи можна зробити ремінець під мій годинник?',
+    a: 'Так. Ремінець виготовляють під конкретний годинник: ширину вушок, довжину й застібку. Принесіть годинник або стару застібку на примірку.',
+  },
+  {
+    q: 'З якої шкіри роблять ремінці?',
+    a: 'Майстерня працює зі шкірою крокодила та пітона, а також з класичною шкірою різних кольорів.',
+  },
+  {
+    q: 'Чи беруть складний ремонт, від якого відмовились в інших майстернях?',
+    a: 'Майстерня заявляє ремонт взуття будь-якої складності. Найкраще — показати річ майстру і разом вирішити, що варто робити.',
+  },
+  {
+    q: 'Де знаходиться майстерня?',
+    a: 'У Києві. Точну адресу та зручний час візиту майстер підкаже телефоном.',
+  },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': site.url + path + '#business',
+    name: m.name,
+    description: 'Ремонт взуття будь-якої складності, виготовлення та реставрація ремінців для наручних годинників зі шкіри крокодила та пітона.',
+    url: site.url + path,
+    telephone: m.phone,
+    email: m.email,
+    image: new URL(og.src, site.url).href,
+    address: { '@type': 'PostalAddress', addressLocality: m.city, addressCountry: 'UA' },
+    areaServed: { '@type': 'City', name: m.city },
+    founder: { '@type': 'Person', name: m.master, jobTitle: 'Майстер-шевець, майстер шкіряних виробів' },
+    legalName: m.legal,
+    sameAs: [m.facebook],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Послуги майстерні',
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.h, description: s.p } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Ремонт взуття та шкіряних ремінців', item: site.url + path },
+    ],
+  },
+];
+---
+<Base
+  title="Ремонт взуття та ремінці для годинників у Києві — Майстерня Лісовського"
+  description="Ремонт взуття будь-якої складності, виготовлення й реставрація ремінців для годинників зі шкіри крокодила та пітона. Київ, майстер Олег Лісовський, +38 096 756 0217."
+  ogImage={og.src}
+  jsonld={jsonld}
+>
+  <nav class="wrap crumbs" aria-label="Навігація">
+    <a href="/">Головна</a> / <span>Взуття та ремінці</span>
+  </nav>
+
+  <section class="section hero">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow">Київ · {m.name}</p>
+        <h1>Ремонт взуття та шкіряні ремінці для годинників</h1>
+        <p class="lead">Майстер Олег Лісовський повертає до життя улюблене взуття і робить ремінці для годинників вручну, зокрема з крокодила й пітона. Телефонуйте напряму майстру.</p>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${m.phone}`}>Зателефонувати {m.phoneDisplay}</a>
+          <a class="btn" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Написати у Viber</a>
+        </div>
+        <ul class="facts">
+          <li>Ремонт будь-якої складності</li>
+          <li>Ремінці під конкретний годинник</li>
+          <li>Ціна після огляду, без сюрпризів</li>
+        </ul>
+      </div>
+      <Image src={broguesAfter} alt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва" widths={[480, 760, 946]} sizes="(min-width: 860px) 50vw, 100vw" class="hero__img" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section" id="poslugy">
+    <div class="wrap">
+      <h2>З чим допоможуть</h2>
+      <div class="grid grid--2">
+        {services.map((s) => (
+          <div class="card">
+            <h3>{s.h}</h3>
+            <p class="muted">{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roboty">
+    <div class="wrap">
+      <h2>Роботи майстерні</h2>
+      <p class="muted">Фото зі сторінки майстерні у <a href={m.facebook} rel="noopener">Facebook</a>.</p>
+      <div class="gallery">
+        {gallery.map((g) => (
+          <figure>
+            <Image src={g.src} alt={g.alt} widths={[360, 600]} sizes="(min-width: 860px) 25vw, 50vw" loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2 master">
+      <Image src={master} alt="Майстер Олег Лісовський тримає шкіру пітона в майстерні" widths={[360, 738]} sizes="(min-width: 760px) 40vw, 100vw" class="master__img" loading="lazy" />
+      <div>
+        <p class="eyebrow">Майстер</p>
+        <h2>{m.master}</h2>
+        <p>Власник Творчої майстерні Лісовського у Києві. Займається виробництвом і ремонтом взуття та шкіряних виробів, а ще — ремінцями для годинників з екзотичної шкіри.</p>
+        <blockquote class="card quote">
+          «Для них не існує нерозв'язних задач — є складні рішення».
+          <cite>— Олег Заремба, відгук на Facebook (переклад з російської)</cite>
+        </blockquote>
+        <p class="muted small">Офіційно: {m.legal}, КВЕД {m.kved.map((k) => `${k.code} (${k.label})`).join(', ')}. <a href={m.youcontrol} rel="noopener">Дані на YouControl</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="yak">
+    <div class="wrap">
+      <h2>Як замовити</h2>
+      <ol class="grid grid--3 steps">
+        <li class="card"><strong>Зателефонуйте або напишіть</strong><p class="muted">Опишіть, що сталося з річчю. Фото у Viber допоможе одразу оцінити роботу.</p></li>
+        <li class="card"><strong>Принесіть річ</strong><p class="muted">Майстер подивиться, запропонує варіанти й назве ціну та термін.</p></li>
+        <li class="card"><strong>Заберіть готове</strong><p class="muted">Для ремінця візьміть годинник — підігнати довжину на місці.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Часті питання</h2>
+      <div class="faq">
+        {faq.map((f) => (
+          <details class="card">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Маєте річ, яку шкода викидати?</h2>
+          <p>Зателефонуйте майстру — консультація безкоштовна.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--light" href={`tel:${m.phone}`}>{m.phoneDisplay}</a>
+          <a class="btn btn--ghost" href={`mailto:${m.email}`}>{m.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="callbar" href={`tel:${m.phone}`}>Зателефонувати майстру</a>
+</Base>
+
+<style>
+  .crumbs { font-size: 14px; color: var(--muted); padding-top: 16px; }
+  .crumbs a { color: var(--muted); }
+  .hero { padding-top: 24px; }
+  .hero__in { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 860px) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
+  .lead { font-size: 1.15rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 24px 0 0; list-style: none; font-size: 15px; }
+  .facts li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+  .hero__img { border-radius: var(--r); aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+  h3 { font-size: 1.2rem; }
+  .card p { margin: 0; }
+  .gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+  @media (min-width: 860px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .master { align-items: center; }
+  .master__img { border-radius: var(--r); max-height: 560px; width: 100%; object-fit: cover; object-position: top; }
+  .quote { margin: 20px 0; font-size: 1.1rem; font-style: italic; }
+  .quote cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: var(--muted); }
+  .small { font-size: 14px; }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .steps p { margin-top: 6px; }
+  .faq { display: grid; gap: 12px; max-width: 820px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin-top: 10px; color: var(--muted); }
+  .cta { background: var(--ink); color: #fff; border-radius: 28px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .cta p { margin: 0; color: #d9d1c8; }
+  .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
+  .btn--ghost { border-color: #fff; color: #fff; }
+  .callbar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--accent); color: #fff; text-align: center; padding: 14px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  @media (min-width: 760px) { .callbar { display: none; } }
+  @media (max-width: 759px) { :global(.foot) { padding-bottom: 90px; } }
+</style>
