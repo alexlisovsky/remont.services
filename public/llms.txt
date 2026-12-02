@@ -1,11 +1,11 @@
 # remont.services
 
-> Каталог перевірених майстрів з ремонту речей у Києві та довідник з догляду за речами. Реальні роботи, прямий контакт майстра, ціна після огляду. Поради базуються на інструкціях виробників (Saphir, Red Wing, GORE-TEX, HIRSCH, Apple, Samsung та ін.) з посиланнями на джерела.
+> Каталог перевірених майстрів з ремонту речей у Києві та довідник з догляду за речами. Реальні роботи, прямий контакт майстра, ціна після огляду. Поради базуються на інструкціях виробників (Saphir, Red Wing, GORE-TEX, HIRSCH, Apple, Samsung, Dell, Honda, LONGi, Jinko, Deye, EcoFlow, Anker, ДСНС, CPSC та ін.). Теми: взуття, ремінці для годинників, смартфони, планшети, ПК, генератори, сонячні панелі, інвертори, батареї живлення. з посиланнями на джерела.
 
 ## Майстри
 
 - [Ремонт взуття та шкіряних ремінців](https://remont.services/remont-vzuttia-ta-remeniv/): Творча майстерня Лісовського (майстер Олег Лісовський, ФОП Лісовський Олег Михайлович). Київ, вул. Петра Нестерова, 3. Пн–Пт 11:00–19:00, Сб 11:00–17:00, Нд вихідний. Тел. +38 096 756 0217. Ремонт взуття будь-якої складності, набійки, підошви, профілактика, заміна замків, ремонт кросівок, реставрація шкіри, ремінці для годинників з крокодила і пітона. Рейтинг 5,0 (26 відгуків) на Google Maps.
-- [Ремонт смартфонів](https://remont.services/remont-smartfoniv/): рекомендований майстер Едуард, тел. +38 093 330 99 44. Складна пайка (мікропайка) плат, телефони, що не вмикаються, ремонт після води, відновлення даних, батареї.
+- [Ремонт смартфонів](https://remont.services/remont-smartfoniv/): рекомендований майстер Едуард. Київ, Чоколівський бульвар, 29 (вхід з торця будинку, підвальне приміщення). Тел. +38 093 330 99 44. Складна пайка (мікропайка) плат, телефони, що не вмикаються, ремонт після води, відновлення даних, батареї.
 
 ## Поради
 
@@ -25,6 +25,15 @@
 - [Як продовжити життя батареї смартфона](https://remont.services/porady/yak-prodovzhyty-zhyttia-batarei-smartfona/)
 - [Здулася батарея телефона](https://remont.services/porady/zdutyi-akumuliator-telefona/)
 - [Відновлення даних з телефона, який не вмикається](https://remont.services/porady/vidnovlennia-danykh-z-telefona/)
+- [Як доглядати за планшетом](https://remont.services/porady/yak-dohliadaty-za-planshetom/)
+- [Як почистити комп'ютер і ноутбук від пилу](https://remont.services/porady/yak-pochystyty-kompiuter-vid-pylu/)
+- [Генератор і чадний газ: правила безпеки](https://remont.services/porady/bezpeka-heneratora-chadnyi-haz/)
+- [Як доглядати за генератором](https://remont.services/porady/obsluhovuvannia-heneratora/)
+- [Як чистити сонячні панелі](https://remont.services/porady/yak-chystyty-soniachni-paneli/)
+- [Догляд за інвертором](https://remont.services/porady/dohliad-za-hibrydnym-invertorom/)
+- [Генератор, інвертор чи зарядна станція](https://remont.services/porady/henerator-invertor-chy-zariadna-stantsiia/)
+- [Як зберігати зарядну станцію](https://remont.services/porady/yak-zberihaty-zariadnu-stantsiiu/)
+- [Безпека павербанків і зарядних станцій](https://remont.services/porady/bezpeka-pavebankiv-i-zariadnykh-stantsii/)
 
 ## Джерела
 
