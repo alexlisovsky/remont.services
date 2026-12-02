@@ -1,26 +1,162 @@
 {
-  "yak-dohliadaty-za-shkirianym-vzuttiam": { "id": "1653868249587-284b275a1c67", "user": "amr_taha", "alt": "Руки доглядають за коричневим шкіряним черевиком" },
-  "yak-chystyty-zamshu-i-nubuk": { "id": "1678784973551-f38208de2529", "user": "redzzz97", "alt": "Сірі замшеві лофери на помаранчевому тлі" },
-  "yak-vysushyty-mokre-vzuttia": { "id": "1555036802-ded42283445c", "user": "kristinbrownphotography", "alt": "Гумові чоботи в калюжі під дощем" },
-  "yak-prybraty-sil-z-vzuttia": { "id": "1725829966109-89dff97ad2c5", "user": "mandylinc", "alt": "Зимові чоботи на засніженій дорозі" },
-  "yak-roztiahnuty-vzuttia": { "id": "1719658857635-f48530c3cd78", "user": "grievek1610begur", "alt": "Нога в туфлі на глянцевій підлозі" },
-  "koly-minyaty-nabiiky": { "id": "1535043934128-cf0b28d52f95", "user": "anadventure", "alt": "Білі туфлі на підборах" },
-  "yak-zberihaty-vzuttia-mizh-sezonamy": { "id": "1786396798387-f1eb58ab4d15", "user": "minimizethenorganize", "alt": "Взуття на полицях гардеробної" },
-  "dohliad-za-vzuttiam-gore-tex": { "id": "1663000126027-489944d0086b", "user": "spensersembrat", "alt": "Людина зав'язує трекінгові черевики" },
-  "remont-chy-nove-vzuttia": { "id": "1477517787936-70ba786643fd", "user": "ra_oul", "alt": "Майстер вручну обробляє деталь взуття" },
-  "dohliad-za-shkirianym-remintsem-hodynnyka": { "id": "1612817159623-0399784fd0ce", "user": "notafraid", "alt": "Годинник на коричневому шкіряному ремінці" },
-  "remintsi-z-krokodyla-i-pitona": { "id": "1618215649872-6e3143a716ec", "user": "gillesdm", "alt": "Механічний годинник на шкіряному ремінці на руці" },
-  "telefon-vpav-u-vodu": { "id": "1550309445-f37cdbe890fb", "user": "igorrodrigues", "alt": "Мокрий смартфон у руці під дощем" },
-  "yak-prodovzhyty-zhyttia-batarei-smartfona": { "id": "1557767382-97b28f5488e7", "user": "andreas_haslinger", "alt": "Смартфон на зарядці з білим кабелем" },
-  "zdutyi-akumuliator-telefona": { "id": "1776107483944-a4dc59c3fcd3", "user": "zulfugarkarimov", "alt": "Старі акумулятори мобільних телефонів" },
-  "vidnovlennia-danykh-z-telefona": { "id": "1640955785023-1854685dae05", "user": "vishnumaiea", "alt": "Пінцет кладе мікросхему на друковану плату" },
-  "yak-dohliadaty-za-planshetom": { "id": "1623126908029-58cb08a2b272", "user": "serwin365", "alt": "Планшет на підставці на столі" },
-  "yak-pochystyty-kompiuter-vid-pylu": { "id": "1513366884929-f0b3bedfb653", "user": "bogzilla", "alt": "Система охолодження всередині комп'ютера" },
-  "bezpeka-heneratora-chadnyi-haz": { "id": "1658260867231-535a1f7c98b9", "user": "solomin_d", "alt": "Портативний бензиновий генератор надворі" },
-  "obsluhovuvannia-heneratora": { "id": "1614447428943-52ec0bdbc7aa", "user": "elimendeinagella", "alt": "Деталі двигуна крупним планом" },
-  "yak-chystyty-soniachni-paneli": { "id": "1624397640148-949b1732bb0a", "user": "wmmead", "alt": "Монтажник встановлює сонячну панель на даху" },
-  "dohliad-za-hibrydnym-invertorom": { "id": "1780445392417-68b9dccc45f2", "user": "smartins20", "alt": "Інвертор і батареї системи накопичення енергії на стіні" },
-  "henerator-invertor-chy-zariadna-stantsiia": { "id": "1473341304170-971dccb5ac1e", "user": "matthewhenry", "alt": "Лінії електропередач на заході сонця" },
-  "yak-zberihaty-zariadnu-stantsiiu": { "id": "1650785652040-5a2fc88ce902", "user": "jackery_official", "alt": "Портативна зарядна станція в кімнаті" },
-  "bezpeka-pavebankiv-i-zariadnykh-stantsii": { "id": "1566554738544-d962991c3fee", "user": "ziontech", "alt": "Павербанк заряджає смартфон" }
+  "yak-dohliadaty-za-shkirianym-vzuttiam": {
+    "id": "1653868249587-284b275a1c67",
+    "user": "amr_taha",
+    "alt": "Руки доглядають за коричневим шкіряним черевиком"
+  },
+  "yak-chystyty-zamshu-i-nubuk": {
+    "id": "1678784973551-f38208de2529",
+    "user": "redzzz97",
+    "alt": "Сірі замшеві лофери на помаранчевому тлі"
+  },
+  "yak-vysushyty-mokre-vzuttia": {
+    "id": "1555036802-ded42283445c",
+    "user": "kristinbrownphotography",
+    "alt": "Гумові чоботи в калюжі під дощем"
+  },
+  "yak-prybraty-sil-z-vzuttia": {
+    "id": "1725829966109-89dff97ad2c5",
+    "user": "mandylinc",
+    "alt": "Зимові чоботи на засніженій дорозі"
+  },
+  "yak-roztiahnuty-vzuttia": {
+    "id": "1719658857635-f48530c3cd78",
+    "user": "grievek1610begur",
+    "alt": "Нога в туфлі на глянцевій підлозі"
+  },
+  "koly-minyaty-nabiiky": {
+    "id": "1535043934128-cf0b28d52f95",
+    "user": "anadventure",
+    "alt": "Білі туфлі на підборах"
+  },
+  "yak-zberihaty-vzuttia-mizh-sezonamy": {
+    "id": "1786396798387-f1eb58ab4d15",
+    "user": "minimizethenorganize",
+    "alt": "Взуття на полицях гардеробної"
+  },
+  "dohliad-za-vzuttiam-gore-tex": {
+    "id": "1663000126027-489944d0086b",
+    "user": "spensersembrat",
+    "alt": "Людина зав'язує трекінгові черевики"
+  },
+  "remont-chy-nove-vzuttia": {
+    "id": "1477517787936-70ba786643fd",
+    "user": "ra_oul",
+    "alt": "Майстер вручну обробляє деталь взуття"
+  },
+  "dohliad-za-shkirianym-remintsem-hodynnyka": {
+    "id": "1612817159623-0399784fd0ce",
+    "user": "notafraid",
+    "alt": "Годинник на коричневому шкіряному ремінці"
+  },
+  "remintsi-z-krokodyla-i-pitona": {
+    "id": "1618215649872-6e3143a716ec",
+    "user": "gillesdm",
+    "alt": "Механічний годинник на шкіряному ремінці на руці"
+  },
+  "telefon-vpav-u-vodu": {
+    "id": "1550309445-f37cdbe890fb",
+    "user": "igorrodrigues",
+    "alt": "Мокрий смартфон у руці під дощем"
+  },
+  "yak-prodovzhyty-zhyttia-batarei-smartfona": {
+    "id": "1557767382-97b28f5488e7",
+    "user": "andreas_haslinger",
+    "alt": "Смартфон на зарядці з білим кабелем"
+  },
+  "zdutyi-akumuliator-telefona": {
+    "id": "1776107483944-a4dc59c3fcd3",
+    "user": "zulfugarkarimov",
+    "alt": "Старі акумулятори мобільних телефонів"
+  },
+  "vidnovlennia-danykh-z-telefona": {
+    "id": "1640955785023-1854685dae05",
+    "user": "vishnumaiea",
+    "alt": "Пінцет кладе мікросхему на друковану плату"
+  },
+  "yak-dohliadaty-za-planshetom": {
+    "id": "1623126908029-58cb08a2b272",
+    "user": "serwin365",
+    "alt": "Планшет на підставці на столі"
+  },
+  "yak-pochystyty-kompiuter-vid-pylu": {
+    "id": "1513366884929-f0b3bedfb653",
+    "user": "bogzilla",
+    "alt": "Система охолодження всередині комп'ютера"
+  },
+  "bezpeka-heneratora-chadnyi-haz": {
+    "id": "1658260867231-535a1f7c98b9",
+    "user": "solomin_d",
+    "alt": "Портативний бензиновий генератор надворі"
+  },
+  "obsluhovuvannia-heneratora": {
+    "id": "1614447428943-52ec0bdbc7aa",
+    "user": "elimendeinagella",
+    "alt": "Деталі двигуна крупним планом"
+  },
+  "yak-chystyty-soniachni-paneli": {
+    "id": "1624397640148-949b1732bb0a",
+    "user": "wmmead",
+    "alt": "Монтажник встановлює сонячну панель на даху"
+  },
+  "dohliad-za-hibrydnym-invertorom": {
+    "id": "1780445392417-68b9dccc45f2",
+    "user": "smartins20",
+    "alt": "Інвертор і батареї системи накопичення енергії на стіні"
+  },
+  "henerator-invertor-chy-zariadna-stantsiia": {
+    "id": "1473341304170-971dccb5ac1e",
+    "user": "matthewhenry",
+    "alt": "Лінії електропередач на заході сонця"
+  },
+  "yak-zberihaty-zariadnu-stantsiiu": {
+    "id": "1650785652040-5a2fc88ce902",
+    "user": "jackery_official",
+    "alt": "Портативна зарядна станція в кімнаті"
+  },
+  "bezpeka-pavebankiv-i-zariadnykh-stantsii": {
+    "id": "1566554738544-d962991c3fee",
+    "user": "ziontech",
+    "alt": "Павербанк заряджає смартфон"
+  },
+  "yak-polahodyty-blyskavku-na-vzutti": {
+    "id": "1666446224995-496578fbfd6d",
+    "user": "iantalmacs",
+    "alt": "Металева блискавка крупним планом"
+  },
+  "yak-prybraty-zapakh-u-vzutti": {
+    "id": "1640026199235-c24aa417b552",
+    "user": "vinikhill",
+    "alt": "Пара зелених шкарпеток на світлому тлі"
+  },
+  "yak-chystyty-krosivky": {
+    "id": "1707109322343-3fe79f5d5c0b",
+    "user": "luonglehuy",
+    "alt": "Людина чистить білі кросівки щіткою"
+  },
+  "zamina-ekrana-chy-skla": {
+    "id": "1746006084492-24a8fd02710a",
+    "user": "fotografialuivlad",
+    "alt": "Смартфон із розбитим екраном"
+  },
+  "yak-vidpravyty-telefon-u-remont-novoiu-poshtoiu": {
+    "id": "1449247666642-264389f5f5b1",
+    "user": "benchaccounting",
+    "alt": "Людина пакує картонну коробку на столі"
+  },
+  "zalyly-noutbuk": {
+    "id": "1543652437-15ae836b33e3",
+    "user": "sincerelymedia",
+    "alt": "Ноутбук і чашка кави поруч на ліжку"
+  },
+  "lifepo4-chy-svyntsevyi-akumuliator": {
+    "id": "1676337167752-2062c6ca7366",
+    "user": "newpowa",
+    "alt": "Акумулятор LiFePO4 12 В із затискачами"
+  },
+  "soniachni-paneli-na-balkoni": {
+    "id": "1762958266463-6af778b56beb",
+    "user": "yuma_solar",
+    "alt": "Сонячні панелі на балконі цегляного будинку"
+  }
 }
