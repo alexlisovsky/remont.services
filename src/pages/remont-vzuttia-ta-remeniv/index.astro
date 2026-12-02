@@ -130,7 +130,7 @@ const jsonld = [
         <ul class="facts">
           <li>Ремонт будь-якої складності</li>
           <li>Ремінці під конкретний годинник</li>
-          <li>Ціна після огляду, без сюрпризів</li>
+          <li>Ціну називають після огляду речі</li>
         </ul>
       </div>
       <Image src={broguesAfter} alt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва" widths={[480, 760, 946]} sizes="(min-width: 860px) 50vw, 100vw" class="hero__img" loading="eager" />
@@ -211,7 +211,7 @@ const jsonld = [
       <div class="cta">
         <div>
           <h2>Маєте річ, яку шкода викидати?</h2>
-          <p>Зателефонуйте майстру — консультація безкоштовна.</p>
+          <p>Зателефонуйте майстру й опишіть задачу — він підкаже, що можна зробити.</p>
         </div>
         <div class="actions">
           <a class="btn btn--light" href={`tel:${m.phone}`}>{m.phoneDisplay}</a>
@@ -248,7 +248,7 @@ const jsonld = [
   .small { font-size: 14px; }
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
   .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; display: grid; }
   .steps p { margin-top: 6px; }
   .faq { display: grid; gap: 12px; max-width: 820px; }
   .faq summary { font-weight: 600; cursor: pointer; }
