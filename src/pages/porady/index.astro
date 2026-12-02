@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../lib/site';
 import { categories, categoryKeys } from '../../lib/categories';
@@ -35,12 +36,9 @@ const jsonld = {
       <section class="panel" id={g.key} aria-labelledby={`h-${g.key}`}>
         <h2 id={`h-${g.key}`}><Icon name={g.cat.icon} /> {g.cat.long}</h2>
         <p class="panel__sub">{g.items.length} {g.items.length === 1 ? 'стаття' : g.items.length < 5 ? 'статті' : 'статей'}{g.cat.service && <> · майстер: <a href={g.cat.service.href}>{g.cat.service.name}</a></>}</p>
-        {g.items.map((e) => (
-          <a class="row" href={`/porady/${e.id}/`}>
-            <span><strong>{e.data.title}</strong><span>{e.data.description}</span></span>
-            <span class="row__go"><Icon name="arrow" size={18} /></span>
-          </a>
-        ))}
+        <div class="cards">
+          {g.items.map((e, i) => <ArticleCard entry={e} showCat={false} eager={i < 2 && g === groups[0]} />)}
+        </div>
       </section>
     ))}
   </div>

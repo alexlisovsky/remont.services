@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { photoFor } from '../../lib/unsplash';
 import { getCollection, render } from 'astro:content';
 import { site, lisovskyi, eduard } from '../../lib/site';
 import { categories } from '../../lib/categories';
@@ -30,6 +32,7 @@ const related = all
 
 const fmt = (dt: Date) => dt.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
 const updated = d.updated ?? d.published;
+const ph = photoFor(entry.id, 1200, 0.5);
 const toc = headings.filter((h) => h.depth === 2);
 
 const jsonld = [
@@ -47,6 +50,7 @@ const jsonld = [
     abstract: d.answer,
     citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
     about: cat.label,
+    ...(ph ? { image: ph.og } : {}),
   },
   ...(d.faq.length
     ? [{
@@ -66,7 +70,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${d.title} — remont.services`} description={d.description} jsonld={jsonld} call={master ? { phone: master.phone, label: `Зателефонувати: ${master.name}` } : undefined}>
+<Base title={`${d.title} — remont.services`} description={d.description} ogImage={ph?.og} jsonld={jsonld} call={master ? { phone: master.phone, label: `Зателефонувати: ${master.name}` } : undefined}>
   <article class="wrap art">
     <nav class="chips crumbs" aria-label="Навігація">
       <a class="chip" href="/porady/">Поради</a>
@@ -74,6 +78,13 @@ const jsonld = [
     </nav>
     <h1>{d.title}</h1>
     <p class="meta muted">Оновлено <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time> · Редакція remont.services · за інструкціями виробників</p>
+
+    {ph && (
+      <figure class="hero">
+        <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 760px) 720px, 94vw" width="1200" height="600" alt={ph.alt} fetchpriority="high" decoding="async" />
+        <figcaption>Фото: <a href={ph.profile} rel="noopener">{ph.credit}</a> / <a href={ph.page} rel="noopener">Unsplash</a></figcaption>
+      </figure>
+    )}
 
     <aside class="tile tile--yellow answer" aria-label="Коротка відповідь">
       <span class="tile__label">Коротко</span>
@@ -127,13 +138,9 @@ const jsonld = [
     {related.length > 0 && (
       <section class="panel" aria-labelledby="rel-h">
         <h2 id="rel-h">Читайте також</h2>
-        {related.map((r) => (
-          <a class="row" href={`/porady/${r.id}/`}>
-            <span class="row__ic"><Icon name={categories[r.data.category].icon} size={20} /></span>
-            <span><strong>{r.data.title}</strong><span>{categories[r.data.category].long}</span></span>
-            <span class="row__go"><Icon name="arrow" size={18} /></span>
-          </a>
-        ))}
+        <div class="cards">
+          {related.map((r) => <ArticleCard entry={r} />)}
+        </div>
       </section>
     )}
   </article>
@@ -142,6 +149,10 @@ const jsonld = [
 <style>
   .art { padding-top: 20px; }
   .crumbs { margin-bottom: 18px; }
+  .hero { margin: 0 0 12px; }
+  .hero img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--r); background: #e2e2e2; }
+  .hero figcaption { font-size: 12px; color: var(--muted); padding: 6px 6px 0; }
+  .hero figcaption a { color: inherit; }
   .crumbs .chip { color: var(--ink); }
   .art h1 { font-size: clamp(2rem, 6.4vw, 3rem); }
   .meta { font-size: 13px; margin-bottom: 16px; }
