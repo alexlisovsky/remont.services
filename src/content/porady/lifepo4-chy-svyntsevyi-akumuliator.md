@@ -57,4 +57,4 @@ Battery University пояснює, що ресурс свинцевого аку
 3. **Паспортний ресурс циклів** і умови, за яких його виміряно.
 4. **Гарантія і сервіс** в Україні.
 
-Як доглядати за вже встановленою системою — у статтях [догляд за гібридним інвертором](/porady/dohliad-za-hibrydnym-invertorom/) і [як зберігати зарядну станцію](/porady/yak-zberihaty-zariadnu-stantsiiu/).
+Як доглядати за вже встановленою системою — у статтях [догляд за гібридним інвертором](/porady/invertory/dohliad-za-hibrydnym-invertorom/) і [як зберігати зарядну станцію](/porady/akumuliatory/yak-zberihaty-zariadnu-stantsiiu/).

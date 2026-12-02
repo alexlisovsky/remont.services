@@ -45,4 +45,4 @@ sources:
 
 ## Інвертор, генератор чи зарядна станція?
 
-Якщо ще обираєте, порівняння — у статті [генератор, інвертор чи зарядна станція](/porady/henerator-invertor-chy-zariadna-stantsiia/).
+Якщо ще обираєте, порівняння — у статті [генератор, інвертор чи зарядна станція](/porady/invertory/henerator-invertor-chy-zariadna-stantsiia/).
