@@ -56,6 +56,7 @@ const dock = [
   <footer class="wrap foot">
     <p><strong>remont.services</strong> — перевірені майстри з ремонту в Києві і поради з догляду за речами.</p>
     <p class="muted">Ціну й терміни майстер називає після огляду. Поради спираються на інструкції виробників — посилання в кожній статті.</p>
+    <p class="muted credit">design <a href="https://ftr.media" rel="noopener">ftr.media</a></p>
   </footer>
 
   <nav class="dock" aria-label="Швидка навігація">
@@ -216,6 +217,8 @@ const dock = [
 
   .foot { padding-top: 24px; padding-bottom: 24px; font-size: 13px; }
   .foot p { margin: 4px 0; }
+  .foot .credit { margin-top: 12px; }
+  .foot .credit a { color: var(--ink); }
 
   details.card summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
   details.card summary::after { content: '+'; color: var(--muted); font-weight: 400; }
