@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { site } from '../lib/site';
+import shoes from '../assets/remont-vzuttia/brogues-pislia-remontu.jpg';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.url + '/',
+  inLanguage: 'uk',
+  description: 'Каталог перевірених майстрів з ремонту речей у Києві.',
+};
+---
+<Base
+  title="remont.services — ремонт речей у Києві у перевірених майстрів"
+  description="Знайдіть майстра, який полагодить річ, а не продасть нову. Перший розділ — ремонт взуття та виготовлення шкіряних ремінців для годинників у Києві."
+  jsonld={jsonld}
+>
+  <section class="hero section">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow">Київ · ремонт замість викидання</p>
+        <h1>Полагодимо те, що вам дороге.</h1>
+        <p class="lead">remont.services збирає майстрів, яким можна довірити улюблену річ. Ми показуємо реальні роботи, пояснюємо, що реально полагодити, і даємо прямий контакт майстра.</p>
+        <div class="actions">
+          <a class="btn btn--main" href="/remont-vzuttia-ta-remeniv/">Ремонт взуття та ремінців →</a>
+        </div>
+      </div>
+      <Image src={shoes} alt="Чоловічі броги кольору бордо після реставрації у Творчій майстерні Лісовського" widths={[480, 760, 946]} sizes="(min-width: 760px) 50vw, 100vw" class="hero__img" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Розділи</h2>
+      <div class="grid grid--3">
+        <a class="card cat" href="/remont-vzuttia-ta-remeniv/">
+          <h3>Взуття та шкіряні ремінці</h3>
+          <p class="muted">Ремонт взуття будь-якої складності, ремінці для годинників зі шкіри крокодила й пітона.</p>
+          <span class="go">Відкрити →</span>
+        </a>
+        <div class="card cat cat--soon" aria-disabled="true">
+          <h3>Одяг і сумки</h3>
+          <p class="muted">Розділ готується.</p>
+        </div>
+        <div class="card cat cat--soon" aria-disabled="true">
+          <h3>Техніка та дрібна електроніка</h3>
+          <p class="muted">Розділ готується.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="wrap">
+      <h2>Як це працює</h2>
+      <ol class="grid grid--3 steps">
+        <li class="card"><strong>Оберіть розділ</strong><p class="muted">Подивіться роботи майстра, щоб зрозуміти рівень.</p></li>
+        <li class="card"><strong>Зателефонуйте майстру</strong><p class="muted">Опишіть проблему або надішліть фото. Без посередників і комісій.</p></li>
+        <li class="card"><strong>Принесіть річ на огляд</strong><p class="muted">Точну ціну й терміни майстер назве, коли побачить річ.</p></li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 40px; }
+  .hero__in { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 860px) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 36em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero__img { border-radius: var(--r); aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+  .cat { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+  .cat h3 { font-size: 1.2rem; }
+  .cat .go { margin-top: auto; color: var(--accent); font-weight: 600; }
+  a.cat:hover { border-color: var(--accent); }
+  .cat--soon { opacity: .6; }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .steps p { margin: 6px 0 0; }
+</style>
