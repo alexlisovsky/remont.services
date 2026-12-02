@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { site, lisovskyi as m } from '../../lib/site';
@@ -27,6 +28,7 @@ const articles = (await getCollection('porady'))
 const link = (id: string) => `/porady/${id}/`;
 
 // Типові роботи: формулювання = як люди шукають (JTBD + пошукові запити)
+const svcIcon = (h: string) => /Ремін|Крокодил/.test(h) ? 'watch' : /кросів/i.test(h) ? 'shoe' : 'wrench';
 const services = [
   { h: 'Профілактика підошви', p: 'Тонка гумова накладка на нову чи відремонтовану шкіряну підошву: менше ковзає і довше служить.', a: 'remont-chy-nove-vzuttia' },
   { h: 'Заміна набійок', p: 'Чоловічі й жіночі набійки, зокрема на шпильках. Вчасна заміна береже сам каблук.', a: 'koly-minyaty-nabiiky' },
@@ -130,229 +132,186 @@ const jsonld = [
   description="Ремонт взуття будь-якої складності: набійки, підошви, замки. Ремінці для годинників з крокодила та пітона. Київ, вул. Петра Нестерова, 3. Рейтинг 5,0 у Google."
   ogImage={og.src}
   jsonld={jsonld}
+  call={{ phone: m.phone, label: `Зателефонувати в ${m.name}` }}
 >
-  <nav class="wrap crumbs" aria-label="Навігація">
-    <a href="/">Головна</a> / <span>Взуття та ремінці</span>
-  </nav>
+  <div class="wrap">
+    <nav class="chips crumbs" aria-label="Навігація">
+      <a class="chip" href="/">Головна</a>
+      <span class="chip is-on">Ремонт взуття</span>
+    </nav>
+    <h1 class="hello"><span class="grey">Майстерня Лісовського,</span>ремонт взуття і ремінців для годинників</h1>
+    <ul class="chips">
+      <li class="chip">Київ</li>
+      <li class="chip">★ {g.rating.toFixed(1).replace('.', ',')} · {g.reviewCount} відгуків</li>
+      <li class="chip">майстер Олег Лісовський</li>
+    </ul>
+    <a class="pill" href={g.mapsUrl} rel="noopener" data-open-status>
+      <span data-status-ic aria-hidden="true">🕘</span> <span data-status-text>Пн–Пт 11:00–19:00, Сб 11:00–17:00</span>
+      <span class="meta">за Google Maps</span>
+    </a>
 
-  <section class="section hero">
-    <div class="wrap hero__in">
-      <div>
-        <p class="eyebrow">Київ · {m.name}</p>
-        <h1>Ремонт взуття та шкіряні ремінці для годинників</h1>
-        <p class="lead">Майстер Олег Лісовський повертає до життя улюблене взуття і вручну робить ремінці для годинників, зокрема з крокодила й пітона. Майстерня — у Києві на вулиці Петра Нестерова, 3.</p>
-        <div class="actions">
-          <a class="btn btn--main" href={`tel:${m.phone}`}>Зателефонувати {m.phoneDisplay}</a>
-          <a class="btn" href={g.mapsUrl} rel="noopener">Маршрут у Google Maps</a>
-        </div>
-        <ul class="facts">
-          <li><strong>★ {g.rating.toFixed(1).replace('.', ',')}</strong> — {g.reviewCount} відгуків на Google Maps</li>
-          <li>Пн–Пт 11:00–19:00, Сб 11:00–17:00</li>
-          <li>Ціну називають після огляду речі</li>
-        </ul>
+    <Image src={broguesAfter} alt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва" widths={[480, 760, 946]} sizes="(min-width: 800px) 728px, 100vw" class="hero-img" loading="eager" />
+
+    <div class="tiles">
+      <a class="tile tile--yellow" href={g.mapsUrl} rel="noopener">
+        <span class="tile__label">Рейтинг</span><span class="dot dot--on" aria-hidden="true"></span>
+        <Icon name="star" />
+        <span class="tile__value">{g.rating.toFixed(1).replace('.', ',')}</span>
+        <span class="tile__sub">{g.reviewCount} відгуків на Google Maps</span>
+      </a>
+      <a class="tile" href={`tel:${m.phone}`}>
+        <span class="tile__label">Телефон</span><span class="dot dot--on" aria-hidden="true"></span>
+        <Icon name="call" />
+        <span class="tile__value">096 756 02 17</span>
+        <span class="tile__sub">Viber: надішліть фото</span>
+      </a>
+      <a class="tile" href={g.mapsUrl} rel="noopener">
+        <span class="tile__label">Адреса</span><span class="dot" aria-hidden="true"></span>
+        <Icon name="pin" />
+        <span class="tile__value">Нестерова, 3</span>
+        <span class="tile__sub">{g.address.city}, {g.address.postalCode} · маршрут</span>
+      </a>
+      <div class="tile">
+        <span class="tile__label">Графік</span><span class="dot" aria-hidden="true"></span>
+        <Icon name="clock" />
+        <span class="tile__value">11:00–19:00</span>
+        <span class="tile__sub">Сб до 17:00 · Нд вихідний</span>
       </div>
-      <Image src={broguesAfter} alt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва" widths={[480, 760, 946]} sizes="(min-width: 860px) 50vw, 100vw" class="hero__img" loading="eager" />
     </div>
-  </section>
 
-  <section class="section" id="poslugy">
-    <div class="wrap">
-      <h2>Що ремонтують у майстерні</h2>
-      <p class="muted">Типові роботи. Якщо вашої задачі немає в списку — зателефонуйте, майстер скаже, чи візьметься.</p>
-      <div class="grid grid--4">
-        {services.map((s) => (
-          <div class="card svc">
-            <h3>{s.h}</h3>
-            <p class="muted">{s.p}</p>
-            {s.a && <a class="more" href={link(s.a)}>Порада →</a>}
+    <p class="lead panel intro">Майстер Олег Лісовський повертає до життя улюблене взуття і вручну робить ремінці для годинників, зокрема з крокодила й пітона. Ціну називає після огляду речі, напряму, без посередників.</p>
+
+    <section class="panel" id="poslugy" aria-labelledby="svc-h">
+      <h2 id="svc-h"><Icon name="wrench" /> Що ремонтують</h2>
+      <p class="panel__sub">типові роботи · вашої задачі немає — зателефонуйте</p>
+      {services.map((s) => (
+        s.a ? (
+          <a class="row" href={link(s.a)}>
+            <span class="row__ic"><Icon name={svcIcon(s.h)} size={20} /></span>
+            <span><strong>{s.h}</strong><span>{s.p}</span></span>
+            <span class="row__go"><Icon name="arrow" size={18} /></span>
+          </a>
+        ) : (
+          <div class="row">
+            <span class="row__ic"><Icon name={svcIcon(s.h)} size={20} /></span>
+            <span><strong>{s.h}</strong><span>{s.p}</span></span>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+        )
+      ))}
+    </section>
 
-  <section class="section" id="vidguky">
-    <div class="wrap">
-      <div class="rv-head">
-        <div>
-          <h2>Відгуки клієнтів</h2>
-          <p class="muted">З Google Maps, мовою оригіналу. Публікуємо з дозволу власника майстерні.</p>
-        </div>
-        <a class="rating card" href={g.mapsUrl} rel="noopener">
-          <span class="big">{g.rating.toFixed(1).replace('.', ',')}</span>
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <span class="muted">{g.reviewCount} відгуків · Google</span>
-        </a>
-      </div>
-      <ul class="reviews">
-        {g.reviews.map((r) => (
-          <li class="card">
-            <blockquote>
-              <span class="stars" aria-label={`Оцінка ${r.rating} з 5`}>{'★'.repeat(r.rating)}</span>
-              <p>{r.text}</p>
-              <footer><cite>{r.author}</cite> · Google Maps, {r.when}</footer>
-            </blockquote>
-          </li>
-        ))}
-      </ul>
-      <p><a href={g.mapsUrl} rel="noopener">Усі відгуки на Google Maps →</a></p>
-    </div>
-  </section>
+    <section class="panel" id="vidguky" aria-labelledby="rv-h">
+      <h2 id="rv-h"><Icon name="star" /> Відгуки клієнтів</h2>
+      <p class="panel__sub">з Google Maps, мовою оригіналу · публікуємо з дозволу власника майстерні</p>
+      {g.reviews.map((r) => (
+        <blockquote class="review">
+          <span class="stars" aria-label={`Оцінка ${r.rating} з 5`}>{'★'.repeat(r.rating)}</span>
+          <p>{r.text}</p>
+          <footer><cite>{r.author}</cite> · Google Maps, {r.when}</footer>
+        </blockquote>
+      ))}
+      <p class="more"><a class="btn" href={g.mapsUrl} rel="noopener">Усі відгуки на Google Maps</a></p>
+    </section>
 
-  <section class="section" id="roboty">
-    <div class="wrap">
-      <h2>Роботи майстерні</h2>
-      <p class="muted">Фото зі сторінки майстерні у <a href={m.facebook} rel="noopener">Facebook</a>.</p>
+    <section class="panel" id="roboty" aria-labelledby="w-h">
+      <h2 id="w-h">Роботи майстерні</h2>
+      <p class="panel__sub">фото зі сторінки майстерні у <a href={m.facebook} rel="noopener">Facebook</a></p>
       <div class="gallery">
         {gallery.map((gi) => (
-          <figure>
-            <Image src={gi.src} alt={gi.alt} widths={[360, 600]} sizes="(min-width: 860px) 25vw, 50vw" loading="lazy" />
-          </figure>
+          <figure><Image src={gi.src} alt={gi.alt} widths={[360, 600]} sizes="(min-width: 800px) 180px, 50vw" loading="lazy" /></figure>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap grid grid--2 master">
-      <Image src={master} alt="Майстер Олег Лісовський тримає шкіру пітона в майстерні" widths={[360, 738]} sizes="(min-width: 760px) 40vw, 100vw" class="master__img" loading="lazy" />
+    <section class="panel master" aria-labelledby="m-h">
+      <Image src={master} alt="Майстер Олег Лісовський тримає шкіру пітона в майстерні" widths={[360, 738]} sizes="(min-width: 640px) 300px, 100vw" class="master__img" loading="lazy" />
       <div>
         <p class="eyebrow">Майстер</p>
-        <h2>{m.master}</h2>
+        <h2 id="m-h">{m.master}</h2>
         <p>Власник Творчої майстерні Лісовського у Києві. Займається виробництвом і ремонтом взуття та шкіряних виробів, а ще — ремінцями для годинників з екзотичної шкіри.</p>
         <p class="muted small">Офіційно: {m.legal}, КВЕД {m.kved.map((k) => `${k.code} (${k.label})`).join(', ')}. <a href={m.youcontrol} rel="noopener">Дані на YouControl</a>.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="kontakty">
-    <div class="wrap grid grid--2 contact">
-      <div>
-        <h2>Як знайти</h2>
-        <dl>
-          <dt>Адреса</dt><dd>{addressLine}, {g.address.postalCode}</dd>
-          <dt>Графік</dt>
-          <dd>{g.hours.map((h) => <span class="hrow"><span>{h.days}</span><span>{h.time}</span></span>)}</dd>
-          <dt>Телефон</dt><dd><a href={`tel:${m.phone}`}>{m.phoneDisplay}</a></dd>
-          <dt>Email</dt><dd><a href={`mailto:${m.email}`}>{m.email}</a></dd>
-        </dl>
-        <p class="muted small">Графік — за даними Google Maps на {new Date(g.checked).toLocaleDateString('uk-UA')}. У свята краще уточнити телефоном.</p>
-      </div>
+    <section class="panel" id="kontakty" aria-labelledby="c-h">
+      <h2 id="c-h"><Icon name="pin" /> Як знайти</h2>
+      <p class="panel__sub">{addressLine}, {g.address.postalCode} · графік за Google Maps на {new Date(g.checked).toLocaleDateString('uk-UA')}</p>
       <iframe class="map" src={mapEmbed} title={`Карта: ${m.name}, ${addressLine}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </section>
-
-  <section class="section" id="yak">
-    <div class="wrap">
-      <h2>Як замовити</h2>
-      <ol class="grid grid--3 steps">
-        <li class="card"><strong>Зателефонуйте</strong><p class="muted">Опишіть, що сталося з річчю. Фото у Viber допоможе одразу оцінити роботу.</p></li>
-        <li class="card"><strong>Принесіть річ</strong><p class="muted">Майстер подивиться, запропонує варіанти й назве ціну та термін.</p></li>
-        <li class="card"><strong>Заберіть готове</strong><p class="muted">Для ремінця візьміть годинник — підігнати довжину на місці.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="porady">
-    <div class="wrap">
-      <h2>Поради з догляду</h2>
-      <p class="muted">Щоб ремонт знадобився якомога пізніше. Інструкції спираються на рекомендації виробників взуття та засобів догляду.</p>
-      <ul class="grid grid--3 arts">
-        {articles.map((a) => (
-          <li class="card"><a href={link(a.id)}>{a.data.title}</a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap">
-      <h2>Часті питання</h2>
-      <div class="faq">
-        {faq.map((f) => (
-          <details class="card">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+      <div class="hours">
+        {g.hours.map((h) => <div class="row"><span><strong>{h.days}</strong></span><span class="row__go">{h.time}</span></div>)}
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="cta">
-        <div>
-          <h2>Маєте річ, яку шкода викидати?</h2>
-          <p>Зателефонуйте майстру й опишіть задачу — він підкаже, що можна зробити.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn--light" href={`tel:${m.phone}`}>{m.phoneDisplay}</a>
-          <a class="btn btn--ghost" href={g.mapsUrl} rel="noopener">Як дістатися</a>
-        </div>
+      <div class="actions">
+        <a class="btn btn--main" href={`tel:${m.phone}`}>Зателефонувати</a>
+        <a class="btn soft" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Viber</a>
+        <a class="btn soft" href={`mailto:${m.email}`}>Email</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <a class="callbar" href={`tel:${m.phone}`}>Зателефонувати майстру</a>
+    <section class="panel" id="porady" aria-labelledby="p-h">
+      <h2 id="p-h"><Icon name="book" /> Поради з догляду</h2>
+      <p class="panel__sub">щоб ремонт знадобився якомога пізніше</p>
+      {articles.map((a) => (
+        <a class="row" href={link(a.id)}>
+          <span><strong>{a.data.title}</strong></span>
+          <span class="row__go"><Icon name="arrow" size={18} /></span>
+        </a>
+      ))}
+    </section>
+
+    <section class="panel" id="faq" aria-labelledby="f-h">
+      <h2 id="f-h">Часті питання</h2>
+      {faq.map((f) => (
+        <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ hours: g.hours }}>
+    (function () {
+      try {
+        var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Kyiv' }));
+        var map = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        var day = map[now.getDay()];
+        var mins = now.getHours() * 60 + now.getMinutes();
+        var today = hours.find(function (h) { return h.schema.indexOf(day) !== -1; });
+        var t = document.querySelector('[data-status-text]'), ic = document.querySelector('[data-status-ic]');
+        var toM = function (s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; };
+        if (today && mins >= toM(today.opens) && mins < toM(today.closes)) { ic.textContent = '🟢'; t.textContent = 'Відчинено · до ' + today.closes; }
+        else { ic.textContent = '⚪'; t.textContent = 'Зачинено зараз · Пн–Пт 11–19, Сб 11–17'; }
+      } catch (e) {}
+    })();
+  </script>
 </Base>
 
 <style>
-  .crumbs { font-size: 14px; color: var(--muted); padding-top: 16px; }
-  .crumbs a { color: var(--muted); }
-  .hero { padding-top: 24px; }
-  .hero__in { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 860px) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
-  .lead { font-size: 1.15rem; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .facts { display: grid; gap: 6px; padding: 0; margin: 24px 0 0; list-style: none; font-size: 15px; }
-  .facts li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
-  .hero__img { border-radius: var(--r); aspect-ratio: 16/10; object-fit: cover; width: 100%; }
-  h3 { font-size: 1.1rem; }
-  .card p { margin: 0; }
-  .grid--4 { display: grid; gap: 16px; }
-  @media (min-width: 640px) { .grid--4 { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .grid--4 { grid-template-columns: repeat(4, 1fr); } }
-  .svc { display: flex; flex-direction: column; }
-  .svc .more { margin-top: 12px; font-weight: 600; font-size: 15px; }
-  .rv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-  .rating { display: grid; justify-items: center; text-decoration: none; color: var(--ink); min-width: 170px; }
-  .rating .big { font-size: 2.6rem; font-weight: 800; line-height: 1; }
-  .stars { color: #e7a500; letter-spacing: 2px; }
-  .reviews { list-style: none; padding: 0; margin: 20px 0; columns: 1; column-gap: 16px; }
-  @media (min-width: 700px) { .reviews { columns: 2; } }
-  @media (min-width: 1000px) { .reviews { columns: 3; } }
-  .reviews li { break-inside: avoid; margin-bottom: 16px; }
-  .reviews blockquote { margin: 0; }
-  .reviews p { margin: 8px 0; }
-  .reviews footer { font-size: 14px; color: var(--muted); }
-  .reviews cite { font-style: normal; font-weight: 600; color: var(--ink); }
-  .gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
-  @media (min-width: 860px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+  .crumbs { margin: 18px 0 0; }
+  .crumbs .chip { color: var(--ink); }
+  .crumbs .chip.is-on { color: #fff; }
+  .hello { margin-top: 18px; }
+  .hero-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r); margin-bottom: 8px; }
+  .intro { color: #333; }
+  .review { margin: 8px 0 0; background: var(--soft); border-radius: 18px; padding: 14px 16px; }
+  .review p { margin: 6px 0; }
+  .review footer { font-size: 12px; color: var(--muted); }
+  .review cite { font-style: normal; font-weight: 600; color: var(--ink); }
+  .stars { color: #e7a500; letter-spacing: 2px; font-size: 13px; }
+  .more { margin: 12px 0 0; }
+  .more .btn, .btn.soft { background: var(--soft); }
+  .more .btn { width: 100%; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  @media (min-width: 640px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
   .gallery figure { margin: 0; }
-  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
-  .master { align-items: center; }
-  .master__img { border-radius: var(--r); max-height: 560px; width: 100%; object-fit: cover; object-position: top; }
-  .small { font-size: 14px; }
-  .contact dl { display: grid; grid-template-columns: 90px 1fr; gap: 10px 16px; margin: 0 0 12px; }
-  .contact dt { color: var(--muted); }
-  .contact dd { margin: 0; }
-  .hrow { display: flex; gap: 12px; } .hrow span:first-child { min-width: 52px; }
-  .map { width: 100%; min-height: 320px; border: 0; border-radius: var(--r); background: var(--soft); }
-  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
-  .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
-  .steps p { margin-top: 6px; }
-  .arts { list-style: none; padding: 0; }
-  .arts a { font-weight: 600; color: var(--ink); }
-  .faq { display: grid; gap: 12px; max-width: 820px; }
-  .faq summary { font-weight: 600; cursor: pointer; }
-  .faq p { margin-top: 10px; color: var(--muted); }
-  .cta { background: var(--ink); color: #fff; border-radius: 28px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
-  .cta p { margin: 0; color: #d9d1c8; }
-  .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
-  .btn--ghost { border-color: #fff; color: #fff; }
-  .callbar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--accent); color: #fff; text-align: center; padding: 14px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); z-index: 4; }
-  @media (min-width: 760px) { .callbar { display: none; } }
-  @media (max-width: 759px) { :global(.foot) { padding-bottom: 90px; } }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .master { display: grid; gap: 16px; align-items: center; }
+  @media (min-width: 640px) { .master { grid-template-columns: 260px 1fr; } }
+  .master__img { width: 100%; max-height: 380px; object-fit: cover; object-position: top; border-radius: 22px; }
+  .master h2 { display: block; }
+  .map { width: 100%; height: 260px; border: 0; border-radius: 22px; background: var(--soft); }
+  .hours .row { margin-top: 6px; }
+  .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
+  .panel__sub a { color: var(--ink); }
 </style>
