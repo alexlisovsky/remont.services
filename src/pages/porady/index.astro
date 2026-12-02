@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../lib/site';
+import { categories, type CategoryKey } from '../../lib/categories';
+
+const all = (await getCollection('porady')).sort((a, b) => a.data.order - b.data.order);
+const groups = (Object.keys(categories) as CategoryKey[]).map((k) => ({
+  key: k,
+  label: categories[k].label,
+  items: all.filter((e) => e.data.category === k),
+})).filter((g) => g.items.length);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Поради з догляду та ремонту',
+  url: site.url + '/porady/',
+  inLanguage: 'uk',
+  hasPart: all.map((e) => ({ '@type': 'Article', headline: e.data.title, url: `${site.url}/porady/${e.id}/` })),
+};
+---
+<Base
+  title="Поради з догляду за взуттям, ремінцями та смартфонами — remont.services"
+  description="Перевірені інструкції: як доглядати за шкірою й замшею, сушити взуття, прибрати сіль, зберігати ремінець годинника, що робити, якщо телефон упав у воду."
+  jsonld={jsonld}
+>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Поради</p>
+      <h1>Як продовжити життя речам</h1>
+      <p class="lead">Короткі й практичні інструкції на основі рекомендацій виробників. Якщо річ уже пошкоджена — у кожній статті є контакт майстра.</p>
+      {groups.map((g) => (
+        <section class="group" id={g.key}>
+          <h2>{g.label}</h2>
+          <ul class="grid grid--2">
+            {g.items.map((e) => (
+              <li class="card"><a href={`/porady/${e.id}/`}>{e.data.title}</a><p class="muted">{e.data.description}</p></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
+  .group { margin-top: 40px; }
+  ul { list-style: none; padding: 0; }
+  li a { font-weight: 600; color: var(--ink); font-size: 1.1rem; }
+  li p { margin: 6px 0 0; font-size: 15px; }
+</style>
