@@ -15,7 +15,7 @@ const jsonld = {
 ---
 <Base
   title="remont.services — ремонт речей у Києві у перевірених майстрів"
-  description="Знайдіть майстра, який полагодить річ, а не продасть нову. Перший розділ — ремонт взуття та виготовлення шкіряних ремінців для годинників у Києві."
+  description="Знайдіть майстра, який полагодить річ, а не продасть нову. Ремонт взуття і шкіряних ремінців для годинників, складна пайка й відновлення смартфонів, поради з догляду."
   jsonld={jsonld}
 >
   <section class="hero section">
@@ -25,7 +25,8 @@ const jsonld = {
         <h1>Полагодимо те, що вам дороге.</h1>
         <p class="lead">remont.services збирає майстрів, яким можна довірити улюблену річ. Ми показуємо реальні роботи, пояснюємо, що реально полагодити, і даємо прямий контакт майстра.</p>
         <div class="actions">
-          <a class="btn btn--main" href="/remont-vzuttia-ta-remeniv/">Ремонт взуття та ремінців →</a>
+          <a class="btn btn--main" href="/remont-vzuttia-ta-remeniv/">Ремонт взуття →</a>
+          <a class="btn" href="/remont-smartfoniv/">Ремонт смартфонів →</a>
         </div>
       </div>
       <Image src={shoes} alt="Чоловічі броги кольору бордо після реставрації у Творчій майстерні Лісовського" widths={[480, 760, 946]} sizes="(min-width: 760px) 50vw, 100vw" class="hero__img" loading="eager" />
@@ -41,14 +42,16 @@ const jsonld = {
           <p class="muted">Ремонт взуття будь-якої складності, ремінці для годинників зі шкіри крокодила й пітона.</p>
           <span class="go">Відкрити →</span>
         </a>
-        <div class="card cat cat--soon" aria-disabled="true">
-          <h3>Одяг і сумки</h3>
-          <p class="muted">Розділ готується.</p>
-        </div>
-        <div class="card cat cat--soon" aria-disabled="true">
-          <h3>Техніка та дрібна електроніка</h3>
-          <p class="muted">Розділ готується.</p>
-        </div>
+        <a class="card cat" href="/remont-smartfoniv/">
+          <h3>Ремонт смартфонів</h3>
+          <p class="muted">Складна пайка плат, телефони після води і ті, що не вмикаються, відновлення даних.</p>
+          <span class="go">Відкрити →</span>
+        </a>
+        <a class="card cat" href="/porady/">
+          <h3>Поради з догляду</h3>
+          <p class="muted">Як доглядати за шкірою й замшею, сушити взуття, рятувати телефон після води — за рекомендаціями виробників.</p>
+          <span class="go">Читати →</span>
+        </a>
       </div>
     </div>
   </section>
