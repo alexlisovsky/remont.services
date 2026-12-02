@@ -1,0 +1,73 @@
+---
+// Каталог ремонту: Розділ → Категорія (хаб послуг, якщо є майстер; інакше — поради теми).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import MediaCard from '../../components/MediaCard.astro';
+import MasterCard from '../../components/MasterCard.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { categories, sections, categoriesIn, type CategoryKey } from '../../lib/categories';
+import { paths, abs, breadcrumbLd } from '../../lib/paths';
+import { masters, mastersFor } from '../../lib/masters';
+import { servicesIn } from '../../lib/services';
+import { inCategory } from '../../lib/articles';
+
+const card = async (k: CategoryKey) => {
+  const ms = mastersFor(k);
+  const arts = await inCategory(k);
+  const svc = servicesIn(k);
+  return {
+    k,
+    href: ms.length ? paths.remontCat(k) : paths.poradyCat(k),
+    meta: ms.length ? `${ms.map((m) => m.name).join(', ')} · ${svc.length} ${svc.length === 1 ? 'послуга' : svc.length < 5 ? 'послуги' : 'послуг'}` : `майстер — скоро · ${arts.length} ${arts.length === 1 ? 'порада' : arts.length < 5 ? 'поради' : 'порад'}`,
+    more: ms.length ? 'Послуги і майстри' : 'Поради',
+    image: svc[0]?.image ?? (arts[0] ? { unsplash: arts[0].id } : null),
+  };
+};
+const groups = await Promise.all(sections.map(async (sec) => ({ sec, cards: await Promise.all(categoriesIn(sec.key).map(card)) })));
+const crumbs = [{ name: 'Головна', href: paths.home }, { name: 'Ремонт', href: paths.remont }];
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Ремонт у Києві: перевірені майстри',
+    url: abs(paths.remont),
+    inLanguage: 'uk',
+    hasPart: groups.flatMap((g) => g.cards.map((c) => ({ '@type': 'WebPage', name: categories[c.k].repair, url: abs(c.href) }))),
+  },
+  breadcrumbLd(crumbs),
+];
+---
+<Base
+  title="Ремонт у Києві: взуття, ремінці, смартфони — перевірені майстри | remont.services"
+  description="Каталог перевірених майстрів за розділами: ремонт взуття і ремінців для годинників у Києві, ремонт смартфонів з відправкою Новою Поштою. Контакти напряму, без посередників."
+  jsonld={jsonld}
+>
+  <div class="wrap">
+    <Crumbs items={crumbs} />
+    <h1 class="hello"><span class="grey">Ремонт,</span>перевірені майстри за розділами</h1>
+    <ul class="chips">
+      {groups.map((g) => <li><a class="chip" href={`#${g.sec.key}`}>{g.sec.label}</a></li>)}
+    </ul>
+
+    {groups.map((g) => (
+      <section class="panel" id={g.sec.key} aria-labelledby={`h-${g.sec.key}`}>
+        <h2 id={`h-${g.sec.key}`}>{g.sec.label}</h2>
+        <p class="panel__sub">{g.sec.lead}</p>
+        {g.cards.map((c) => (
+          <MediaCard title={categories[c.k].repair} text={categories[c.k].blurb} meta={c.meta} href={c.href} more={c.more} image={c.image} icon={categories[c.k].icon} />
+        ))}
+      </section>
+    ))}
+
+    <section class="panel" aria-labelledby="m-h">
+      <h2 id="m-h"><Icon name="user" /> Майстри</h2>
+      <p class="panel__sub">телефонуйте напряму · ціна після огляду</p>
+      {masters.map((m) => <MasterCard master={m} />)}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .chips .chip { color: var(--ink); }
+  .panel { scroll-margin-top: 16px; }
+</style>

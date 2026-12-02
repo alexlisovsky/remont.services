@@ -1,0 +1,109 @@
+---
+// Хаб послуг категорії: /remont/{категорія}/ — генерується лише якщо є хоча б один майстер.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import MasterCard from '../../components/MasterCard.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { categories, categoryKeys, sectionOf, categoriesIn, type CategoryKey } from '../../lib/categories';
+import { paths, abs, breadcrumbLd } from '../../lib/paths';
+import { mastersFor, hasMaster } from '../../lib/masters';
+import { servicesIn } from '../../lib/services';
+import { inCategory } from '../../lib/articles';
+import { photoFor } from '../../lib/unsplash';
+
+export function getStaticPaths() {
+  return categoryKeys.filter(hasMaster).map((k) => ({ params: { slug: categories[k].slug }, props: { k } }));
+}
+
+const { k } = Astro.props as { k: CategoryKey };
+const cat = categories[k];
+const sec = sectionOf(k);
+const ms = mastersFor(k);
+const svc = servicesIn(k);
+const arts = await inCategory(k);
+const siblings = categoriesIn(sec.key).filter((x) => x !== k);
+const local = ms.every((m) => m.area.startsWith('Київ'));
+const where = local ? 'у Києві' : 'з доставкою Новою Поштою';
+const crumbs = [
+  { name: 'Головна', href: paths.home },
+  { name: 'Ремонт', href: paths.remont },
+  { name: cat.repair, href: paths.remontCat(k) },
+];
+const firstUnsplash = svc.find((s) => 'unsplash' in s.image)?.image as { unsplash: string } | undefined;
+const og = firstUnsplash ? photoFor(firstUnsplash.unsplash)?.og : undefined;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${cat.repair} ${where}`,
+    url: abs(paths.remontCat(k)),
+    itemListElement: svc.map((s, i) => {
+      const m = ms.find((x) => x.key === s.master)!;
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'Service', name: s.title, description: s.text, serviceType: cat.repair, provider: { '@type': 'LocalBusiness', name: m.name, telephone: m.phone, url: abs(paths.master(m.slug)) } },
+      };
+    }),
+  },
+  breadcrumbLd(crumbs),
+];
+---
+<Base
+  title={`${cat.repair} ${where} — перевірені майстри | remont.services`}
+  description={`${cat.repair} ${where}: ${svc.slice(0, 4).map((s) => s.title.toLowerCase()).join(', ')}. ${ms.map((m) => m.name).join(', ')} — телефонуйте напряму, ціна після огляду.`}
+  ogImage={og}
+  jsonld={jsonld}
+  call={{ phone: ms[0].phone, label: `Зателефонувати: ${ms[0].name}` }}
+>
+  <div class="wrap">
+    <Crumbs items={crumbs} />
+    <h1 class="hello"><span class="grey">{sec.label},</span>{cat.repair.toLowerCase()} {where}</h1>
+    <ul class="chips">
+      <li class="chip"><Icon name={cat.icon} size={16} /> {svc.length} {svc.length === 1 ? 'послуга' : svc.length < 5 ? 'послуги' : 'послуг'}</li>
+      <li class="chip">{ms.length} {ms.length === 1 ? 'майстер' : 'майстри'}</li>
+      <li class="chip">ціна після огляду</li>
+    </ul>
+
+    <section class="panel" aria-labelledby="m-h">
+      <h2 id="m-h"><Icon name="user" /> {ms.length === 1 ? 'Майстер' : 'Майстри'}</h2>
+      {ms.map((m) => <MasterCard master={m} />)}
+    </section>
+
+    <section class="panel" id="poslugy" aria-labelledby="s-h">
+      <h2 id="s-h"><Icon name="wrench" /> Послуги</h2>
+      <p class="panel__sub">типові роботи · вашої задачі немає — зателефонуйте майстру</p>
+      {svc.map((s) => <ServiceCard service={s} />)}
+    </section>
+
+    {arts.length > 0 && (
+      <section class="panel" aria-labelledby="a-h">
+        <h2 id="a-h"><Icon name="book" /> Поради: {cat.long.toLowerCase()}</h2>
+        <div class="cards">
+          {arts.slice(0, 4).map((a) => <ArticleCard entry={a} showCat={false} />)}
+        </div>
+        <p class="more"><a class="btn" href={paths.poradyCat(k)}>Усі поради теми <Icon name="arrow" size={16} /></a></p>
+      </section>
+    )}
+
+    {siblings.length > 0 && (
+      <section class="panel" aria-labelledby="o-h">
+        <h2 id="o-h">{sec.label}: інші розділи</h2>
+        {siblings.map((x) => (
+          <a class="row" href={hasMaster(x) ? paths.remontCat(x) : paths.poradyCat(x)}>
+            <span class="row__ic"><Icon name={categories[x].icon} size={18} /></span>
+            <span><strong>{categories[x].repair}</strong><span>{hasMaster(x) ? categories[x].blurb : 'майстер — скоро · поради'}</span></span>
+            <span class="row__go"><Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .more { margin: 14px 0 0; }
+  .more .btn { width: 100%; background: var(--soft); }
+</style>
