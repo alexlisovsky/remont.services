@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { site, lisovskyi, eduard } from '../../lib/site';
+import { categories } from '../../lib/categories';
+
+export async function getStaticPaths() {
+  const all = await getCollection('porady');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const cat = categories[d.category];
+const isPhone = d.category === 'smartfony';
+const master = isPhone
+  ? { name: `${eduard.name}, ремонт смартфонів`, phone: eduard.phone, phoneDisplay: eduard.phoneDisplay, href: eduard.path }
+  : { name: `${lisovskyi.master}, ${lisovskyi.name}`, phone: lisovskyi.phone, phoneDisplay: lisovskyi.phoneDisplay, href: lisovskyi.path };
+
+const url = `${site.url}/porady/${entry.id}/`;
+const all = await getCollection('porady');
+const related = all
+  .filter((e) => e.id !== entry.id && (e.data.category === d.category || (!isPhone && e.data.category !== 'smartfony')))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const fmt = (dt: Date) => dt.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+const updated = d.updated ?? d.published;
+const toc = headings.filter((h) => h.depth === 2);
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    inLanguage: 'uk',
+    mainEntityOfPage: url,
+    datePublished: d.published.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { '@type': 'Organization', name: 'Редакція remont.services', url: site.url + '/' },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url + '/', logo: { '@type': 'ImageObject', url: site.url + '/favicon.svg' } },
+    abstract: d.answer,
+    citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+    about: cat.label,
+  },
+  ...(d.faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }]
+    : []),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Поради', item: site.url + '/porady/' },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${d.title} — remont.services`} description={d.description} jsonld={jsonld}>
+  <nav class="wrap crumbs" aria-label="Навігація">
+    <a href="/">Головна</a> / <a href="/porady/">Поради</a> / <span>{cat.label}</span>
+  </nav>
+  <article class="wrap art">
+    <header>
+      <p class="eyebrow">{cat.label}</p>
+      <h1>{d.title}</h1>
+      <p class="meta muted">Оновлено <time datetime={updated.toISOString().slice(0, 10)}>{fmt(updated)}</time> · Редакція remont.services · на основі рекомендацій виробників</p>
+    </header>
+
+    <aside class="answer" aria-label="Коротка відповідь">
+      <strong>Коротко</strong>
+      <p>{d.answer}</p>
+    </aside>
+
+    {toc.length > 2 && (
+      <nav class="toc card" aria-label="Зміст">
+        <strong>Зміст</strong>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+
+    <div class="prose"><Content /></div>
+
+    {d.faq.length > 0 && (
+      <section class="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Часті питання</h2>
+        {d.faq.map((f) => (
+          <details class="card">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+    )}
+
+    <section class="cta">
+      <div>
+        <h2>Потрібен майстер?</h2>
+        <p>{master.name}. Опишіть проблему телефоном — майстер підкаже, чи варто ремонтувати.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--light" href={`tel:${master.phone}`}>{master.phoneDisplay}</a>
+        <a class="btn btn--ghost" href={master.href}>Про майстра →</a>
+      </div>
+    </section>
+
+    {d.sources.length > 0 && (
+      <section class="sources" aria-labelledby="src-h">
+        <h2 id="src-h">Джерела</h2>
+        <p class="muted small">Ми спираємося на інструкції виробників матеріалів, взуття та техніки. Якщо на вашому виробі є власна інструкція — вона важливіша.</p>
+        <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Читайте також</h2>
+        <ul class="grid grid--2">
+          {related.map((r) => (
+            <li class="card"><a href={`/porady/${r.id}/`}>{r.data.title}</a><p class="muted small">{r.data.description}</p></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .crumbs { font-size: 14px; color: var(--muted); padding-top: 16px; }
+  .crumbs a { color: var(--muted); }
+  .art { max-width: 780px; padding-top: 24px; padding-bottom: 64px; }
+  .art h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+  .meta { font-size: 14px; }
+  .answer { background: #fff3ec; border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+  .answer p { margin: 6px 0 0; font-size: 1.08rem; }
+  .toc { margin: 24px 0; }
+  .toc ol { margin: 8px 0 0; padding-left: 20px; }
+  .toc a { color: var(--ink); }
+  .prose :global(h2) { margin-top: 2em; font-size: 1.6rem; }
+  .prose :global(h3) { margin-top: 1.5em; font-size: 1.2rem; }
+  .prose :global(li) { margin: 4px 0; }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; margin: 16px 0; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .prose :global(th) { background: var(--soft); }
+  .prose :global(blockquote) { margin: 16px 0; padding: 12px 16px; background: var(--soft); border-radius: 12px; }
+  .prose :global(blockquote p) { margin: 0; }
+  .faq { display: grid; gap: 12px; margin-top: 40px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin: 10px 0 0; color: var(--muted); }
+  .cta { background: var(--ink); color: #fff; border-radius: 24px; padding: 32px 28px; margin: 48px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  .cta h2 { margin: 0 0 6px; font-size: 1.5rem; }
+  .cta p { margin: 0; color: #d9d1c8; max-width: 32em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
+  .btn--ghost { border-color: #fff; color: #fff; }
+  .sources ol { font-size: 15px; padding-left: 20px; }
+  .small { font-size: 14px; }
+  .related ul { list-style: none; padding: 0; }
+  .related a { font-weight: 600; color: var(--ink); }
+  .related p { margin: 6px 0 0; }
+</style>
