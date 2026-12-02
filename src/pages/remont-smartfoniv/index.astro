@@ -1,10 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 import Icon from '../../components/Icon.astro';
+import ProfileHeader from '../../components/ProfileHeader.astro';
+import { photoFor } from '../../lib/unsplash';
 import { getCollection } from 'astro:content';
 import { site, eduard as e } from '../../lib/site';
 
 const path = e.path;
+const cover = photoFor('vidnovlennia-danykh-z-telefona', 1400, 0.33)!;
 const articles = (await getCollection('porady'))
   .filter((a) => a.data.category === 'smartfony')
   .sort((a, b) => a.data.order - b.data.order);
@@ -84,37 +88,74 @@ const jsonld = [
   description="Мікропайка плат, ремонт телефонів після води і тих, що не вмикаються, відновлення даних. Відправка Новою Поштою. Майстер Едуард, +38 093 330 99 44."
   jsonld={jsonld}
   call={{ phone: e.phone, label: 'Зателефонувати майстру Едуарду' }}
+  ogImage={cover.og}
+  wide
 >
-  <div class="wrap">
-    <nav class="chips crumbs" aria-label="Навігація">
-      <a class="chip" href="/">Головна</a>
-      <span class="chip is-on">Ремонт смартфонів</span>
-    </nav>
-    <h1 class="hello"><span class="grey">Майстер Едуард,</span>складна пайка і відновлення смартфонів</h1>
-    <ul class="chips">
-      <li class="chip">через Нову Пошту</li>
-      <li class="chip">рекомендований майстер</li>
-      <li class="chip">ремонт плати</li>
-      <li class="chip">ціна після діагностики</li>
-    </ul>
-    <a class="pill" href="/porady/telefon-vpav-u-vodu/">
-      <span aria-hidden="true">💧</span> Телефон у воді? Не кладіть у рис і не заряджайте
-      <span class="meta">що робити</span>
-    </a>
+  <div class="layout">
+    <aside class="rail" aria-label="Звʼязатися з майстром">
+      <section class="panel">
+        <h2>Телефон не працює?</h2>
+        <p>Опишіть модель і що сталося. Едуард підкаже, чи є сенс у ремонті, і як надіслати телефон Новою Поштою.</p>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${e.phone}`}><Icon name="call" size={18} /> {e.phoneDisplay}</a>
+        </div>
+      </section>
+      <a class="pill water" href="/porady/telefon-vpav-u-vodu/"><span aria-hidden="true">💧</span> Телефон у воді? Не кладіть у рис і не заряджайте</a>
+      <section class="panel">
+        <h2>Інші майстри</h2>
+        <a class="row" href="/remont-vzuttia-ta-remeniv/"><span class="row__ic"><Icon name="shoe" size={18} /></span><span><strong>Ремонт взуття</strong><span>Майстерня Лісовського · Київ</span></span></a>
+        <a class="row" href="/porady/"><span class="row__ic"><Icon name="book" size={18} /></span><span><strong>Усі поради</strong><span>взуття, техніка, живлення</span></span></a>
+      </section>
+    </aside>
 
-    <div class="tiles">
-      <a class="tile tile--wide" href={`tel:${e.phone}`}>
-        <span class="tile__label">Едуард · ремонт смартфонів</span><span class="dot dot--on" aria-hidden="true"></span>
-        <Icon name="call" size={26} />
-        <span class="tile__value">{e.phoneDisplay}</span>
-        <span class="tile__sub">опишіть модель і що сталося</span>
-      </a>
-      <div class="tile tile--wide tile--yellow">
-        <span class="tile__label">Доставка</span><span class="dot dot--on" aria-hidden="true"></span>
-        <Icon name="pin" size={26} />
-        <span class="tile__value">Нова Пошта</span>
-        <span class="tile__sub">надішліть телефон з будь-якого міста · деталі — телефоном</span>
+    <div class="col">
+    <ProfileHeader
+      cover={cover.src}
+      coverAlt={cover.alt}
+      coverCredit={{ label: cover.credit, href: cover.profile, site: 'Unsplash', siteHref: cover.page }}
+      avatarIcon="phone"
+      eyebrow="Складна пайка і відновлення смартфонів · вся Україна"
+      name="Майстер Едуард"
+      badges={['Рекомендований майстер', 'Нова Пошта', 'ремонт плати']}
+      actions={[
+        { href: `tel:${e.phone}`, label: 'Зателефонувати', primary: true, icon: 'call' },
+        { href: '#yak', label: 'Як надіслати' },
+      ]}
+      tabs={[
+        { href: '#ohliad', label: 'Огляд' },
+        { href: '#poslugy', label: 'Послуги' },
+        { href: '#dani', label: 'Дані' },
+        { href: '#yak', label: 'Як замовити' },
+        { href: '#porady', label: 'Поради' },
+        { href: '#faq', label: 'Питання' },
+      ]}
+    />
+
+    <section class="panel snap" id="ohliad" aria-labelledby="o-h">
+      <h2 id="o-h">Сервіс коротко</h2>
+      <div class="snap__top">
+        <div class="snap__score">
+          <b>Нова Пошта</b>
+          <span>надішліть телефон з будь-якого міста України</span>
+          <strong>ціна — після діагностики</strong>
+        </div>
+        <div class="snap__person">
+          <span class="snap__ic"><Icon name="phone" size={24} /></span>
+          <span><b>Едуард</b><span>майстер з ремонту смартфонів</span></span>
+        </div>
       </div>
+      <div class="facts">
+        <a class="fact" href="#poslugy"><Icon name="wrench" size={22} /><b>Мікропайка</b><span>Ремонт плати</span></a>
+        <a class="fact" href="/porady/telefon-vpav-u-vodu/"><Icon name="zap" size={22} /><b>Після води</b><span>Чистка від корозії</span></a>
+        <a class="fact" href="/porady/vidnovlennia-danykh-z-telefona/"><Icon name="book" size={22} /><b>Дані</b><span>Відновлення</span></a>
+        <a class="fact" href={`tel:${e.phone}`}><Icon name="call" size={22} /><b>{e.phoneDisplay.replace('+38 ', '')}</b><span>Телефон</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="poslugy" aria-labelledby="s-h">
+      <h2 id="s-h"><Icon name="wrench" /> Що ремонтує</h2>
+      <p class="panel__sub">вашої задачі немає — зателефонуйте</p>
+      <div class="tiles">
       {services.map((s, i) => (
         <a class:list={['tile', { 'tile--pink': i === 2 }]} href={s.a ? `/porady/${s.a}/` : `tel:${e.phone}`}>
           <span class="tile__label">{s.a ? 'Послуга · порада' : 'Послуга'}</span><span class="dot" aria-hidden="true"></span>
@@ -123,7 +164,8 @@ const jsonld = [
           <span class="tile__sub">{s.p}</span>
         </a>
       ))}
-    </div>
+      </div>
+    </section>
 
     <section class="panel" id="dani" aria-labelledby="d-h">
       <h2 id="d-h">Важливо про дані</h2>
@@ -141,15 +183,16 @@ const jsonld = [
 
     <section class="panel" id="porady" aria-labelledby="p-h">
       <h2 id="p-h"><Icon name="book" /> Корисні поради</h2>
-      {articles.map((a) => (
-        <a class="row" href={`/porady/${a.id}/`}><span><strong>{a.data.title}</strong><span>{a.data.description}</span></span><span class="row__go"><Icon name="arrow" size={18} /></span></a>
-      ))}
+      <div class="cards">
+        {articles.map((a) => <ArticleCard entry={a} showCat={false} />)}
+      </div>
     </section>
 
     <section class="panel" id="faq" aria-labelledby="f-h">
       <h2 id="f-h">Часті питання</h2>
       {faq.map((f) => (<details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>))}
     </section>
+    </div>
   </div>
 </Base>
 
@@ -157,7 +200,10 @@ const jsonld = [
   .crumbs { margin: 18px 0 0; }
   .crumbs .chip { color: var(--ink); }
   .crumbs .chip.is-on { color: #fff; }
-  .hello { margin-top: 18px; }
+  .panel .tile { background: var(--soft); min-height: 150px; }
+  .panel .tile--pink { background: var(--pink); }
+  .water { font-size: 13px; margin: 0; }
+  .snap__score b { font-size: 2rem; }
   .tile__value { font-size: clamp(1.15rem, 4vw, 1.45rem); }
   .tile--wide .tile__value { font-size: clamp(2rem, 7vw, 2.75rem); }
   .row__ic { font-weight: 700; font-size: 14px; }
