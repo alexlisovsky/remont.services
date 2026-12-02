@@ -1,0 +1,18 @@
+{
+  "sections": [
+    { "key": "shkira", "label": "Взуття і шкіра", "lead": "Ремонт і догляд за взуттям, ремінці для годинників" },
+    { "key": "tekhnika", "label": "Смартфони і техніка", "lead": "Смартфони, планшети, комп'ютери і ноутбуки" },
+    { "key": "enerhiia", "label": "Резервне живлення", "lead": "Генератори, сонячні панелі, інвертори, акумулятори" }
+  ],
+  "categories": {
+    "vzuttia": { "slug": "vzuttia", "section": "shkira", "label": "Взуття", "long": "Догляд за взуттям", "repair": "Ремонт взуття", "icon": "shoe", "tint": "yellow", "blurb": "Набійки, підошви, замки, реставрація шкіри" },
+    "remintsi": { "slug": "remintsi-dlia-hodynnykiv", "section": "shkira", "label": "Ремінці", "long": "Ремінці для годинників", "repair": "Ремінці для годинників", "icon": "watch", "tint": "white", "blurb": "Крокодил, пітон, під вашу застібку" },
+    "smartfony": { "slug": "smartfony", "section": "tekhnika", "label": "Смартфони", "long": "Смартфони", "repair": "Ремонт смартфонів", "icon": "phone", "tint": "white", "blurb": "Складна пайка, після води, відновлення даних" },
+    "planshety": { "slug": "planshety", "section": "tekhnika", "label": "Планшети", "long": "Планшети", "repair": "Ремонт планшетів", "icon": "tablet", "tint": "white", "blurb": "Екран, батарея, роз'єм" },
+    "pk": { "slug": "noutbuky-i-pk", "section": "tekhnika", "label": "ПК і ноутбуки", "long": "Комп'ютери і ноутбуки", "repair": "Ремонт ноутбуків і ПК", "icon": "monitor", "tint": "white", "blurb": "Пил, перегрів, залиття" },
+    "heneratory": { "slug": "heneratory", "section": "enerhiia", "label": "Генератори", "long": "Генератори", "repair": "Ремонт генераторів", "icon": "fuel", "tint": "pink", "blurb": "Безпека, масло, зберігання" },
+    "soniachni-paneli": { "slug": "soniachni-paneli", "section": "enerhiia", "label": "Сонячні панелі", "long": "Сонячні панелі", "repair": "Обслуговування сонячних панелей", "icon": "sun", "tint": "white", "blurb": "Чистка, балконні станції" },
+    "invertory": { "slug": "invertory", "section": "enerhiia", "label": "Інвертори", "long": "Інвертори", "repair": "Ремонт інверторів", "icon": "zap", "tint": "white", "blurb": "Догляд, помилки, що обрати" },
+    "batarei": { "slug": "akumuliatory", "section": "enerhiia", "label": "Акумулятори", "long": "Акумулятори і зарядні станції", "repair": "Ремонт акумуляторів і зарядних станцій", "icon": "battery", "tint": "white", "blurb": "LiFePO4, зберігання, пожежна безпека" }
+  }
+}
