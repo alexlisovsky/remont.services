@@ -1,47 +1,73 @@
 # remont.services
 
-> Каталог перевірених майстрів з ремонту речей у Києві та довідник з догляду за речами. Реальні роботи, прямий контакт майстра, ціна після огляду. Поради базуються на інструкціях виробників (Saphir, Red Wing, GORE-TEX, HIRSCH, Apple, Samsung, Dell, Honda, LONGi, Jinko, Deye, EcoFlow, Anker, ДСНС, CPSC та ін.). Теми: взуття, ремінці для годинників, смартфони, планшети, ПК, генератори, сонячні панелі, інвертори, батареї живлення. з посиланнями на джерела.
+> Каталог перевірених майстрів з ремонту речей у Києві та довідник з догляду за речами. Реальні роботи, прямий контакт майстра, ціна після огляду. Поради базуються на інструкціях виробників (Saphir, Red Wing, GORE-TEX, HIRSCH, Apple, Samsung, Dell, Honda, LONGi, Jinko, Deye, EcoFlow, Anker, ДСНС, CPSC та ін.). Теми: взуття, ремінці для годинників, смартфони, планшети, ПК, генератори, сонячні панелі, інвертори, акумулятори і зарядні станції. Структура: Розділ → Тема → Стаття; майстри — окремі профілі; хаби послуг для тем, де є майстер.
 
 ## Майстри
 
-- [Ремонт взуття та шкіряних ремінців](https://remont.services/remont-vzuttia-ta-remeniv/): Творча майстерня Лісовського (майстер Олег Лісовський, ФОП Лісовський Олег Михайлович). Київ, вул. Петра Нестерова, 3. Пн–Пт 11:00–19:00, Сб 11:00–17:00, Нд вихідний. Тел. +38 096 756 0217. Ремонт взуття будь-якої складності, набійки, підошви, профілактика, заміна замків, ремонт кросівок, реставрація шкіри, ремінці для годинників з крокодила і пітона. Рейтинг 5,0 (26 відгуків) на Google Maps.
-- [Ремонт смартфонів](https://remont.services/remont-smartfoniv/): рекомендований майстер Едуард. Працює через Нову Пошту (відправка з будь-якого міста України). Тел. +38 093 330 99 44. Складна пайка (мікропайка) плат, телефони, що не вмикаються, ремонт після води, відновлення даних, батареї.
+- [Творча майстерня Лісовського](https://remont.services/maistry/maisternia-lisovskoho/): майстер Олег Лісовський (ФОП Лісовський Олег Михайлович). Київ, вул. Петра Нестерова, 3. Пн–Пт 11:00–19:00, Сб 11:00–17:00, Нд вихідний. Тел. +38 096 756 0217. Ремонт взуття будь-якої складності, набійки, підошви, профілактика, заміна замків, ремонт кросівок, реставрація шкіри, ремінці для годинників з крокодила і пітона. Рейтинг 5,0 (26 відгуків) на Google Maps.
+- [Майстер Едуард — ремонт смартфонів](https://remont.services/maistry/eduard/): працює через Нову Пошту (відправка з будь-якого міста України). Тел. +38 093 330 99 44. Складна пайка (мікропайка) плат, телефони, що не вмикаються, ремонт після води, відновлення даних, батареї.
+- [Усі майстри](https://remont.services/maistry/)
+
+## Ремонт (хаби послуг)
+
+- [Каталог ремонту за розділами](https://remont.services/remont/)
+- [Ремонт взуття у Києві](https://remont.services/remont/vzuttia/)
+- [Ремінці для годинників у Києві](https://remont.services/remont/remintsi-dlia-hodynnykiv/)
+- [Ремонт смартфонів з доставкою Новою Поштою](https://remont.services/remont/smartfony/)
 
 ## Поради
 
-- [Усі поради](https://remont.services/porady/)
-- [Як доглядати за шкіряним взуттям](https://remont.services/porady/yak-dohliadaty-za-shkirianym-vzuttiam/)
-- [Як почистити замшеве і нубукове взуття](https://remont.services/porady/yak-chystyty-zamshu-i-nubuk/)
-- [Як правильно висушити мокре взуття](https://remont.services/porady/yak-vysushyty-mokre-vzuttia/)
-- [Як прибрати сіль і реагенти з взуття](https://remont.services/porady/yak-prybraty-sil-z-vzuttia/)
-- [Як розтягнути тісне взуття](https://remont.services/porady/yak-roztiahnuty-vzuttia/)
-- [Коли міняти набійки](https://remont.services/porady/koly-minyaty-nabiiky/)
-- [Як зберігати взуття між сезонами](https://remont.services/porady/yak-zberihaty-vzuttia-mizh-sezonamy/)
-- [Догляд за взуттям GORE-TEX](https://remont.services/porady/dohliad-za-vzuttiam-gore-tex/)
-- [Ремонтувати чи купити нове взуття](https://remont.services/porady/remont-chy-nove-vzuttia/)
-- [Заїла блискавка на чоботях](https://remont.services/porady/yak-polahodyty-blyskavku-na-vzutti/)
-- [Як прибрати запах у взутті](https://remont.services/porady/yak-prybraty-zapakh-u-vzutti/)
-- [Як чистити кросівки](https://remont.services/porady/yak-chystyty-krosivky/)
-- [Догляд за шкіряним ремінцем годинника](https://remont.services/porady/dohliad-za-shkirianym-remintsem-hodynnyka/)
-- [Ремінці з крокодила і пітона](https://remont.services/porady/remintsi-z-krokodyla-i-pitona/)
-- [Телефон впав у воду: що робити](https://remont.services/porady/telefon-vpav-u-vodu/)
-- [Як продовжити життя батареї смартфона](https://remont.services/porady/yak-prodovzhyty-zhyttia-batarei-smartfona/)
-- [Здулася батарея телефона](https://remont.services/porady/zdutyi-akumuliator-telefona/)
-- [Відновлення даних з телефона, який не вмикається](https://remont.services/porady/vidnovlennia-danykh-z-telefona/)
-- [Розбився екран: міняти скло чи дисплей](https://remont.services/porady/zamina-ekrana-chy-skla/)
-- [Як відправити телефон у ремонт Новою Поштою](https://remont.services/porady/yak-vidpravyty-telefon-u-remont-novoiu-poshtoiu/)
-- [Як доглядати за планшетом](https://remont.services/porady/yak-dohliadaty-za-planshetom/)
-- [Як почистити комп'ютер і ноутбук від пилу](https://remont.services/porady/yak-pochystyty-kompiuter-vid-pylu/)
-- [Залили ноутбук: що робити](https://remont.services/porady/zalyly-noutbuk/)
-- [Генератор і чадний газ: правила безпеки](https://remont.services/porady/bezpeka-heneratora-chadnyi-haz/)
-- [Як доглядати за генератором](https://remont.services/porady/obsluhovuvannia-heneratora/)
-- [Як чистити сонячні панелі](https://remont.services/porady/yak-chystyty-soniachni-paneli/)
-- [Сонячні панелі на балконі](https://remont.services/porady/soniachni-paneli-na-balkoni/)
-- [Догляд за інвертором](https://remont.services/porady/dohliad-za-hibrydnym-invertorom/)
-- [Генератор, інвертор чи зарядна станція](https://remont.services/porady/henerator-invertor-chy-zariadna-stantsiia/)
-- [Як зберігати зарядну станцію](https://remont.services/porady/yak-zberihaty-zariadnu-stantsiiu/)
-- [Безпека павербанків і зарядних станцій](https://remont.services/porady/bezpeka-pavebankiv-i-zariadnykh-stantsii/)
-- [LiFePO4 чи свинцевий акумулятор](https://remont.services/porady/lifepo4-chy-svyntsevyi-akumuliator/)
+- [Усі поради за розділами](https://remont.services/porady/)
+
+### Взуття і шкіра
+
+- [Догляд за взуттям — усі поради](https://remont.services/porady/vzuttia/)
+  - [Як доглядати за шкіряним взуттям: покроково](https://remont.services/porady/vzuttia/yak-dohliadaty-za-shkirianym-vzuttiam/)
+  - [Як почистити замшеве і нубукове взуття](https://remont.services/porady/vzuttia/yak-chystyty-zamshu-i-nubuk/)
+  - [Як правильно висушити мокре взуття](https://remont.services/porady/vzuttia/yak-vysushyty-mokre-vzuttia/)
+  - [Як прибрати білі розводи від солі та реагентів із взуття](https://remont.services/porady/vzuttia/yak-prybraty-sil-z-vzuttia/)
+  - [Як розтягнути тісне взуття: вдома і у майстра](https://remont.services/porady/vzuttia/yak-roztiahnuty-vzuttia/)
+  - [Коли міняти набійки і чому не можна чекати до металу](https://remont.services/porady/vzuttia/koly-minyaty-nabiiky/)
+  - [Як зберігати взуття між сезонами](https://remont.services/porady/vzuttia/yak-zberihaty-vzuttia-mizh-sezonamy/)
+  - [Догляд за взуттям з мембраною GORE-TEX](https://remont.services/porady/vzuttia/dohliad-za-vzuttiam-gore-tex/)
+  - [Ремонтувати чи купити нове: коли ремонт взуття має сенс](https://remont.services/porady/vzuttia/remont-chy-nove-vzuttia/)
+  - [Заїла блискавка на чоботях: що зробити самому і коли до майстра](https://remont.services/porady/vzuttia/yak-polahodyty-blyskavku-na-vzutti/)
+  - [Як прибрати неприємний запах у взутті](https://remont.services/porady/vzuttia/yak-prybraty-zapakh-u-vzutti/)
+  - [Як чистити кросівки, щоб їх не зіпсувати](https://remont.services/porady/vzuttia/yak-chystyty-krosivky/)
+- [Ремінці для годинників — усі поради](https://remont.services/porady/remintsi-dlia-hodynnykiv/)
+  - [Як доглядати за шкіряним ремінцем годинника](https://remont.services/porady/remintsi-dlia-hodynnykiv/dohliad-za-shkirianym-remintsem-hodynnyka/)
+  - [Ремінці зі шкіри крокодила і пітона: вибір і догляд](https://remont.services/porady/remintsi-dlia-hodynnykiv/remintsi-z-krokodyla-i-pitona/)
+
+### Смартфони і техніка
+
+- [Смартфони — усі поради](https://remont.services/porady/smartfony/)
+  - [Телефон впав у воду: що робити (і чого не робити)](https://remont.services/porady/smartfony/telefon-vpav-u-vodu/)
+  - [Як продовжити життя батареї смартфона](https://remont.services/porady/smartfony/yak-prodovzhyty-zhyttia-batarei-smartfona/)
+  - [Здулася батарея телефона: що робити](https://remont.services/porady/smartfony/zdutyi-akumuliator-telefona/)
+  - [Відновлення даних з телефона, який не вмикається](https://remont.services/porady/smartfony/vidnovlennia-danykh-z-telefona/)
+  - [Розбився екран телефона: міняти скло чи весь дисплей](https://remont.services/porady/smartfony/zamina-ekrana-chy-skla/)
+  - [Як відправити телефон у ремонт Новою Поштою](https://remont.services/porady/smartfony/yak-vidpravyty-telefon-u-remont-novoiu-poshtoiu/)
+- [Планшети — усі поради](https://remont.services/porady/planshety/)
+  - [Як доглядати за планшетом: екран, батарея, роз'єм](https://remont.services/porady/planshety/yak-dohliadaty-za-planshetom/)
+- [Комп'ютери і ноутбуки — усі поради](https://remont.services/porady/noutbuky-i-pk/)
+  - [Як почистити комп'ютер і ноутбук від пилу](https://remont.services/porady/noutbuky-i-pk/yak-pochystyty-kompiuter-vid-pylu/)
+  - [Залили ноутбук водою чи кавою: що робити в перші хвилини](https://remont.services/porady/noutbuky-i-pk/zalyly-noutbuk/)
+
+### Резервне живлення
+
+- [Генератори — усі поради](https://remont.services/porady/heneratory/)
+  - [Генератор і чадний газ: правила безпеки](https://remont.services/porady/heneratory/bezpeka-heneratora-chadnyi-haz/)
+  - [Як доглядати за генератором: масло, фільтр, зберігання](https://remont.services/porady/heneratory/obsluhovuvannia-heneratora/)
+- [Сонячні панелі — усі поради](https://remont.services/porady/soniachni-paneli/)
+  - [Як чистити сонячні панелі і не втратити гарантію](https://remont.services/porady/soniachni-paneli/yak-chystyty-soniachni-paneli/)
+  - [Сонячні панелі на балконі: що реально отримати і як встановити безпечно](https://remont.services/porady/soniachni-paneli/soniachni-paneli-na-balkoni/)
+- [Інвертори — усі поради](https://remont.services/porady/invertory/)
+  - [Догляд за інвертором: вентиляція, пил, помилки](https://remont.services/porady/invertory/dohliad-za-hibrydnym-invertorom/)
+  - [Генератор, інвертор чи зарядна станція: що обрати для дому](https://remont.services/porady/invertory/henerator-invertor-chy-zariadna-stantsiia/)
+- [Акумулятори і зарядні станції — усі поради](https://remont.services/porady/akumuliatory/)
+  - [Як зберігати і заряджати зарядну станцію, щоб вона прослужила довше](https://remont.services/porady/akumuliatory/yak-zberihaty-zariadnu-stantsiiu/)
+  - [Безпека павербанків і зарядних станцій: як не допустити пожежі](https://remont.services/porady/akumuliatory/bezpeka-pavebankiv-i-zariadnykh-stantsii/)
+  - [LiFePO4 чи свинцевий акумулятор для резервного живлення](https://remont.services/porady/akumuliatory/lifepo4-chy-svyntsevyi-akumuliator/)
 
 ## Джерела
 
