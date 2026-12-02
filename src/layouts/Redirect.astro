@@ -1,0 +1,19 @@
+---
+// Постійний редирект для статичного хостингу (GitHub Pages не вміє 301): meta refresh 0 + canonical.
+interface Props { to: string }
+const { to } = Astro.props;
+const href = new URL(to, 'https://remont.services').href;
+---
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Сторінка переїхала — remont.services</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={href} />
+  <meta http-equiv="refresh" content={`0;url=${to}`} />
+</head>
+<body>
+  <p>Сторінка переїхала: <a href={to}>{href}</a></p>
+</body>
+</html>

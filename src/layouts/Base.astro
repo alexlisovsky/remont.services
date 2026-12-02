@@ -2,6 +2,9 @@
 import '@fontsource-variable/inter';
 import Icon from '../components/Icon.astro';
 import { site } from '../lib/site';
+import { sections, categoriesIn, categories } from '../lib/categories';
+import { paths } from '../lib/paths';
+import { masters } from '../lib/masters';
 interface Props {
   title: string;
   description: string;
@@ -15,10 +18,10 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = ogImage ? new URL(ogImage, site.url).href : undefined;
 const path = Astro.url.pathname;
 const dock = [
-  { href: '/', icon: 'home', label: 'Головна', match: (p: string) => p === '/' },
-  { href: '/remont-vzuttia-ta-remeniv/', icon: 'shoe', label: 'Ремонт взуття', match: (p: string) => p.startsWith('/remont-vzuttia') },
-  { href: '/remont-smartfoniv/', icon: 'phone', label: 'Ремонт смартфонів', match: (p: string) => p.startsWith('/remont-smartfoniv') },
-  { href: '/porady/', icon: 'book', label: 'Поради', match: (p: string) => p.startsWith('/porady') },
+  { href: paths.home, icon: 'home', label: 'Головна', match: (p: string) => p === '/' },
+  { href: paths.remont, icon: 'wrench', label: 'Ремонт', match: (p: string) => p.startsWith('/remont') },
+  { href: paths.maistry, icon: 'user', label: 'Майстри', match: (p: string) => p.startsWith('/maistry') },
+  { href: paths.porady, icon: 'book', label: 'Поради', match: (p: string) => p.startsWith('/porady') },
 ];
 ---
 <!doctype html>
@@ -48,12 +51,24 @@ const dock = [
   <header class="wrap top">
     <a class="logo" href="/" aria-label="remont.services — на головну">r</a>
     <span class="today" data-today>remont.services · Київ</span>
-    <a class="top__link" href="/porady/">Поради</a>
+    <a class="top__link" href={paths.remont}>Ремонт</a>
   </header>
 
   <main id="main"><slot /></main>
 
   <footer class="wrap foot">
+    <nav class="foot__nav" aria-label="Розділи сайту">
+      <div>
+        <p class="foot__h"><a href={paths.remont}>Ремонт</a></p>
+        <ul>{masters.map((m) => <li><a href={paths.master(m.slug)}>{m.name}</a></li>)}<li><a href={paths.maistry}>Усі майстри</a></li></ul>
+      </div>
+      {sections.map((sec) => (
+        <div>
+          <p class="foot__h">{sec.label}</p>
+          <ul>{categoriesIn(sec.key).map((k) => <li><a href={paths.poradyCat(k)}>{categories[k].long}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
     <p><strong>remont.services</strong> — перевірені майстри з ремонту в Києві і поради з догляду за речами.</p>
     <p class="muted">Ціну й терміни майстер називає після огляду. Поради спираються на інструкції виробників — посилання в кожній статті.</p>
     <p class="muted credit">design <a href="https://ftr.media" rel="noopener">ftr.media</a></p>
@@ -217,6 +232,12 @@ const dock = [
 
   .foot { padding-top: 24px; padding-bottom: 24px; font-size: 13px; }
   .foot p { margin: 4px 0; }
+  .foot__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 18px 0 20px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { .foot__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .foot__nav ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+  .foot__nav a { text-decoration: none; color: #555; }
+  .foot__nav a:hover { color: var(--ink); }
+  .foot__h, .foot__h a { font-weight: 600; color: var(--ink) !important; }
   .foot .credit { margin-top: 12px; }
   .foot .credit a { color: var(--ink); }
 
