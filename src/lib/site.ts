@@ -15,7 +15,7 @@ export const lisovskyi = {
   email: 'oleg.lisovsky@gmail.com',
   facebook: 'https://www.facebook.com/MasterLisovskiy/',
   youcontrol: 'https://youcontrol.com.ua/catalog/fop_details/8415743/',
-  path: '/remont-vzuttia-ta-remeniv/',
+  path: '/maistry/maisternia-lisovskoho/',
   kved: [
     { code: '15.20', label: 'виробництво взуття' },
     { code: '95.23', label: 'ремонт взуття та шкіряних виробів' },
@@ -27,6 +27,6 @@ export const eduard = {
   title: 'Майстер з ремонту смартфонів',
   phone: '+380933309944',
   phoneDisplay: '+38 093 330 99 44',
-  path: '/remont-smartfoniv/',
+  path: '/maistry/eduard/',
   delivery: 'Нова Пошта',
 };
