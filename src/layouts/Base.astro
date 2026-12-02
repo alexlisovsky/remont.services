@@ -38,7 +38,9 @@ const og = ogImage ? new URL(ogImage, site.url).href : undefined;
     <div class="wrap top__in">
       <a class="logo" href="/" aria-label="remont.services — на головну">remont<span>.services</span></a>
       <nav aria-label="Розділи">
-        <a href="/remont-vzuttia-ta-remeniv/">Взуття та ремінці</a>
+        <a href="/remont-vzuttia-ta-remeniv/">Взуття</a>
+        <a href="/remont-smartfoniv/">Смартфони</a>
+        <a href="/porady/">Поради</a>
       </nav>
     </div>
   </header>
@@ -75,6 +77,7 @@ const og = ogImage ? new URL(ogImage, site.url).href : undefined;
   .top__in { display: flex; justify-content: space-between; align-items: center; height: 60px; gap: 16px; }
   .logo { font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
   .logo span { color: var(--accent); }
+  .top nav { display: flex; gap: 18px; font-size: 15px; }
   .top nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
   .top nav a:hover { color: var(--accent); }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); background: transparent; }
