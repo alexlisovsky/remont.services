@@ -51,4 +51,4 @@ sources:
 
 - Не заряджайте телефон на морозі і в спеку.
 - Користуйтеся якісними зарядними пристроями.
-- Міняйте зношену батарею вчасно — [ознаки зносу](/porady/yak-prodovzhyty-zhyttia-batarei-smartfona/).
+- Міняйте зношену батарею вчасно — [ознаки зносу](/porady/smartfony/yak-prodovzhyty-zhyttia-batarei-smartfona/).
