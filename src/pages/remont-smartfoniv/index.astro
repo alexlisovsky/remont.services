@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { site, eduard as e } from '../../lib/site';
 
@@ -36,7 +37,7 @@ const faq = [
   },
   {
     q: 'Де знаходиться майстер?',
-    a: `Адресу і зручний час майстер Едуард підкаже телефоном: ${e.phoneDisplay}.`,
+    a: `У Києві: ${e.address.street}, ${e.address.note}. Перед візитом зателефонуйте: ${e.phoneDisplay}.`,
   },
 ];
 
@@ -49,7 +50,15 @@ const jsonld = [
     serviceType: 'Ремонт смартфонів, мікропайка плат, відновлення даних',
     description: 'Складна пайка материнських плат смартфонів, ремонт після води, відновлення телефонів, що не вмикаються, і відновлення даних.',
     url: site.url + path,
-    provider: { '@type': 'Person', name: e.name, jobTitle: e.title, telephone: e.phone },
+    provider: {
+      '@type': 'Person',
+      name: e.name,
+      jobTitle: e.title,
+      telephone: e.phone,
+      address: { '@type': 'PostalAddress', streetAddress: `${e.address.street} (${e.address.note})`, addressLocality: e.address.city, addressCountry: e.address.country },
+    },
+    areaServed: { '@type': 'City', name: 'Київ' },
+    hasMap: e.mapsUrl,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Роботи',
@@ -73,165 +82,101 @@ const jsonld = [
 ---
 <Base
   title="Ремонт смартфонів: складна пайка і відновлення — remont.services"
-  description="Мікропайка плат, ремонт телефонів, що не вмикаються, після води, відновлення фото й контактів. Майстер Едуард, +38 093 330 99 44."
+  description="Мікропайка плат, ремонт телефонів після води і тих, що не вмикаються, відновлення даних. Київ, Чоколівський бульвар, 29. Майстер Едуард, +38 093 330 99 44."
   jsonld={jsonld}
+  call={{ phone: e.phone, label: 'Зателефонувати майстру Едуарду' }}
 >
-  <nav class="wrap crumbs" aria-label="Навігація">
-    <a href="/">Головна</a> / <span>Ремонт смартфонів</span>
-  </nav>
+  <div class="wrap">
+    <nav class="chips crumbs" aria-label="Навігація">
+      <a class="chip" href="/">Головна</a>
+      <span class="chip is-on">Ремонт смартфонів</span>
+    </nav>
+    <h1 class="hello"><span class="grey">Майстер Едуард,</span>складна пайка і відновлення смартфонів</h1>
+    <ul class="chips">
+      <li class="chip">Київ, Чоколівський бульвар</li>
+      <li class="chip">рекомендований майстер</li>
+      <li class="chip">ремонт плати</li>
+      <li class="chip">ціна після діагностики</li>
+    </ul>
+    <a class="pill" href="/porady/telefon-vpav-u-vodu/">
+      <span aria-hidden="true">💧</span> Телефон у воді? Не кладіть у рис і не заряджайте
+      <span class="meta">що робити</span>
+    </a>
 
-  <section class="section hero">
-    <div class="wrap hero__in">
-      <div>
-        <p class="eyebrow">Рекомендований майстер · {e.name}</p>
-        <h1>Ремонт смартфонів: складна пайка і відновлення</h1>
-        <p class="lead">Коли телефон не вмикається, побував у воді або на ньому лишилися важливі фото — потрібен ремонт плати, а не заміна модулів. Цим займається майстер Едуард.</p>
-        <div class="actions">
-          <a class="btn btn--main" href={`tel:${e.phone}`}>Зателефонувати {e.phoneDisplay}</a>
-          <a class="btn" href={`viber://chat?number=%2B${e.phone.slice(1)}`}>Написати у Viber</a>
-        </div>
-        <ul class="facts">
-          <li>Ремонт на рівні компонентів плати</li>
-          <li>Відновлення після води</li>
-          <li>Ціну називають після діагностики</li>
-        </ul>
-      </div>
-      <div class="board" aria-hidden="true">
-        <svg viewBox="0 0 320 240" role="img">
-          <rect x="20" y="20" width="280" height="200" rx="18" fill="#1f3b2d"/>
-          <g stroke="#c9a54a" stroke-width="3" fill="none" stroke-linecap="round">
-            <path d="M40 60h60v40h50"/><path d="M40 180h90v-30h60"/><path d="M280 50h-50v60h-40"/><path d="M280 190h-70v-40"/><path d="M160 40v30"/><path d="M200 200v-20"/>
-          </g>
-          <rect x="140" y="90" width="60" height="60" rx="6" fill="#111"/>
-          <g fill="#3a3a3a"><rect x="60" y="120" width="40" height="24" rx="3"/><rect x="220" y="120" width="44" height="30" rx="3"/></g>
-          <g fill="#c9a54a"><circle cx="100" cy="60" r="5"/><circle cx="150" cy="100" r="4"/><circle cx="190" cy="150" r="4"/><circle cx="230" cy="110" r="5"/><circle cx="210" cy="150" r="5"/></g>
-          <circle cx="250" cy="70" r="26" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>
-          <path d="M268 88l22 22" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-        </svg>
-      </div>
+    <div class="tiles">
+      <a class="tile tile--wide" href={`tel:${e.phone}`}>
+        <span class="tile__label">Едуард · ремонт смартфонів</span><span class="dot dot--on" aria-hidden="true"></span>
+        <Icon name="call" size={26} />
+        <span class="tile__value">{e.phoneDisplay}</span>
+        <span class="tile__sub">опишіть модель і що сталося</span>
+      </a>
+      <a class="tile tile--wide tile--yellow" href={e.mapsUrl} rel="noopener">
+        <span class="tile__label">Адреса · Київ</span><span class="dot dot--on" aria-hidden="true"></span>
+        <Icon name="pin" size={26} />
+        <span class="tile__value">{e.address.street}</span>
+        <span class="tile__sub">{e.address.note} · маршрут у Google Maps</span>
+      </a>
+      {services.map((s, i) => (
+        <a class:list={['tile', { 'tile--pink': i === 2 }]} href={s.a ? `/porady/${s.a}/` : `tel:${e.phone}`}>
+          <span class="tile__label">{s.a ? 'Послуга · порада' : 'Послуга'}</span><span class="dot" aria-hidden="true"></span>
+          <Icon name={i === 5 ? 'battery' : i === 2 ? 'phone' : 'wrench'} />
+          <span class="tile__value">{s.h}</span>
+          <span class="tile__sub">{s.p}</span>
+        </a>
+      ))}
     </div>
-  </section>
 
-  <section class="section" id="poslugy">
-    <div class="wrap">
-      <h2>З чим звертатися</h2>
-      <div class="grid grid--3">
-        {services.map((s) => (
-          <div class="card svc">
-            <h3>{s.h}</h3>
-            <p class="muted">{s.p}</p>
-            {s.a && <a class="more" href={`/porady/${s.a}/`}>Порада →</a>}
-          </div>
-        ))}
+    <section class="panel" id="dani" aria-labelledby="d-h">
+      <h2 id="d-h">Важливо про дані</h2>
+      <p>У сучасних смартфонах пам'ять зашифрована і прив'язана до процесора. Тому «замінити плату» означає втратити дані, а щоб їх врятувати, ремонтують рідну плату. Для доступу знадобиться ваш код-пароль.</p>
+      <a class="row" href="/porady/vidnovlennia-danykh-z-telefona/"><span><strong>Відновлення даних з телефона, який не вмикається</strong><span>як це працює і як зробити резервну копію</span></span><span class="row__go"><Icon name="arrow" size={18} /></span></a>
+    </section>
+
+    <section class="panel" id="kontakty" aria-labelledby="c-h">
+      <h2 id="c-h"><Icon name="pin" /> Як знайти</h2>
+      <p class="panel__sub">{e.address.city}, {e.address.street} · {e.address.note}</p>
+      <iframe class="map" src={e.mapEmbed} title={`Карта: ${e.address.street}, ${e.address.city}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="actions">
+        <a class="btn btn--main" href={`tel:${e.phone}`}>Зателефонувати</a>
+        <a class="btn soft" href={e.mapsUrl} rel="noopener">Маршрут</a>
+        <a class="btn soft" href={`viber://chat?number=%2B${e.phone.slice(1)}`}>Viber</a>
       </div>
-      <p class="muted small">Перелік — типові задачі. Чи береться майстер за вашу модель і несправність, уточнюйте телефоном.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="pershi-kroky">
-    <div class="wrap grid grid--2 first">
-      <div>
-        <h2>Телефон упав у воду? Перші кроки</h2>
-        <ol>
-          <li>Від'єднайте зарядку, не заряджайте.</li>
-          <li>Вимкніть, зніміть чохол і SIM.</li>
-          <li>Витріть, витрусіть воду роз'ємом донизу.</li>
-          <li>Сушіть у провітрюваному місці.</li>
-          <li>Не кладіть у рис, не сушіть феном.</li>
-          <li>Після солоної води чи напоїв — одразу до майстра.</li>
-        </ol>
-        <p><a href="/porady/telefon-vpav-u-vodu/">Детальна інструкція за рекомендаціями Apple і Samsung →</a></p>
-      </div>
-      <div class="card note">
-        <h3>Важливо про дані</h3>
-        <p>У сучасних смартфонах пам'ять зашифрована і прив'язана до процесора. Тому «замінити плату» означає втратити дані, а щоб їх врятувати, ремонтують рідну плату. Для доступу до даних знадобиться ваш код-пароль.</p>
-      </div>
-    </div>
-  </section>
+    <section class="panel" id="yak" aria-labelledby="y-h">
+      <h2 id="y-h"><Icon name="wrench" /> Як замовити</h2>
+      <div class="row"><span class="row__ic">1</span><span><strong>Зателефонуйте</strong><span>Модель і що сталося: впав, у воді, не вмикається, не заряджається</span></span></div>
+      <div class="row"><span class="row__ic">2</span><span><strong>Діагностика</strong><span>Майстер знайде несправність і назве ціну та термін до ремонту</span></span></div>
+      <div class="row"><span class="row__ic">3</span><span><strong>Ремонт і перевірка</strong><span>Зарядка, зв'язок, камери і звук після складання</span></span></div>
+    </section>
 
-  <section class="section" id="yak">
-    <div class="wrap">
-      <h2>Як замовити</h2>
-      <ol class="grid grid--3 steps">
-        <li class="card"><strong>Зателефонуйте</strong><p class="muted">Модель телефона і що сталося: впав, у воді, не вмикається, не заряджається.</p></li>
-        <li class="card"><strong>Діагностика</strong><p class="muted">Майстер знайде несправність і назве ціну та термін до ремонту.</p></li>
-        <li class="card"><strong>Ремонт і перевірка</strong><p class="muted">Після ремонту перевіряються зарядка, зв'язок, камери і звук.</p></li>
-      </ol>
-    </div>
-  </section>
+    <section class="panel" id="porady" aria-labelledby="p-h">
+      <h2 id="p-h"><Icon name="book" /> Корисні поради</h2>
+      {articles.map((a) => (
+        <a class="row" href={`/porady/${a.id}/`}><span><strong>{a.data.title}</strong><span>{a.data.description}</span></span><span class="row__go"><Icon name="arrow" size={18} /></span></a>
+      ))}
+    </section>
 
-  <section class="section" id="porady">
-    <div class="wrap">
-      <h2>Корисні поради</h2>
-      <ul class="grid grid--2 arts">
-        {articles.map((a) => (
-          <li class="card"><a href={`/porady/${a.id}/`}>{a.data.title}</a><p class="muted">{a.data.description}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap">
-      <h2>Часті питання</h2>
-      <div class="faq">
-        {faq.map((f) => (
-          <details class="card"><summary>{f.q}</summary><p>{f.a}</p></details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="cta">
-        <div>
-          <h2>Телефон не вмикається?</h2>
-          <p>Опишіть ситуацію майстру — він скаже, чи є шанс і що робити до візиту.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn--light" href={`tel:${e.phone}`}>{e.phoneDisplay}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <a class="callbar" href={`tel:${e.phone}`}>Зателефонувати майстру</a>
+    <section class="panel" id="faq" aria-labelledby="f-h">
+      <h2 id="f-h">Часті питання</h2>
+      {faq.map((f) => (<details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+  </div>
 </Base>
 
 <style>
-  .crumbs { font-size: 14px; color: var(--muted); padding-top: 16px; }
-  .crumbs a { color: var(--muted); }
-  .hero { padding-top: 24px; }
-  .hero__in { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 860px) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
-  .lead { font-size: 1.15rem; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .facts { display: grid; gap: 6px; padding: 0; margin: 24px 0 0; list-style: none; font-size: 15px; }
-  .facts li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
-  .board { background: var(--soft); border-radius: var(--r); padding: 20px; }
-  h3 { font-size: 1.1rem; }
-  .card p { margin: 0; }
-  .svc { display: flex; flex-direction: column; }
-  .svc .more { margin-top: 12px; font-weight: 600; font-size: 15px; }
-  .small { font-size: 14px; margin-top: 16px; }
-  .first ol { padding-left: 20px; }
-  .first li { margin: 4px 0; }
-  .note { background: #fff3ec; border-color: #f2d3c4; }
-  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
-  .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
-  .steps p { margin-top: 6px; }
-  .arts { list-style: none; padding: 0; }
-  .arts a { font-weight: 600; color: var(--ink); }
-  .arts p { margin-top: 6px; font-size: 15px; }
-  .faq { display: grid; gap: 12px; max-width: 820px; }
-  .faq summary { font-weight: 600; cursor: pointer; }
-  .faq p { margin-top: 10px; color: var(--muted); }
-  .cta { background: var(--ink); color: #fff; border-radius: 28px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
-  .cta p { margin: 0; color: #d9d1c8; }
-  .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
-  .callbar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--accent); color: #fff; text-align: center; padding: 14px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); z-index: 4; }
-  @media (min-width: 760px) { .callbar { display: none; } }
-  @media (max-width: 759px) { :global(.foot) { padding-bottom: 90px; } }
+  .crumbs { margin: 18px 0 0; }
+  .crumbs .chip { color: var(--ink); }
+  .crumbs .chip.is-on { color: #fff; }
+  .hello { margin-top: 18px; }
+  .tile__value { font-size: clamp(1.15rem, 4vw, 1.45rem); }
+  .tile--wide .tile__value { font-size: clamp(2rem, 7vw, 2.75rem); }
+  .row__ic { font-weight: 700; font-size: 14px; }
+  .map { width: 100%; height: 260px; border: 0; border-radius: 22px; background: var(--soft); }
+  .btn.soft { background: var(--soft); }
+  .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
 </style>
