@@ -1,87 +1,144 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
 import { site } from '../lib/site';
-import shoes from '../assets/remont-vzuttia/brogues-pislia-remontu.jpg';
+import { categories, categoryKeys } from '../lib/categories';
+import g from '../data/lisovskyi-google.json';
 
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: site.name,
-  url: site.url + '/',
-  inLanguage: 'uk',
-  description: 'Каталог перевірених майстрів з ремонту речей у Києві.',
-};
+const articles = (await getCollection('porady')).sort((a, b) => a.data.order - b.data.order);
+const countBy = (k: string) => articles.filter((a) => a.data.category === k).length;
+const topicTiles = categoryKeys.filter((k) => !categories[k].service);
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url + '/',
+    inLanguage: 'uk',
+    description: 'Перевірені майстри з ремонту в Києві і поради з догляду за взуттям, технікою та автономним живленням.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Сервіси remont.services',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ремонт взуття та шкіряних ремінців', url: site.url + '/remont-vzuttia-ta-remeniv/' },
+      { '@type': 'ListItem', position: 2, name: 'Ремонт смартфонів', url: site.url + '/remont-smartfoniv/' },
+      { '@type': 'ListItem', position: 3, name: 'Поради з догляду та ремонту', url: site.url + '/porady/' },
+    ],
+  },
+];
 ---
 <Base
-  title="remont.services — ремонт речей у Києві у перевірених майстрів"
-  description="Знайдіть майстра, який полагодить річ, а не продасть нову. Ремонт взуття і шкіряних ремінців для годинників, складна пайка й відновлення смартфонів, поради з догляду."
+  title="remont.services — ремонт у Києві і поради з догляду за речами"
+  description="Ремонт взуття і ремінців для годинників, складна пайка смартфонів, поради з догляду за планшетами, ПК, генераторами, сонячними панелями, інверторами і батареями."
   jsonld={jsonld}
 >
-  <section class="hero section">
-    <div class="wrap hero__in">
-      <div>
-        <p class="eyebrow">Київ · ремонт замість викидання</p>
-        <h1>Полагодимо те, що вам дороге.</h1>
-        <p class="lead">remont.services збирає майстрів, яким можна довірити улюблену річ. Ми показуємо реальні роботи, пояснюємо, що реально полагодити, і даємо прямий контакт майстра.</p>
-        <div class="actions">
-          <a class="btn btn--main" href="/remont-vzuttia-ta-remeniv/">Ремонт взуття →</a>
-          <a class="btn" href="/remont-smartfoniv/">Ремонт смартфонів →</a>
-        </div>
-      </div>
-      <Image src={shoes} alt="Чоловічі броги кольору бордо після реставрації у Творчій майстерні Лісовського" widths={[480, 760, 946]} sizes="(min-width: 760px) 50vw, 100vw" class="hero__img" loading="eager" />
-    </div>
-  </section>
+  <div class="wrap">
+    <h1 class="hello"><span class="grey" data-greet>Добрий день,</span>що полагодимо сьогодні?</h1>
+    <ul class="chips">
+      <li class="chip">Київ</li>
+      <li class="chip">2 майстри</li>
+      <li class="chip">{articles.length} порад</li>
+      <li class="chip">без посередників</li>
+    </ul>
+    <a class="pill" href="/porady/">
+      <span aria-hidden="true">🔧</span> Ціна — після огляду, напряму у майстра
+      <span class="meta">як це працює</span>
+    </a>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>Розділи</h2>
-      <div class="grid grid--3">
-        <a class="card cat" href="/remont-vzuttia-ta-remeniv/">
-          <h3>Взуття та шкіряні ремінці</h3>
-          <p class="muted">Ремонт взуття будь-якої складності, ремінці для годинників зі шкіри крокодила й пітона.</p>
-          <span class="go">Відкрити →</span>
+    <section aria-labelledby="svc-h">
+      <h2 id="svc-h" class="sr">Сервіси</h2>
+      <div class="tiles">
+        <a class="tile tile--wide tile--yellow" href="/remont-vzuttia-ta-remeniv/">
+          <span class="tile__label">Майстерня Лісовського</span>
+          <span class="dot dot--on" aria-hidden="true"></span>
+          <Icon name="shoe" size={26} />
+          <span class="tile__value">Ремонт взуття</span>
+          <span class="tile__sub">★ {g.rating.toFixed(1).replace('.', ',')} · {g.reviewCount} відгуків · вул. Петра Нестерова, 3</span>
         </a>
-        <a class="card cat" href="/remont-smartfoniv/">
-          <h3>Ремонт смартфонів</h3>
-          <p class="muted">Складна пайка плат, телефони після води і ті, що не вмикаються, відновлення даних.</p>
-          <span class="go">Відкрити →</span>
+        <a class="tile" href="/remont-smartfoniv/">
+          <span class="tile__label">Майстер Едуард</span>
+          <span class="dot dot--on" aria-hidden="true"></span>
+          <Icon name="phone" />
+          <span class="tile__value">Смартфони</span>
+          <span class="tile__sub">складна пайка, після води · Чоколівський б-р, 29</span>
         </a>
-        <a class="card cat" href="/porady/">
-          <h3>Поради з догляду</h3>
-          <p class="muted">Як доглядати за шкірою й замшею, сушити взуття, рятувати телефон після води — за рекомендаціями виробників.</p>
-          <span class="go">Читати →</span>
+        <a class="tile" href="/remont-vzuttia-ta-remeniv/#poslugy">
+          <span class="tile__label">Майстерня Лісовського</span>
+          <span class="dot dot--on" aria-hidden="true"></span>
+          <Icon name="watch" />
+          <span class="tile__value">Ремінці</span>
+          <span class="tile__sub">крокодил і пітон, під вашу застібку</span>
         </a>
+        {topicTiles.map((k) => {
+          const c = categories[k];
+          return (
+            <a class:list={['tile', { 'tile--pink': c.tint === 'pink' }]} href={`/porady/#${k}`}>
+              <span class="tile__label">Поради</span>
+              <span class="dot" aria-hidden="true"></span>
+              <Icon name={c.icon} />
+              <span class="tile__value">{c.label}</span>
+              <span class="tile__sub">{c.blurb} · {countBy(k)} {countBy(k) === 1 ? 'стаття' : 'статті'}</span>
+            </a>
+          );
+        })}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section how">
-    <div class="wrap">
-      <h2>Як це працює</h2>
-      <ol class="grid grid--3 steps">
-        <li class="card"><strong>Оберіть розділ</strong><p class="muted">Подивіться роботи майстра, щоб зрозуміти рівень.</p></li>
-        <li class="card"><strong>Зателефонуйте майстру</strong><p class="muted">Опишіть проблему або надішліть фото. Без посередників і комісій.</p></li>
-        <li class="card"><strong>Принесіть річ на огляд</strong><p class="muted">Точну ціну й терміни майстер назве, коли побачить річ.</p></li>
-      </ol>
-    </div>
-  </section>
+    <section class="panel" id="porady" aria-labelledby="art-h">
+      <h2 id="art-h"><Icon name="book" /> Поради з ремонту і догляду</h2>
+      <p class="panel__sub">на основі інструкцій виробників · оновлено {new Date().toLocaleDateString('uk-UA')}</p>
+      <div class="chips seg" role="tablist" aria-label="Фільтр за темою">
+        <button class="chip is-on" data-filter="all" type="button">Усі</button>
+        {categoryKeys.map((k) => countBy(k) > 0 && (
+          <button class="chip" data-filter={k} type="button">{categories[k].label}</button>
+        ))}
+      </div>
+      <div class="list">
+        {articles.map((a) => (
+          <a class="row" href={`/porady/${a.id}/`} data-cat={a.data.category}>
+            <span class="row__ic"><Icon name={categories[a.data.category].icon} size={20} /></span>
+            <span><strong>{a.data.title}</strong><span>{categories[a.data.category].long}</span></span>
+            <span class="row__go"><Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+      <p class="more"><a class="btn" href="/porady/">Усі поради за темами</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="how-h">
+      <h2 id="how-h"><Icon name="wrench" /> Як це працює</h2>
+      <div class="row"><span class="row__ic">1</span><span><strong>Оберіть сервіс</strong><span>Подивіться роботи і відгуки майстра</span></span></div>
+      <div class="row"><span class="row__ic">2</span><span><strong>Зателефонуйте напряму</strong><span>Без посередників і комісій</span></span></div>
+      <div class="row"><span class="row__ic">3</span><span><strong>Принесіть річ на огляд</strong><span>Ціну й терміни майстер назве після огляду</span></span></div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-filter]');
+      var rows = document.querySelectorAll('.list [data-cat]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-filter');
+          btns.forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+          rows.forEach(function (r) { r.hidden = !(f === 'all' || r.getAttribute('data-cat') === f); });
+        });
+      });
+    })();
+  </script>
 </Base>
 
 <style>
-  .hero { padding-top: 40px; }
-  .hero__in { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 860px) { .hero__in { grid-template-columns: 1.1fr 1fr; } }
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 36em; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .hero__img { border-radius: var(--r); aspect-ratio: 16/10; object-fit: cover; width: 100%; }
-  .cat { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
-  .cat h3 { font-size: 1.2rem; }
-  .cat .go { margin-top: auto; color: var(--accent); font-weight: 600; }
-  a.cat:hover { border-color: var(--accent); }
-  .cat--soon { opacity: .6; }
-  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
-  .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; display: grid; }
-  .steps p { margin: 6px 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .seg { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; margin-bottom: 4px; scrollbar-width: none; }
+  .seg .chip { background: var(--soft); border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; color: var(--ink); }
+  .seg .chip.is-on { background: var(--ink); color: #fff; }
+  .row[hidden] { display: none; }
+  .more { margin: 14px 0 0; }
+  .more .btn { background: var(--soft); width: 100%; }
+  .row__ic { font-weight: 700; font-size: 14px; }
 </style>
