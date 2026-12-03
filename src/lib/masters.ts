@@ -2,7 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import type { CategoryKey } from './categories';
 import { lisovskyi, eduard } from './site';
-import avatarOleg from '../assets/remont-vzuttia/maister-oleh-lisovskyi.jpg';
+import avatarOleg from '../assets/remont-vzuttia/maister-oleh-lisovskyi-face.jpg';
 import g from '../data/lisovskyi-google.json';
 import gd from '../data/dmytro-google.json';
 
@@ -33,7 +33,7 @@ export const masters: Master[] = [
     key: 'dmytro', slug: 'dmytro', name: 'Майстер Дмитро', person: 'Дмитро',
     role: 'Ремонт генераторів і бензотехніки', categories: ['heneratory', 'benzotekhnika'],
     phone: '+380636433383', phoneDisplay: '+38 063 643 33 83',
-    area: 'Ірпінь, вул. Миколи Руденка, 3', where: 'в Ірпені', icon: 'fuel',
+    area: 'Ірпінь, вул. Миколи Руденка, 3', where: 'в Ірпені', icon: 'wrenches',
     summary: 'Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил. Продаж якісної б/в техніки з Європи.',
     rating: { value: gd.rating, count: gd.reviewCount, url: gd.mapsUrl },
   },
