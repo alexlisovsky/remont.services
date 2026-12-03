@@ -1,0 +1,73 @@
+---
+// Хаб друкованих матеріалів: розділ → картки з прев'ю і прямим завантаженням PDF.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import MaterialCard from '../../components/MaterialCard.astro';
+import { sections } from '../../lib/categories';
+import { materials, materialsIn } from '../../lib/materialy';
+import { paths, abs, breadcrumbLd } from '../../lib/paths';
+
+const groups = sections.map((s) => ({ s, items: materialsIn(s.key) })).filter((g) => g.items.length);
+const kinds = [...new Set(materials.map((m) => m.kind))];
+const crumbs = [{ name: 'Головна', href: paths.home }, { name: 'Матеріали для друку', href: paths.materialy }];
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Матеріали для друку: чек-листи, планери і журнали ТО',
+    url: abs(paths.materialy),
+    inLanguage: 'uk',
+    isAccessibleForFree: true,
+    publisher: { '@type': 'Organization', name: 'remont.services', url: abs('/'), logo: abs('/logo.png') },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: materials.length,
+      itemListElement: materials.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(paths.material(m.slug)), name: m.title })),
+    },
+  },
+  breadcrumbLd(crumbs),
+];
+---
+<Base
+  title="Матеріали для друку: чек-листи, планери, журнали і книжки ТО — remont.services"
+  description={`${materials.length} безкоштовних PDF для друку: графіки ТО бензопили і генератора, журнали мотогодин, чек-листи догляду за взуттям, картки «телефон у воді», планери на рік.`}
+  jsonld={jsonld}
+>
+  <div class="wrap">
+    <Crumbs items={crumbs} />
+    <h1 class="hello"><span class="grey">Матеріали для друку,</span>щоб догляд не забувався</h1>
+    <p class="lead intro">{materials.length} безкоштовних PDF у форматі A4: {kinds.slice(0, 6).map((k) => k.toLowerCase()).join(', ')} та інше. Друкуйте вдома, вішайте в гаражі чи біля шафи, заповнюйте ручкою. Зміст — з наших порад, які спираються на інструкції виробників.</p>
+    <nav class="toc" aria-label="Розділи">
+      <ul class="chips">
+        {groups.map((g) => <li><a class="chip" href={`#${g.s.key}`}>{g.s.label} <span class="muted">{g.items.length}</span></a></li>)}
+      </ul>
+    </nav>
+    {groups.map((g) => (
+      <section class="sec" id={g.s.key} aria-labelledby={`h-${g.s.key}`}>
+        <h2 id={`h-${g.s.key}`} class="sec__h">{g.s.label}</h2>
+        <p class="sec__lead">{g.s.lead}</p>
+        <div class="grid2">{g.items.map((m) => <MaterialCard m={m} />)}</div>
+      </section>
+    ))}
+    <section class="panel how">
+      <h2>Як друкувати</h2>
+      <ul>
+        <li>Формат A4, масштаб 100% («Фактичний розмір»), без полів принтера — так таблиці не обріжуться.</li>
+        <li>Журнали й книжки ТО друкуйте з запасом або двосторонньо і підшийте в папку.</li>
+        <li>QR-код унизу аркуша веде на статтю з поясненнями і джерелами.</li>
+        <li>Матеріали безкоштовні для особистого використання. Інтервали обслуговування — орієнтовні: звіряйте з інструкцією своєї моделі.</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .intro { max-width: 680px; margin: 4px 4px 14px; }
+  .toc .chip { color: var(--ink); }
+  .sec { scroll-margin-top: 76px; margin-top: 26px; }
+  .sec__h { font-size: clamp(1.6rem, 4.5vw, 2.1rem); letter-spacing: -.04em; margin: 0 4px 2px; }
+  .sec__lead { color: var(--muted); font-size: 14px; margin: 0 4px 10px; }
+  .grid2 { display: grid; gap: 8px; }
+  @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .how { margin-top: 26px; }
+  .how ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+</style>
