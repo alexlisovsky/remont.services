@@ -3,6 +3,8 @@ export const site = {
   title: 'remont.services — перевірені майстри з ремонту у Києві',
   url: 'https://remont.services',
   locale: 'uk_UA',
+  // URL розгорнутого Google Apps Script (Deploy → Web app). Порожній — форма пропонує подзвонити напряму.
+  leadsEndpoint: '',
 };
 
 export const lisovskyi = {
