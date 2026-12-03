@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Icon from '../../components/Icon.astro';
 import OtherMasters from '../../components/OtherMasters.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ProblemFinder from '../../components/ProblemFinder.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import { devicesOf, devicesIn } from '../../data/problems';
 import { servicesOf } from '../../lib/services';
 import { inCategory } from '../../lib/articles';
 import { paths } from '../../lib/paths';
@@ -115,7 +117,7 @@ const jsonld = [
       ]}
       tabs={[
         { href: '#ohliad', label: 'Огляд' },
-        { href: '#poslugy', label: 'Послуги' },
+        { href: '#shcho-stalosia', label: 'Послуги' },
         { href: '#dani', label: 'Дані' },
         { href: '#yak', label: 'Як замовити' },
         { href: '#porady', label: 'Поради' },
@@ -144,10 +146,12 @@ const jsonld = [
       </div>
     </section>
 
+    <div class="panel"><ProblemFinder devices={devicesOf('eduard')} /></div>
+
     <section class="panel" id="poslugy" aria-labelledby="s-h">
-      <h2 id="s-h"><Icon name="wrench" /> Що ремонтує</h2>
+      <h2 id="s-h"><Icon name="list" /> Усі послуги</h2>
       <p class="panel__sub">вашої задачі немає — зателефонуйте · розділ: <a href={paths.remontCat('smartfony')}>ремонт смартфонів</a></p>
-      {services.map((s) => <ServiceCard service={s} />)}
+      <ServiceList services={services} />
     </section>
 
     <section class="panel" id="dani" aria-labelledby="d-h">

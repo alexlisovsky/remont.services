@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Icon from '../../components/Icon.astro';
 import OtherMasters from '../../components/OtherMasters.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ProblemFinder from '../../components/ProblemFinder.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import { devicesOf, devicesIn } from '../../data/problems';
 import ProfileHeader from '../../components/ProfileHeader.astro';
 import { servicesOf } from '../../lib/services';
 import { getArticles } from '../../lib/articles';
@@ -13,10 +15,12 @@ import { masterByKey } from '../../lib/masters';
 import { photoFor } from '../../lib/unsplash';
 import { site } from '../../lib/site';
 import g from '../../data/dmytro-google.json';
+import coverImg from '../../assets/maistry/dmytro-husqvarna-545.jpg';
 
 const m = masterByKey('dmytro');
 const path = paths.master(m.slug);
-const cover = photoFor('dmytro-cover', 1400, 0.33)!;
+const coverAlt = 'Бензопила Husqvarna 545 на лісовій підстилці після роботи';
+const ogImage = '/og/dmytro.jpg';
 const addressLine = `${g.address.street}, ${g.address.city}`;
 const mapEmbed = `https://www.google.com/maps?q=${g.geo.lat},${g.geo.lng}&z=16&output=embed&hl=uk`;
 const rating = g.rating.toFixed(1).replace('.', ',');
@@ -69,7 +73,7 @@ const jsonld = [
     description: 'Ремонт бензинової техніки в Ірпені: генератори, бензокоси, газонокосарки, мотобури, бензопили, здебільшого STIHL і Husqvarna. Продаж якісної вживаної техніки з Європи.',
     url: site.url + path,
     telephone: m.phone,
-    image: cover.og,
+    image: site.url + ogImage,
     address: {
       '@type': 'PostalAddress',
       streetAddress: g.address.street,
@@ -105,7 +109,7 @@ const jsonld = [
 <Base
   title="Ремонт генераторів і бензотехніки STIHL, Husqvarna в Ірпені — майстер Дмитро"
   description={`Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил STIHL, Husqvarna. Продаж б/в техніки з Європи. Ірпінь, ${g.address.street}, щодня 09:00–18:00. ★ ${rating} (${g.reviewCount} відгуків).`}
-  ogImage={cover.og}
+  ogImage={ogImage}
   jsonld={jsonld}
   call={{ phone: m.phone, label: 'Зателефонувати майстру Дмитру' }}
   wide
@@ -127,9 +131,8 @@ const jsonld = [
 
     <div class="col">
     <ProfileHeader
-      cover={cover.src}
-      coverAlt={cover.alt}
-      coverCredit={{ label: cover.credit, href: cover.profile, site: 'Unsplash', siteHref: cover.page }}
+      cover={coverImg}
+      coverAlt={coverAlt}
       avatarIcon="fuel"
       eyebrow="Ремонт генераторів і бензотехніки · Ірпінь"
       name={m.name}
@@ -140,7 +143,7 @@ const jsonld = [
       ]}
       tabs={[
         { href: '#ohliad', label: 'Огляд' },
-        { href: '#poslugy', label: 'Послуги' },
+        { href: '#shcho-stalosia', label: 'Послуги' },
         { href: '#brendy', label: 'Марки' },
         { href: '#vidguky', label: 'Відгуки' },
         { href: '#kontakty', label: 'Контакти' },
@@ -173,10 +176,12 @@ const jsonld = [
       </div>
     </section>
 
+    <div class="panel"><ProblemFinder devices={devicesOf('dmytro')} /></div>
+
     <section class="panel" id="poslugy" aria-labelledby="svc-h">
-      <h2 id="svc-h"><Icon name="wrench" /> Послуги</h2>
+      <h2 id="svc-h"><Icon name="list" /> Усі послуги</h2>
       <p class="panel__sub">вашої техніки немає — зателефонуйте · розділи: {cats.map((c, i) => <>{i > 0 && ', '}<a href={paths.remontCat(c)}>{categories[c].repair.toLowerCase()}</a></>)}</p>
-      {services.map((s) => <ServiceCard service={s} />)}
+      <ServiceList services={services} />
     </section>
 
     <section class="panel" id="brendy" aria-labelledby="br-h">

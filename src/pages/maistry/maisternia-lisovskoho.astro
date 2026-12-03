@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Icon from '../../components/Icon.astro';
 import OtherMasters from '../../components/OtherMasters.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ProblemFinder from '../../components/ProblemFinder.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import { devicesOf, devicesIn } from '../../data/problems';
 import { servicesOf } from '../../lib/services';
 import { getArticles } from '../../lib/articles';
 import { paths } from '../../lib/paths';
@@ -161,7 +163,7 @@ const jsonld = [
       ]}
       tabs={[
         { href: '#ohliad', label: 'Огляд' },
-        { href: '#poslugy', label: 'Послуги' },
+        { href: '#shcho-stalosia', label: 'Послуги' },
         { href: '#vidguky', label: 'Відгуки' },
         { href: '#roboty', label: 'Роботи' },
         { href: '#kontakty', label: 'Контакти' },
@@ -194,10 +196,12 @@ const jsonld = [
 
     <p class="lead panel intro">Майстер Олег Лісовський повертає до життя улюблене взуття і вручну робить ремінці для годинників, зокрема з крокодила й пітона. Ціну називає після огляду речі, напряму, без посередників.</p>
 
+    <div class="panel"><ProblemFinder devices={devicesOf('lisovskyi')} /></div>
+
     <section class="panel" id="poslugy" aria-labelledby="svc-h">
-      <h2 id="svc-h"><Icon name="wrench" /> Що ремонтують</h2>
+      <h2 id="svc-h"><Icon name="list" /> Усі послуги</h2>
       <p class="panel__sub">типові роботи · вашої задачі немає — зателефонуйте · розділи: {cats.map((c, i) => <>{i > 0 && ', '}<a href={paths.remontCat(c)}>{categories[c].repair.toLowerCase()}</a></>)}</p>
-      {services.map((s) => <ServiceCard service={s} />)}
+      <ServiceList services={services} />
     </section>
 
     <section class="panel" id="vidguky" aria-labelledby="rv-h">
