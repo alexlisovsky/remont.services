@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { masters } from '../lib/masters';
+import { categories } from '../lib/categories';
+import { paths } from '../lib/paths';
+interface Props { except: string }
+const { except } = Astro.props;
+const others = masters.filter((m) => m.key !== except);
+---
+<section class="panel">
+  <h2>Інші майстри</h2>
+  {others.map((m) => (
+    <a class="row" href={paths.master(m.slug)}>
+      <span class="row__ic"><Icon name={m.icon} size={18} /></span>
+      <span><strong>{categories[m.categories[0]].repair}</strong><span>{m.name} · {m.where}</span></span>
+    </a>
+  ))}
+  <a class="row" href={paths.maistry}><span class="row__ic"><Icon name="user" size={18} /></span><span><strong>Усі майстри</strong><span>за розділами</span></span></a>
+</section>
