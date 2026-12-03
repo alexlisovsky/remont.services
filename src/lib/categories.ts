@@ -3,7 +3,7 @@
 // slug — частина URL. Змінювати slug можна, лише додавши редирект.
 import tax from '../data/taxonomy.json';
 
-export type CategoryKey = 'vzuttia' | 'remintsi' | 'smartfony' | 'planshety' | 'pk' | 'heneratory' | 'soniachni-paneli' | 'invertory' | 'batarei' | 'benzotekhnika';
+export type CategoryKey = 'vzuttia' | 'remintsi' | 'smartfony' | 'planshety' | 'pk' | 'pryntery' | 'heneratory' | 'soniachni-paneli' | 'invertory' | 'batarei' | 'benzotekhnika';
 export type Category = {
   slug: string; section: string; label: string; long: string; repair: string;
   icon: string; tint: 'yellow' | 'pink' | 'white'; blurb: string;

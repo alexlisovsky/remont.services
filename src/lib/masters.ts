@@ -5,6 +5,7 @@ import { lisovskyi, eduard } from './site';
 import avatarOleg from '../assets/remont-vzuttia/maister-oleh-lisovskyi-face.jpg';
 import g from '../data/lisovskyi-google.json';
 import gd from '../data/dmytro-google.json';
+import ga from '../data/atrium-google.json';
 
 export type Master = {
   key: string; slug: string; name: string; person: string; role: string;
@@ -36,6 +37,14 @@ export const masters: Master[] = [
     area: 'Ірпінь, вул. Миколи Руденка, 3', where: 'в Ірпені', icon: 'wrenches',
     summary: 'Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил. Продаж якісної б/в техніки з Європи.',
     rating: { value: gd.rating, count: gd.reviewCount, url: gd.mapsUrl },
+  },
+  {
+    key: 'atrium', slug: 'atrium-pro', name: 'Атріум-ПРО', person: 'Атріум-ПРО',
+    role: 'Сервісний центр оргтехніки з 2005 року', categories: ['pryntery'],
+    phone: '+380982053660', phoneDisplay: '+38 098 205 36 60',
+    area: 'Київ, Берестейський просп., 67', where: 'у Києві', icon: 'printer',
+    summary: 'Заправка і відновлення лазерних картриджів, ремонт принтерів і МФУ, прошивка, обслуговування офісної техніки. Кур\'єр по Києву.',
+    rating: { value: ga.rating, count: ga.reviewCount, url: ga.mapsUrl },
   },
 ];
 
