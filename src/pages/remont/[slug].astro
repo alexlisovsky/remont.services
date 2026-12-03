@@ -24,8 +24,7 @@ const ms = mastersFor(k);
 const svc = servicesIn(k);
 const arts = await inCategory(k);
 const siblings = categoriesIn(sec.key).filter((x) => x !== k);
-const local = ms.every((m) => m.area.startsWith('Київ'));
-const where = local ? 'у Києві' : 'з доставкою Новою Поштою';
+const where = [...new Set(ms.map((m) => m.where))].join(' і ');
 const crumbs = [
   { name: 'Головна', href: paths.home },
   { name: 'Ремонт', href: paths.remont },
