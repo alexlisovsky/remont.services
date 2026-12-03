@@ -9,7 +9,7 @@ export type Photo = {
   site: string; siteHref: string; license?: string; licenseUrl?: string;
 };
 type Unsplash = { id: string; user: string; alt: string };
-type Commons = { src: 'commons'; w: number[]; ratio: number; author: string; license: string; licenseUrl: string; page: string; title: string; alt: string };
+type Commons = { src: 'commons'; file?: string; w: number[]; ratio: number; author: string; license: string; licenseUrl: string; page: string; title: string; alt: string };
 
 const UTM = 'utm_source=remont_services&utm_medium=referral';
 const url = (id: string, w: number, h: number) =>
@@ -23,16 +23,17 @@ export function photoFor(slug: string, w = 800, ratio = 0.625): Photo | null {
   const p = all[slug];
   if (!p) return null;
   if ('src' in p && p.src === 'commons') {
+    const f = p.file ?? slug;
     const best = p.w.find((x) => x >= w) ?? p.w[p.w.length - 1];
     return {
-      src: local(slug, best),
-      srcset: p.w.map((x) => `${local(slug, x)} ${x}w`).join(', '),
+      src: local(f, best),
+      srcset: p.w.map((x) => `${local(f, x)} ${x}w`).join(', '),
       alt: p.alt,
       user: p.author,
       credit: p.author,
       profile: p.page,
       page: p.licenseUrl,
-      og: local(slug, 'og'),
+      og: local(f, 'og'),
       site: 'Wikimedia Commons',
       siteHref: p.page,
       license: p.license,
@@ -55,6 +56,11 @@ export function photoFor(slug: string, w = 800, ratio = 0.625): Photo | null {
   };
 }
 
-/** Усі фото з Wikimedia Commons — для сторінки «Джерела фото». */
-export const commonsPhotos = () =>
-  Object.entries(all).filter(([, p]) => 'src' in p && p.src === 'commons').map(([key, p]) => ({ key, ...(p as Commons) }));
+/** Усі фото з Wikimedia Commons (без дублів) — для сторінки «Джерела фото». */
+export const commonsPhotos = () => {
+  const seen = new Set<string>();
+  return Object.entries(all)
+    .filter(([, p]) => 'src' in p && p.src === 'commons')
+    .map(([key, p]) => ({ key, img: (p as Commons).file ?? key, ...(p as Commons) }))
+    .filter((p) => (seen.has(p.page) ? false : (seen.add(p.page), true)));
+};
