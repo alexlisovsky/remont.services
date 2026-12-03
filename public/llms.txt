@@ -60,6 +60,11 @@
 ### Резервне живлення
 
 - [Генератори — усі поради](https://remont.services/porady/heneratory/)
+  - [Як розрахувати потужність генератора для будинку](https://remont.services/porady/heneratory/yak-rozrakhuvaty-potuzhnist-heneratora/)
+  - [Як підключити генератор до будинку: подовжувач, рубильник чи АВР](https://remont.services/porady/heneratory/yak-pidkliuchyty-henerator-do-budynku/)
+  - [Чи треба заземлювати генератор](https://remont.services/porady/heneratory/zazemlennia-heneratora/)
+  - [Генератор узимку: запуск у мороз, масло, сніг і дощ](https://remont.services/porady/heneratory/henerator-vzymku/)
+  - [Генератор глохне або працює, але не дає струму: що перевірити](https://remont.services/porady/heneratory/henerator-hlokhne-abo-ne-daie-strumu/)
   - [Генератор і чадний газ: правила безпеки](https://remont.services/porady/heneratory/bezpeka-heneratora-chadnyi-haz/)
   - [Як доглядати за генератором: масло, фільтр, зберігання](https://remont.services/porady/heneratory/obsluhovuvannia-heneratora/)
 - [Сонячні панелі — усі поради](https://remont.services/porady/soniachni-paneli/)
@@ -76,6 +81,31 @@
 ### Сад і бензотехніка
 
 - [Бензотехніка — усі поради](https://remont.services/porady/benzotekhnika/)
+  - [Як заточити ланцюг бензопили: кут, напилок, обмежувач глибини](https://remont.services/porady/benzotekhnika/yak-zatochyty-lantsiuh-benzopyly/)
+  - [Натяг ланцюга бензопили: як перевірити і відрегулювати](https://remont.services/porady/benzotekhnika/natiah-lantsiuha-benzopyly/)
+  - [Мастило для ланцюга бензопили: яке заливати і як перевірити подачу](https://remont.services/porady/benzotekhnika/mastylo-dlia-lantsiuha-benzopyly/)
+  - [Догляд за шиною бензопили: чистка, розворот, задирки](https://remont.services/porady/benzotekhnika/dohliad-za-shynoiu-benzopyly/)
+  - [Коли міняти ланцюг, зірочку і шину бензопили](https://remont.services/porady/benzotekhnika/koly-miniaty-lantsiuh-i-zirochku/)
+  - [Віддача бензопили і гальмо ланцюга: як не травмуватися](https://remont.services/porady/benzotekhnika/vidkydannia-benzopyly-i-halmo-lantsiuha/)
+  - [Захисне спорядження для роботи з бензопилою: що справді потрібно](https://remont.services/porady/benzotekhnika/zakhysne-sporiadzhennia-dlia-roboty-z-benzopyloiu/)
+  - [Бензопила не заводиться: що перевірити по порядку](https://remont.services/porady/benzotekhnika/benzopyla-ne-zavodytsia/)
+  - [Як правильно заводити бензопилу: холодний і гарячий запуск](https://remont.services/porady/benzotekhnika/yak-pravylno-zavodyty-benzopylu/)
+  - [Паливна суміш 1:50 для бензопили і тримера: як готувати](https://remont.services/porady/benzotekhnika/palyvna-sumish-dlia-dvotaktnykh-dvyhuniv/)
+  - [Етанол у бензині: чи безпечний E5 для бензопили, косарки і генератора](https://remont.services/porady/benzotekhnika/etanol-u-benzyni-i-benzotekhnika/)
+  - [Як безпечно зберігати бензин для бензопили і генератора](https://remont.services/porady/benzotekhnika/yak-bezpechno-zberihaty-benzyn/)
+  - [Повітряний фільтр бензопили і тримера: як чистити і коли міняти](https://remont.services/porady/benzotekhnika/povitrianyi-filtr-benzotekhniky/)
+  - [Свічка запалювання бензопили, тримера і косарки: перевірка і заміна](https://remont.services/porady/benzotekhnika/svichka-zapaliuvannia-benzotekhniky/)
+  - [Іскрогасна сітка глушника: навіщо вона і як її чистити](https://remont.services/porady/benzotekhnika/iskrohasna-sitka-hlushnyka/)
+  - [Вібрація і шум бензоінструменту: як берегти руки і слух](https://remont.services/porady/benzotekhnika/vibratsiia-i-shum-benzoinstrumentu/)
+  - [Як заправити волосінь у котушку тримера](https://remont.services/porady/benzotekhnika/yak-zapravyty-volosin-u-trymer/)
+  - [Яку волосінь обрати для тримера: діаметр і профіль](https://remont.services/porady/benzotekhnika/yak-vybraty-volosin-dlia-trymera/)
+  - [Як змащувати редуктор тримера і бензокоси](https://remont.services/porady/benzotekhnika/zmashchennia-reduktora-trymera/)
+  - [Ніж чи волосінь для бензокоси: що обрати і як працювати безпечно](https://remont.services/porady/benzotekhnika/nizh-chy-volosin-dlia-benzokosy/)
+  - [Заміна масла в бензиновій газонокосарці: коли і як](https://remont.services/porady/benzotekhnika/zamina-masla-v-hazonokosartsi/)
+  - [Як заточити і збалансувати ніж газонокосарки](https://remont.services/porady/benzotekhnika/zatochuvannia-nozha-hazonokosarky/)
+  - [Як чистити бензинову газонокосарку і деку після косіння](https://remont.services/porady/benzotekhnika/chystka-hazonokosarky/)
+  - [Безпека з газонокосаркою: діти, схили, каміння і заправка](https://remont.services/porady/benzotekhnika/bezpeka-roboty-z-hazonokosarkoiu/)
+  - [Мотобур: як безпечно бурити і доглядати за ним](https://remont.services/porady/benzotekhnika/motobur-bezpeka-i-dohliad/)
   - [Як зберігати бензопилу, тример і газонокосарку між сезонами](https://remont.services/porady/benzotekhnika/yak-zberihaty-benzotekhniku-mizh-sezonamy/)
 
 ## Що сталося: типові несправності
