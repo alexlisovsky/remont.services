@@ -68,6 +68,7 @@ const cfg = {
         master = cfg.masters[b.getAttribute('data-master')] || null;
         form.master.value = b.getAttribute('data-master') || '';
         form.service.value = b.getAttribute('data-service') || '';
+        form.request.value = b.getAttribute('data-request') || '';
         sub.textContent = [form.service.value, master && master.name].filter(Boolean).join(' · ');
         if (master) { tel.textContent = master.phoneDisplay; tel.href = 'tel:' + master.phone; }
         opened = Date.now();

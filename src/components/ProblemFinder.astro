@@ -1,0 +1,132 @@
+---
+// «Що сталося?»: техніка → несправність → типова причина + «Передати майстру».
+// Без JS — звичайний список «несправність: причина» (і для пошуковиків). З JS — кроки з чипами.
+import Icon from './Icon.astro';
+import type { Device } from '../data/problems';
+import { hrefById } from '../lib/articles';
+import { masterByKey } from '../lib/masters';
+import { site } from '../lib/site';
+
+interface Props { devices: Device[]; id?: string }
+const { devices, id = 'shcho-stalosia' } = Astro.props;
+const rows = await Promise.all(devices.map(async (d) => ({
+  ...d,
+  m: masterByKey(d.master),
+  problems: await Promise.all(d.problems.map(async (p) => ({ ...p, href: p.article ? await hrefById(p.article) : undefined }))),
+})));
+const single = rows.length === 1;
+const first = rows[0];
+---
+<section class="pf" id={id} aria-labelledby={`${id}-h`} data-pf>
+  <h2 id={`${id}-h`}><Icon name="wrench" /> Що сталося?</h2>
+  <p class="pf__sub">Оберіть, що у вас і що з ним не так, — побачите типову причину, а майстер отримає готовий запит.</p>
+
+  {!single && (
+    <div class="pf__step pf__js">
+      <p class="pf__q">1. Що у вас</p>
+      <div class="pf__chips">
+        {rows.map((d, i) => <button type="button" class="pf__chip" data-pf-dev={d.id} aria-pressed={i === 0 ? 'true' : 'false'}>{d.label}</button>)}
+      </div>
+    </div>
+  )}
+
+  {rows.map((d, i) => (
+    <div class="pf__dev" data-dev={d.id} data-master={d.m.key} data-label={d.label} data-active={i === 0 ? '' : undefined}>
+      <h3 class="pf__devh">{d.label}: типові несправності</h3>
+      <div class="pf__step pf__js">
+        <p class="pf__q">{single ? '' : '2. '}Що не так</p>
+        <div class="pf__chips">
+          {d.problems.map((p) => <button type="button" class="pf__chip" data-pf-pr={p.id} aria-pressed="false">{p.label}</button>)}
+        </div>
+      </div>
+      <dl class="pf__list">
+        {d.problems.map((p) => (
+          <div class="pf__item" data-pr={p.id} data-label={p.label}>
+            <dt>{p.label}</dt>
+            <dd>
+              <span>{p.cause}</span>
+              {p.href && <a class="pf__more" href={p.href}>Порада <Icon name="arrow" size={14} /></a>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ))}
+
+  <div class="pf__cta">
+    {site.leadsEndpoint ? (
+      <button class="btn btn--main" type="button" data-callback data-master={first.m.key} data-service={first.label} data-request="" data-pf-send>
+        <Icon name="call" size={18} /> Передати майстру
+      </button>
+    ) : (
+      <a class="btn btn--main" href={`tel:${first.m.phone}`} data-pf-tel><Icon name="call" size={18} /> Зателефонувати майстру</a>
+    )}
+    <span class="pf__hint" data-pf-hint>{first.m.key === 'lisovskyi' ? 'Ціну майстер називає після огляду.' : 'Ціну майстер називає після діагностики.'}</span>
+  </div>
+</section>
+
+<script is:inline define:vars={{ phones: Object.fromEntries(rows.map((d) => [d.m.key, d.m.phone])) }}>
+  (function () {
+    var roots = document.querySelectorAll('[data-pf]:not(.pf--js)');
+    [].forEach.call(roots, function (root) {
+      root.classList.add('pf--js');
+      var send = root.querySelector('[data-pf-send]');
+      var tel = root.querySelector('[data-pf-tel]');
+      var hint = root.querySelector('[data-pf-hint]'); var base = hint.textContent;
+      var devs = root.querySelectorAll('.pf__dev');
+      function active() { return root.querySelector('.pf__dev[data-active]'); }
+      function sync() {
+        var d = active(); if (!d) return;
+        var it = d.querySelector('.pf__item[data-on]');
+        var req = d.getAttribute('data-label') + (it ? ': ' + it.getAttribute('data-label').toLowerCase() : '');
+        var mk = d.getAttribute('data-master');
+        if (send) { send.setAttribute('data-master', mk); send.setAttribute('data-service', d.getAttribute('data-label')); send.setAttribute('data-request', it ? req : ''); }
+        if (tel) tel.href = 'tel:' + phones[mk];
+        hint.textContent = !it ? base : send ? 'Запит «' + req + '» заповниться сам.' : 'Скажіть майстру: «' + req + '».';
+      }
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pf-dev],[data-pf-pr]'); if (!b) return;
+        if (b.hasAttribute('data-pf-dev')) {
+          var id = b.getAttribute('data-pf-dev');
+          [].forEach.call(root.querySelectorAll('[data-pf-dev]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          [].forEach.call(devs, function (x) { x.toggleAttribute('data-active', x.getAttribute('data-dev') === id); });
+        } else {
+          var d = b.closest('.pf__dev'); var pr = b.getAttribute('data-pf-pr');
+          [].forEach.call(d.querySelectorAll('[data-pf-pr]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          [].forEach.call(d.querySelectorAll('.pf__item'), function (x) { x.toggleAttribute('data-on', x.getAttribute('data-pr') === pr); });
+        }
+        sync();
+      });
+      sync();
+    });
+  })();
+</script>
+
+<style>
+  .pf h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .pf__sub { margin: 4px 0 10px; font-size: 14px; color: var(--muted); }
+  .pf__js { display: none; }
+  .pf__devh { margin: 16px 0 4px; font-size: 16px; }
+  .pf__list { margin: 0; }
+  .pf__item { padding: 10px 0; border-top: 1px solid var(--line); }
+  .pf__item dt { font-weight: 600; font-size: 15px; }
+  .pf__item dd { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: #555; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .pf__more { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--ink); text-decoration: none; font-size: 13px; }
+  .pf__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+  .pf__hint { font-size: 13px; color: var(--muted); }
+
+  .pf--js .pf__js { display: block; }
+  .pf--js .pf__devh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pf--js .pf__dev:not([data-active]) { display: none; }
+  .pf--js .pf__item { display: none; }
+  .pf--js .pf__item[data-on] { display: block; border: 0; background: var(--soft); border-radius: 16px; padding: 12px 14px; margin-top: 10px; }
+  .pf--js .pf__item dt { display: none; }
+  .pf--js .pf__item dd { margin: 0; color: var(--ink); }
+  .pf__step { margin-top: 10px; }
+  .pf__q { margin: 0 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .pf__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pf__chip { font: inherit; font-size: 14px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+  .pf__chip:hover { border-color: #bbb; }
+  .pf__chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pf__chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+</style>
