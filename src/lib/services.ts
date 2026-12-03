@@ -9,6 +9,7 @@ import strapRed from '../assets/remont-vzuttia/remeshok-krokodyl-chervonyi.jpg';
 export type Service = {
   id: string; master: string; category: CategoryKey; title: string; text: string;
   article?: string; // id статті-поради
+  price?: string; // підпис замість «ціна після діагностики»
   image: { local: ImageMetadata; alt: string } | { unsplash: string };
 };
 
@@ -34,7 +35,7 @@ export const services: Service[] = [
   { id: 'hazonokosarky', master: 'dmytro', category: 'benzotekhnika', title: 'Ремонт газонокосарок', text: 'Бензинові газонокосарки: двигун, привід, ніж.', article: 'yak-zberihaty-benzotekhniku-mizh-sezonamy', image: { unsplash: 'svc-hazonokosarky' } },
   { id: 'motobury', master: 'dmytro', category: 'benzotekhnika', title: 'Ремонт мотобурів', text: 'Двигун, запуск, редуктор — діагностика і ремонт бензинових мотобурів.', image: { unsplash: 'svc-motobury' } },
   { id: 'benzopyly', master: 'dmytro', category: 'benzotekhnika', title: 'Ремонт бензопил', text: 'Не заводиться, втрачає потужність, проблеми з подачею мастила на ланцюг.', article: 'yak-zberihaty-benzotekhniku-mizh-sezonamy', image: { unsplash: 'svc-benzopyly' } },
-  { id: 'prodazh', master: 'dmytro', category: 'benzotekhnika', title: 'Продаж б/в техніки з Європи', text: 'Якісна вживана бензотехніка з Європи, перевірена майстром. Наявність і ціни — телефоном.', image: { unsplash: 'svc-prodazh' } },
+  { id: 'prodazh', master: 'dmytro', category: 'benzotekhnika', title: 'Продаж б/в техніки з Європи', text: 'Якісна вживана бензотехніка з Європи, перевірена майстром.', price: 'наявність і ціни — телефоном', image: { unsplash: 'svc-prodazh' } },
 ];
 
 export const servicesOf = (master: string) => services.filter((s) => s.master === master);
