@@ -182,5 +182,121 @@
  "motobur-chek-lyst": {
   "pages": 1,
   "kb": 119
+ },
+ "priiom-ses-vid-montazhnyka": {
+  "pages": 1,
+  "kb": 127
+ },
+ "rozrakhunok-riadka-panelei": {
+  "pages": 1,
+  "kb": 153
+ },
+ "ses-pislia-negody": {
+  "pages": 1,
+  "kb": 128
+ },
+ "zhurnal-vyroblennia-ses": {
+  "pages": 1,
+  "kb": 124
+ },
+ "kartka-bezpeky-ses": {
+  "pages": 1,
+  "kb": 128
+ },
+ "pasport-ses": {
+  "pages": 1,
+  "kb": 135
+ },
+ "porivniannia-propozytsii-ses": {
+  "pages": 1,
+  "kb": 116
+ },
+ "richnyi-planer-ses": {
+  "pages": 1,
+  "kb": 113
+ },
+ "chek-lyst-ohliadu-ses": {
+  "pages": 1,
+  "kb": 131
+ },
+ "skilky-paneley-blank": {
+  "pages": 1,
+  "kb": 138
+ },
+ "navantazhennia-invertora": {
+  "pages": 1,
+  "kb": 124
+ },
+ "kartka-nalashtuvan-invertora": {
+  "pages": 1,
+  "kb": 121
+ },
+ "chek-lyst-montazhu-invertora": {
+  "pages": 1,
+  "kb": 126
+ },
+ "zhurnal-podii-invertora": {
+  "pages": 1,
+  "kb": 120
+ },
+ "invertor-pyshchyt-kartka": {
+  "pages": 1,
+  "kb": 127
+ },
+ "poriadok-vmykannia-invertora": {
+  "pages": 1,
+  "kb": 127
+ },
+ "chek-lyst-vyboru-invertora": {
+  "pages": 1,
+  "kb": 123
+ },
+ "pasport-systemy-zhyvlennia": {
+  "pages": 1,
+  "kb": 130
+ },
+ "richnyi-planer-invertora": {
+  "pages": 1,
+  "kb": 115
+ },
+ "kalkuliator-yemnosti-akb": {
+  "pages": 1,
+  "kb": 128
+ },
+ "kartka-zariadu-lifepo4-agm": {
+  "pages": 1,
+  "kb": 135
+ },
+ "chek-lyst-bezpeky-litiievykh-batarei": {
+  "pages": 1,
+  "kb": 130
+ },
+ "internet-bez-svitla-kartka": {
+  "pages": 1,
+  "kb": 142
+ },
+ "zhurnal-testu-yemnosti": {
+  "pages": 1,
+  "kb": 112
+ },
+ "pasport-batarei": {
+  "pages": 1,
+  "kb": 122
+ },
+ "chek-lyst-vyboru-zariadnoi-stantsii": {
+  "pages": 1,
+  "kb": 128
+ },
+ "pavebank-u-litaku-kartka": {
+  "pages": 1,
+  "kb": 125
+ },
+ "e-transport-bezpeka-kartka": {
+  "pages": 1,
+  "kb": 122
+ },
+ "zhurnal-tsykliv-batarei": {
+  "pages": 1,
+  "kb": 122
  }
 }

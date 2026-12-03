@@ -630,5 +630,435 @@
     "id": "1631125904716-ab4c0dba181c",
     "user": "swaag",
     "alt": "Майстер ремонтує портативний генератор"
+  },
+  "akumuliatory-elektrovelosypediv": {
+    "id": "1673969206247-80f901949110",
+    "user": "eveloelectricbikes",
+    "alt": "Електровелосипед у приміщенні"
+  },
+  "avtomobilnyi-akumuliator-dlia-invertora": {
+    "id": "1764122623556-90a7d480df53",
+    "user": "willspills",
+    "alt": "Двигун автомобіля та акумулятор"
+  },
+  "balansuvannia-batarei": {
+    "id": "1676337167752-2062c6ca7366",
+    "user": "newpowa",
+    "alt": "Літієва акумуляторна батарея"
+  },
+  "batareia-12-24-48-v": {
+    "id": "1650785652040-5a2fc88ce902",
+    "user": "jackery_official",
+    "alt": "Портативна зарядна станція"
+  },
+  "bezpechne-vymknennia-invertora": {
+    "id": "1780445392417-68b9dccc45f2",
+    "user": "smartins20",
+    "alt": "Обладнання резервного живлення"
+  },
+  "bms-shcho-tse": {
+    "id": "1678776292498-b0697d51eadf",
+    "user": "zendure",
+    "alt": "Портативна зарядна станція"
+  },
+  "chas-peremykannia-invertora": {
+    "id": "1566417110090-6b15a06ec800",
+    "user": "esptroy",
+    "alt": "Електрообладнання і кабелі"
+  },
+  "chysta-synusoida-chy-modyfikovana": {
+    "id": "1783419752280-46a2073ef7dc",
+    "user": "lyaptseviridi",
+    "alt": "Інвертор і електрообладнання"
+  },
+  "dbzh-chy-invertor": {
+    "id": "1562034037-ba96b6312a80",
+    "user": "mandddysweettt",
+    "alt": "Електричний щиток"
+  },
+  "dbzh-dlia-kompiutera": {
+    "id": "1517420704952-d9f39e95b43e",
+    "user": "nicolasthomas",
+    "alt": "Робоче місце з комп'ютером"
+  },
+  "de-vstanovyty-invertor": {
+    "id": "1551023166-1f508088028e",
+    "user": "cloudett",
+    "alt": "Електричні з'єднання та кабелі"
+  },
+  "dehradatsiia-soniachnykh-paneley": {
+    "id": "1724041875334-0a6397111c7e",
+    "user": "benjopen",
+    "alt": "Сонячні панелі на даху приватного будинку"
+  },
+  "diy-batareia-z-vzhyvanykh-elementiv": {
+    "id": "1566554738544-d962991c3fee",
+    "user": "ziontech",
+    "alt": "Акумуляторні елементи"
+  },
+  "dohliad-za-svyntsevymy-agm-gel": {
+    "id": "1697824450092-aa6ca0499436",
+    "user": "enerclean2023",
+    "alt": "Домашня система накопичення енергії"
+  },
+  "harantiia-ta-tsykly-akumuliatora": {
+    "id": "1787108657091-12655a0b0a0d",
+    "user": "ivett_m",
+    "alt": "Акумуляторна батарея"
+  },
+  "hariachi-tochky-i-mikrotrishchyny": {
+    "id": "1694327671725-e2a81cda3436",
+    "user": "pino_rumbero",
+    "alt": "Ряди сонячних панелей під блакитним небом"
+  },
+  "hlybyna-rozriadu-i-resurs": {
+    "id": "1650785547544-0dbc3a4976aa",
+    "user": "jackery_official",
+    "alt": "Зарядна станція на природі"
+  },
+  "hrad-i-soniachni-paneli": {
+    "id": "1694248581706-a645f65a2f27",
+    "user": "pino_rumbero",
+    "alt": "Монокристалічні сонячні модулі крупним планом"
+  },
+  "internet-bez-svitla-router": {
+    "id": "1789754552247-a5ec4273dbb1",
+    "user": "niciak",
+    "alt": "Зарядний хаб із пристроями"
+  },
+  "invertor-dlia-hazovoho-kotla": {
+    "id": "1619345371662-fccc15cc4814",
+    "user": "dark_matter_09",
+    "alt": "Електрообладнання крупним планом"
+  },
+  "invertor-dlia-kholodylnyka": {
+    "id": "1660053094665-a21094758e8b",
+    "user": "bluewaterglobe",
+    "alt": "Електрообладнання системи живлення"
+  },
+  "invertor-dlia-kvartyry": {
+    "id": "1697824450092-aa6ca0499436",
+    "user": "enerclean2023",
+    "alt": "Домашня система накопичення енергії"
+  },
+  "invertor-dlia-nasosa": {
+    "id": "1692052480358-235419613e4d",
+    "user": "evnex",
+    "alt": "Електрообладнання на стіні"
+  },
+  "invertor-hriietsia-i-shumyt": {
+    "id": "1721516115843-0ee85cab793f",
+    "user": "amadeusmoga",
+    "alt": "Електронне обладнання"
+  },
+  "invertor-i-henerator": {
+    "id": "1697824450092-aa6ca0499436",
+    "user": "enerclean2023",
+    "alt": "Домашня система накопичення енергії"
+  },
+  "invertor-ne-zariadzhaie-batareiu": {
+    "id": "1564942513760-da4dc8da3d47",
+    "user": "bulava92",
+    "alt": "Мультиметр для перевірки напруги"
+  },
+  "invertor-pyshchyt": {
+    "id": "1562034037-ba96b6312a80",
+    "user": "mandddysweettt",
+    "alt": "Електричний щиток"
+  },
+  "kabel-dlia-soniachnykh-paneley": {
+    "id": "1585995603413-eb35b5f4a50b",
+    "user": "markuswinkler",
+    "alt": "Електричні дроти"
+  },
+  "kabeli-i-zapobizhnyky-akb-invertor": {
+    "id": "1585995603413-eb35b5f4a50b",
+    "user": "markuswinkler",
+    "alt": "Електричні дроти"
+  },
+  "kiberbezpeka-invertora": {
+    "id": "1517420704952-d9f39e95b43e",
+    "user": "nicolasthomas",
+    "alt": "Робоче місце з комп'ютером"
+  },
+  "kkd-invertora": {
+    "id": "1553873002-785d775854c9",
+    "user": "hobiindustri",
+    "alt": "Струмові кліщі для вимірювань"
+  },
+  "konektory-mc4-ne-zmishuvaty": {
+    "id": "1551023166-1f508088028e",
+    "user": "cloudett",
+    "alt": "Електричні з'єднання та кабелі"
+  },
+  "kontroler-zariadu-pwm-chy-mppt": {
+    "id": "1616745207210-a98414926a3a",
+    "user": "raecaspar",
+    "alt": "Сонячні панелі на похилому даху"
+  },
+  "kredyt-na-soniachni-paneli": {
+    "id": "1635424709845-3a85ad5e1f5e",
+    "user": "razesolar",
+    "alt": "Монтажник встановлює сонячні панелі на дах"
+  },
+  "lifepo4-na-morozi": {
+    "id": "1678775882496-59554c53e32e",
+    "user": "zendure",
+    "alt": "Зарядна станція вдома"
+  },
+  "merezheva-avtonomna-chy-hibrydna-ses": {
+    "id": "1792465676549-62ba4383cce2",
+    "user": "ngtradesolutions",
+    "alt": "Сонячна електростанція на даху будинку"
+  },
+  "monitorynh-vyroblennia-ses": {
+    "id": "1533483770123-973c6bfd1019",
+    "user": "kellymccrimmon",
+    "alt": "Лічильник електроенергії"
+  },
+  "montazh-soniachnykh-paneley-na-dakh": {
+    "id": "1635424709845-3a85ad5e1f5e",
+    "user": "razesolar",
+    "alt": "Монтажник встановлює сонячні панелі на дах"
+  },
+  "nalashtuvannia-zariadu-batarei": {
+    "id": "1780445392417-68b9dccc45f2",
+    "user": "smartins20",
+    "alt": "Обладнання резервного живлення"
+  },
+  "nazemnyi-montazh-soniachnykh-paneley": {
+    "id": "1630608354129-6a7704150401",
+    "user": "halfcat",
+    "alt": "Сонячні панелі на наземних конструкціях"
+  },
+  "nulovyi-eksport-ct-datchyk": {
+    "id": "1533483770123-973c6bfd1019",
+    "user": "kellymccrimmon",
+    "alt": "Лічильник електроенергії"
+  },
+  "odnofaznyi-chy-tryfaznyi-invertor": {
+    "id": "1566417110090-6b15a06ec800",
+    "user": "esptroy",
+    "alt": "Електрообладнання і кабелі"
+  },
+  "oriientatsiia-i-kut-nakhylu-paneley": {
+    "id": "1635424709961-f3a150459ad4",
+    "user": "razesolar",
+    "alt": "Кріплення сонячних модулів на покрівлі"
+  },
+  "paralelne-pidkliuchennia-invertoriv": {
+    "id": "1783419752280-46a2073ef7dc",
+    "user": "lyaptseviridi",
+    "alt": "Інвертор і електрообладнання"
+  },
+  "pavebank-u-litaku": {
+    "id": "1760708825913-65a50b3dc39b",
+    "user": "zelebb",
+    "alt": "Павербанк"
+  },
+  "pidrobni-elementy-18650": {
+    "id": "1566554738544-d962991c3fee",
+    "user": "ziontech",
+    "alt": "Акумуляторні елементи"
+  },
+  "portatyvni-soniachni-paneli": {
+    "id": "1776131263856-35ccc9fb11bc",
+    "user": "hiboyofficial",
+    "alt": "Чоловік із велосипедом і портативною сонячною панеллю"
+  },
+  "poslidovne-i-paralelne-zyednannia-batarei": {
+    "id": "1676337167498-ceac1d6dafba",
+    "user": "newpowa",
+    "alt": "Акумулятор і зарядний пристрій"
+  },
+  "pozhezhna-bezpeka-batarei-vdoma": {
+    "id": "1592318348310-f31b61a931c8",
+    "user": "kumpan_electric",
+    "alt": "Батарея електроскутера"
+  },
+  "pozhezhna-bezpeka-ses": {
+    "id": "1648135327756-b606e2eb8caa",
+    "user": "oqtave",
+    "alt": "Захисна каска на сонячній панелі"
+  },
+  "priorytety-dzherel-sbu-sub": {
+    "id": "1562034037-ba96b6312a80",
+    "user": "mandddysweettt",
+    "alt": "Електричний щиток"
+  },
+  "realna-yemnist-pavebanka": {
+    "id": "1760708825913-65a50b3dc39b",
+    "user": "zelebb",
+    "alt": "Павербанк"
+  },
+  "skilky-paneley-potribno-dlia-budynku": {
+    "id": "1635424825057-7fb6dcd651ef",
+    "user": "razesolar",
+    "alt": "Монтаж рядів сонячних панелей"
+  },
+  "skilky-paneley-u-riadku-napruha-na-morozi": {
+    "id": "1613665813446-82a78c468a1d",
+    "user": "logvisuals",
+    "alt": "Будинок із сонячними панелями на даху"
+  },
+  "skilky-protrymaietsia-akumuliator": {
+    "id": "1566554738544-d962991c3fee",
+    "user": "ziontech",
+    "alt": "Акумуляторні елементи"
+  },
+  "skilky-vyrobliaie-soniachna-panel-v-ukraini": {
+    "id": "1655300256335-beef51a914fe",
+    "user": "wattalot",
+    "alt": "Сонячні панелі на даху крупним планом"
+  },
+  "snih-na-soniachnykh-paneliakh": {
+    "id": "1769697714710-4fce4b88a215",
+    "user": "ledc",
+    "alt": "Сніг на сонячних панелях на даху"
+  },
+  "spozhyvannia-invertora-bez-navantazhennia": {
+    "id": "1553873002-785d775854c9",
+    "user": "hobiindustri",
+    "alt": "Струмові кліщі для вимірювань"
+  },
+  "stabilizator-chy-invertor": {
+    "id": "1551023166-1f508088028e",
+    "user": "cloudett",
+    "alt": "Електричні з'єднання та кабелі"
+  },
+  "temperatura-i-resurs-akumuliatora": {
+    "id": "1676337167752-2062c6ca7366",
+    "user": "newpowa",
+    "alt": "Літієва акумуляторна батарея"
+  },
+  "typy-invertoriv": {
+    "id": "1619345371662-fccc15cc4814",
+    "user": "dark_matter_09",
+    "alt": "Електрообладнання крупним планом"
+  },
+  "typy-soniachnykh-paneley": {
+    "id": "1630608354129-6a7704150401",
+    "user": "halfcat",
+    "alt": "Сонячні панелі на наземних конструкціях"
+  },
+  "utylizatsiia-batarei": {
+    "id": "1791714997663-316c0858a003",
+    "user": "xandersauviller",
+    "alt": "Акумулятори для дрона"
+  },
+  "utylizatsiia-soniachnykh-paneley": {
+    "id": "1694248407533-d74c41fb5b68",
+    "user": "pino_rumbero",
+    "alt": "Поверхня сонячної панелі з комірками"
+  },
+  "vzhyvani-soniachni-paneli": {
+    "id": "1713544123580-12096cc9eb12",
+    "user": "virtuesolar",
+    "alt": "Сонячні модулі на даху будинку"
+  },
+  "vzhyvanyi-invertor": {
+    "id": "1660053094665-a21094758e8b",
+    "user": "bluewaterglobe",
+    "alt": "Електрообладнання системи живлення"
+  },
+  "yak-chytaty-pasport-soniachnoi-paneli": {
+    "id": "1615630859219-0459703c34e6",
+    "user": "raecaspar",
+    "alt": "Дах із сонячними панелями"
+  },
+  "yak-pereviryty-yemnist-akumuliatora": {
+    "id": "1564942513760-da4dc8da3d47",
+    "user": "bulava92",
+    "alt": "Мультиметр для перевірки напруги"
+  },
+  "yak-pidibraty-potuzhnist-invertora": {
+    "id": "1692052480358-235419613e4d",
+    "user": "evnex",
+    "alt": "Електрообладнання на стіні"
+  },
+  "yak-pidkliuchyty-ses-do-merezhi": {
+    "id": "1562034037-ba96b6312a80",
+    "user": "mandddysweettt",
+    "alt": "Електричний щиток"
+  },
+  "yak-porivniaty-propozytsii-ses": {
+    "id": "1726795867801-63c0a37b80c6",
+    "user": "hdbernd",
+    "alt": "Сонячні панелі на черепичному даху"
+  },
+  "yak-pratsiuie-soniachna-elektrostantsiia": {
+    "id": "1629726797843-618688139f5a",
+    "user": "cyborgxxl",
+    "alt": "Сонячні панелі на сонці"
+  },
+  "yak-vybraty-invertor": {
+    "id": "1721516115843-0ee85cab793f",
+    "user": "amadeusmoga",
+    "alt": "Електронне обладнання"
+  },
+  "yak-vybraty-zariadnu-stantsiiu": {
+    "id": "1650785652040-5a2fc88ce902",
+    "user": "jackery_official",
+    "alt": "Портативна зарядна станція"
+  },
+  "yemnist-akumuliatora-ah-i-vt-hod": {
+    "id": "1650785652040-5a2fc88ce902",
+    "user": "jackery_official",
+    "alt": "Портативна зарядна станція"
+  },
+  "zakhyst-ses-zapobizhnyky-i-vymykachi": {
+    "id": "1562034037-ba96b6312a80",
+    "user": "mandddysweettt",
+    "alt": "Електричний щиток"
+  },
+  "zariadka-lifepo4-napruhy": {
+    "id": "1676337167498-ceac1d6dafba",
+    "user": "newpowa",
+    "alt": "Акумулятор і зарядний пристрій"
+  },
+  "zariadka-stantsii-vid-avtomobilia": {
+    "id": "1764122623556-90a7d480df53",
+    "user": "willspills",
+    "alt": "Двигун автомобіля та акумулятор"
+  },
+  "zariadka-stantsii-vid-heneratora": {
+    "id": "1650785547544-0dbc3a4976aa",
+    "user": "jackery_official",
+    "alt": "Зарядна станція на природі"
+  },
+  "zariadka-stantsii-vid-sontsia": {
+    "id": "1776131263858-5461141000c3",
+    "user": "hiboyofficial",
+    "alt": "Портативна сонячна панель і зарядна станція"
+  },
+  "zariadna-stantsiia-yak-dbzh": {
+    "id": "1678775882496-59554c53e32e",
+    "user": "zendure",
+    "alt": "Зарядна станція вдома"
+  },
+  "zatinennia-soniachnykh-paneley": {
+    "id": "1545209463-e2825498edbf",
+    "user": "marianaproenca",
+    "alt": "Сонячні панелі на тлі неба"
+  },
+  "zazemlennia-i-blyskavkozakhyst-ses": {
+    "id": "1664828113992-8dd7a26275a0",
+    "user": "hdbernd",
+    "alt": "Сонячні модулі на даху приватного будинку"
+  },
+  "zazemlennia-invertora-i-uzo": {
+    "id": "1697824450092-aa6ca0499436",
+    "user": "enerclean2023",
+    "alt": "Домашня система накопичення енергії"
+  },
+  "zberihannia-lifepo4": {
+    "id": "1678776292498-b0697d51eadf",
+    "user": "zendure",
+    "alt": "Портативна зарядна станція"
+  },
+  "zelenyi-taryf-i-samovyrobnytstvo": {
+    "id": "1533483770123-973c6bfd1019",
+    "user": "kellymccrimmon",
+    "alt": "Лічильник електроенергії"
   }
 }
