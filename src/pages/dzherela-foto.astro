@@ -17,7 +17,7 @@ const crumbs = [{ name: 'Головна', href: paths.home }, { name: 'Джер�
       <ul class="fl">
         {list.map((p) => (
           <li>
-            <img src={`/img/foto/${p.key}-480.jpg`} alt={p.alt} width="160" height="110" loading="lazy" decoding="async" />
+            <img src={`/img/foto/${p.img}-${p.w[0]}.jpg`} alt={p.alt} width="160" height="110" loading="lazy" decoding="async" />
             <span><b>{p.alt}</b><span>«<a href={p.page} rel="noopener">{p.title}</a>» — {p.author}, <a href={p.licenseUrl} rel="noopener license">{p.license}</a>, Wikimedia Commons</span></span>
           </li>
         ))}
