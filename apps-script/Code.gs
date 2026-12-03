@@ -22,6 +22,7 @@ const HEADERS = ['Дата', 'Майстер', 'Послуга', 'Сторінк
 const DEFAULT_MASTERS = {
   lisovskyi: { name: 'Творча майстерня Лісовського', email: 'oleg.lisovsky@gmail.com', tg: [] },
   eduard: { name: 'Майстер Едуард', email: '', tg: [] },
+  dmytro: { name: 'Майстер Дмитро (генератори і бензотехніка)', email: '', tg: [] },
 };
 
 function props_() { return PropertiesService.getScriptProperties(); }
