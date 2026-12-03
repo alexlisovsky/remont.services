@@ -4,7 +4,9 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import MasterCard from '../../components/MasterCard.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ProblemFinder from '../../components/ProblemFinder.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import { devicesOf, devicesIn } from '../../data/problems';
 import Crumbs from '../../components/Crumbs.astro';
 import { categories, categoryKeys, sectionOf, categoriesIn, type CategoryKey } from '../../lib/categories';
 import { paths, abs, breadcrumbLd } from '../../lib/paths';
@@ -71,10 +73,12 @@ const jsonld = [
       {ms.map((m) => <MasterCard master={m} />)}
     </section>
 
+    {devicesIn(k).length > 0 && <div class="panel"><ProblemFinder devices={devicesIn(k)} /></div>}
+
     <section class="panel" id="poslugy" aria-labelledby="s-h">
-      <h2 id="s-h"><Icon name="wrench" /> Послуги</h2>
+      <h2 id="s-h"><Icon name="list" /> Усі послуги</h2>
       <p class="panel__sub">типові роботи · вашої задачі немає — зателефонуйте майстру</p>
-      {svc.map((s) => <ServiceCard service={s} />)}
+      <ServiceList services={svc} />
     </section>
 
     {arts.length > 0 && (
