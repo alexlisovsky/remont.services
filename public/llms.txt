@@ -9,6 +9,7 @@
 - [Усі майстри](https://remont.services/maistry/)
 
 - [Майстер Дмитро — ремонт генераторів і бензотехніки](https://remont.services/maistry/dmytro/): Ірпінь, вулиця Миколи Руденка, 3, Київська обл. Щодня 09:00–18:00. Тел. +38 063 643 33 83. Ремонт бензинової техніки: генератори, бензокоси, газонокосарки, мотобури, бензопили; здебільшого STIHL і Husqvarna. Продаж якісної б/в техніки з Європи. Рейтинг 5,0 (19 відгуків) на Google Maps.
+- [Атріум-ПРО — заправка картриджів і ремонт принтерів](https://remont.services/maistry/atrium-pro/): Київ, Берестейський просп., 67, корпус G, офіс 105 (колишній просп. Перемоги). Пн–Пт 09:00–18:00, онлайн-заявки 24/7. Тел. +38 098 205 36 60 (Viber, Telegram), +38 044 205 36 60. ТОВ «Атріум-ПРО», з 2005 року. Заправка і відновлення лазерних картриджів (чорно-білих і кольорових), ремонт лазерних і LED-принтерів, МФУ і копірів, прошивка, обслуговування офісної техніки; кур'єр по Києву. HP, Canon, Samsung, Xerox, Brother, Kyocera, Konica Minolta, OKI, Sharp, Panasonic. Струменеві не обслуговує. Заправка — до 2 днів; гарантія на ремонт 1 місяць. Рейтинг 4,8 (101 відгук) на Google Maps.
 
 ## Ремонт (хаби послуг)
 
@@ -16,6 +17,7 @@
 - [Ремонт взуття у Києві](https://remont.services/remont/vzuttia/)
 - [Ремінці для годинників у Києві](https://remont.services/remont/remintsi-dlia-hodynnykiv/)
 - [Ремонт смартфонів з доставкою Новою Поштою](https://remont.services/remont/smartfony/)
+- [Заправка картриджів і ремонт принтерів у Києві](https://remont.services/remont/pryntery-i-kartrydzhi/)
 - [Ремонт генераторів в Ірпені](https://remont.services/remont/heneratory/)
 - [Ремонт бензотехніки в Ірпені](https://remont.services/remont/benzotekhnika/)
 
@@ -56,6 +58,16 @@
 - [Комп'ютери і ноутбуки — усі поради](https://remont.services/porady/noutbuky-i-pk/)
   - [Як почистити комп'ютер і ноутбук від пилу](https://remont.services/porady/noutbuky-i-pk/yak-pochystyty-kompiuter-vid-pylu/)
   - [Залили ноутбук водою чи кавою: що робити в перші хвилини](https://remont.services/porady/noutbuky-i-pk/zalyly-noutbuk/)
+- [Принтери і картриджі — усі поради](https://remont.services/porady/pryntery-i-kartrydzhi/)
+  - [Заправка, відновлення чи новий картридж: що обрати](https://remont.services/porady/pryntery-i-kartrydzhi/zapravka-chy-vidnovlennia-kartrydzha/)
+  - [Смуги, блідий друк, сірий фон: чому лазерний принтер друкує погано](https://remont.services/porady/pryntery-i-kartrydzhi/smuhy-i-blidyi-druk-lazernoho-pryntera/)
+  - [Принтер жує папір, не бере або бере кілька аркушів: причини](https://remont.services/porady/pryntery-i-kartrydzhi/prynter-zhuie-papir-abo-ne-bere/)
+  - [Ресурс картриджа: що означає «1500 сторінок» і чому виходить менше](https://remont.services/porady/pryntery-i-kartrydzhi/resurs-kartrydzha-skilky-storinok/)
+  - [Чип картриджа і прошивка принтера: чому принтер «не бачить» картридж](https://remont.services/porady/pryntery-i-kartrydzhi/chyp-kartrydzha-i-proshyvka-pryntera/)
+  - [Як передати картридж на заправку і що робити, якщо розсипався тонер](https://remont.services/porady/pryntery-i-kartrydzhi/yak-peredaty-kartrydzh-na-zapravku/)
+  - [Обслуговування принтерів в офісі: графік, облік і вентиляція](https://remont.services/porady/pryntery-i-kartrydzhi/obsluhovuvannia-ofisnykh-prynteriv/)
+  - [Лазерний чи струменевий принтер: що обрати для дому й офісу](https://remont.services/porady/pryntery-i-kartrydzhi/lazernyi-chy-strumenevyi-prynter/)
+  - [Комп'ютер не бачить принтер: що перевірити до виклику майстра](https://remont.services/porady/pryntery-i-kartrydzhi/kompiuter-ne-bachyt-prynter/)
 
 ### Резервне живлення
 
@@ -259,6 +271,23 @@
 - Не заводиться: Як і з іншою бензотехнікою: старе пальне, свічка, карбюратор.
 - Шнек не крутиться або прослизає: Причина зазвичай у зчепленні або редукторі. Не продовжуйте свердлити — так руйнується редуктор.
 - Втратив потужність: Фільтр, карбюратор, знос поршневої групи — що саме, покаже діагностика.
+
+### Принтер або МФУ — [Атріум-ПРО](https://remont.services/maistry/atrium-pro/#shcho-stalosia)
+
+- Смуги на відбитку: найчастіше зношений фотобарабан чи ракель картриджа або закінчується тонер; якщо смуги лишаються з іншим картриджем — причина в принтері.
+- Блідий друк: закінчується тонер, економний режим або невідповідний папір.
+- Не бере папір або бере кілька аркушів: зношені чи забруднені ролики подачі та гальмівна площадка, вологий папір.
+- Жує папір: сторонній предмет, зношені ролики, вузол закріплення; аркуш тягнути повільно і за ходом паперу.
+- «Застрягання» без паперу: клаптик усередині, залиплий датчик, ролики.
+- Комп'ютер не бачить принтер: кабель чи Wi-Fi, драйвер, служба друку Windows.
+- Залили чаєм чи кавою: вимкнути з розетки і не вмикати до чистки.
+
+### Картридж — [Атріум-ПРО](https://remont.services/maistry/atrium-pro/#shcho-stalosia)
+
+- Закінчився тонер: заправка; при дефектах — відновлення із заміною зношених деталей.
+- Після заправки смуги: зношені фотобарабан або ракель — потрібне відновлення.
+- Принтер не приймає картридж: чип; може знадобитися заміна чипа або прошивка.
+- Струменевий картридж: Атріум-ПРО працює лише з лазерними.
 
 ## Матеріали для друку
 
