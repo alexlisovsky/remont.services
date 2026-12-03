@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getArticles, latest } from '../lib/articles';
 import { paths } from '../lib/paths';
+import gd from '../data/dmytro-google.json';
 import { hasMaster } from '../lib/masters';
 import { site } from '../lib/site';
 import { categories, categoryKeys } from '../lib/categories';
@@ -30,14 +31,15 @@ const jsonld = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Ремонт взуття', url: site.url + paths.remontCat('vzuttia') },
       { '@type': 'ListItem', position: 2, name: 'Ремонт смартфонів', url: site.url + paths.remontCat('smartfony') },
-      { '@type': 'ListItem', position: 3, name: 'Поради з догляду та ремонту', url: site.url + '/porady/' },
+      { '@type': 'ListItem', position: 3, name: 'Ремонт генераторів і бензотехніки', url: site.url + paths.remontCat('heneratory') },
+      { '@type': 'ListItem', position: 4, name: 'Поради з догляду та ремонту', url: site.url + '/porady/' },
     ],
   },
 ];
 ---
 <Base
   title="remont.services — ремонт у Києві і поради з догляду за речами"
-  description="Ремонт взуття і ремінців для годинників, складна пайка смартфонів, поради з догляду за планшетами, ПК, генераторами, сонячними панелями, інверторами і батареями."
+  description="Ремонт взуття і ремінців для годинників, складна пайка смартфонів, ремонт генераторів і бензотехніки, поради з догляду за планшетами, ПК, генераторами, сонячними панелями, інверторами і батареями."
   jsonld={jsonld}
   wide
 >
@@ -92,6 +94,13 @@ const jsonld = [
           <Icon name="watch" />
           <span class="tile__value">Ремінці</span>
           <span class="tile__sub">крокодил і пітон, під вашу застібку</span>
+        </a>
+        <a class="tile tile--wide tile--pink" href={paths.remontCat('heneratory')}>
+          <span class="tile__label">Майстер Дмитро · Ірпінь</span>
+          <span class="dot dot--on" aria-hidden="true"></span>
+          <Icon name="fuel" />
+          <span class="tile__value">Генератори і бензотехніка</span>
+          <span class="tile__sub">★ {gd.rating.toFixed(1).replace('.', ',')} · {gd.reviewCount} відгуків · бензокоси, косарки, мотобури, пили</span>
         </a>
         {topicTiles.map((k) => {
           const c = categories[k];
