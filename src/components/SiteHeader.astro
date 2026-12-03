@@ -1,4 +1,6 @@
 ---
+import Logo from './Logo.astro';
+import { materials } from '../lib/materialy';
 // Шапка з мегаменю (композиція за референсом deepvision.digital):
 // пункти з шевроном → широка панель: колонки-розділи з підписами, пункти «іконка + назва + підпис»,
 // чорна промо-картка праворуч, посилання «Усі … →» знизу. На мобільному — бургер і акордеон.
@@ -7,11 +9,10 @@ import Icon from './Icon.astro';
 import { sections, categoriesIn, categories } from '../lib/categories';
 import { paths } from '../lib/paths';
 import { masters, mastersFor, hasMaster } from '../lib/masters';
-import { inCategory, latest, articleHref } from '../lib/articles';
+import { inCategory } from '../lib/articles';
 
 const counts = Object.fromEntries(await Promise.all(sections.flatMap((s) => categoriesIn(s.key)).map(async (k) => [k, (await inCategory(k)).length])));
 const plural = (n: number) => (n === 1 ? 'порада' : n < 5 ? 'поради' : 'порад');
-const fresh = (await latest(1))[0];
 const top = masters.find((m) => m.rating) ?? masters[0];
 const soon = sections.flatMap((s) => categoriesIn(s.key)).filter((k) => !hasMaster(k));
 const path = Astro.url.pathname;
@@ -57,15 +58,14 @@ const menus: Menu[] = [
       items: categoriesIn(s.key).filter((k) => counts[k]).map((k) => ({ href: paths.poradyCat(k), icon: categories[k].icon, title: categories[k].long, sub: `${counts[k]} ${plural(counts[k])}` })),
     })),
     all: { href: paths.porady, label: 'Усі поради' },
-    promo: { eyebrow: 'Нова стаття', title: fresh.data.title, text: fresh.data.description, href: articleHref(fresh), cta: 'Читати' },
+    promo: { eyebrow: `${materials.length} PDF безкоштовно`, title: 'Чек-листи, планери і журнали ТО для друку', text: 'Графік ТО бензопили і генератора, журнал мотогодин, догляд за взуттям, картка «телефон у воді».', href: paths.materialy, cta: 'Матеріали для друку' },
   },
 ];
 ---
 <header class="sh" data-sh>
   <div class="sh__bar">
     <a class="sh__brand" href="/" aria-label="remont.services — на головну">
-      <span class="sh__logo" aria-hidden="true">r</span>
-      <span class="sh__name">remont.services</span>
+      <Logo height={40} class="sh__logo" />
     </a>
 
     <nav class="sh__nav" aria-label="Головне меню">
@@ -187,8 +187,7 @@ const menus: Menu[] = [
   .sh { position: sticky; top: 0; z-index: 50; background: rgba(239,239,239,.86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
   .sh__bar { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
   .sh__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
-  .sh__logo { width: 34px; height: 34px; border: 1.6px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
-  .sh__name { font-weight: 700; letter-spacing: -.02em; font-size: 16px; }
+  .sh__logo { display: block; height: 40px; width: auto; }
   .sh__nav { display: none; }
   .sh__nav > ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
   .sh__trigger { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; font: inherit; font-size: 14.5px; font-weight: 500; color: #333; padding: 8px 12px; border-radius: 999px; cursor: pointer; }

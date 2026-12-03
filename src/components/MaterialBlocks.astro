@@ -1,0 +1,60 @@
+---
+// HTML-версія вмісту друкованого матеріалу: той самий зміст, що й у PDF, без порожніх рядків для заповнення.
+import type { Block } from '../lib/materialy';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+const shown = blocks.filter((b) => b.t !== 'page' && b.t !== 'lines');
+const mark = (c: string) => (c === '●' ? '✓' : c === '☐' ? '' : c);
+---
+<div class="mb">
+  {shown.map((b) => (
+    b.t === 'fields' ? (
+      <div class="mb__blk"><p class="mb__h">Поля для заповнення</p><ul class="mb__fields">{b.items.map((x) => <li>{x}</li>)}</ul></div>
+    ) : b.t === 'check' ? (
+      <div class="mb__blk">{b.title && <h3>{b.title}</h3>}<ul class="mb__check">{b.items.map((x) => <li>{x}</li>)}</ul></div>
+    ) : b.t === 'steps' ? (
+      <div class="mb__blk">{b.title && <h3>{b.title}</h3>}<ol class="mb__steps">{b.items.map((x) => <li>{x}</li>)}</ol></div>
+    ) : b.t === 'table' ? (
+      <div class="mb__blk">
+        {b.title && <h3>{b.title}</h3>}
+        {b.rows.length ? (
+          <div class="mb__scroll"><table class="mb__tb">
+            <thead><tr>{b.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>{b.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{mark(c)}</td>)}</tr>)}</tbody>
+          </table></div>
+        ) : (
+          <p class="mb__cols"><span class="muted">Графи таблиці:</span> {b.cols.join(' · ')}{b.blank ? ` — рядки для записів` : ''}</p>
+        )}
+      </div>
+    ) : b.t === 'cards' ? (
+      <div class="mb__blk">{b.title && <h3>{b.title}</h3>}<div class="mb__cards">{b.items.map((c) => <div class="mb__card"><h4>{c.h}</h4><ul>{c.li.map((x) => <li>{x}</li>)}</ul></div>)}</div></div>
+    ) : b.t === 'note' ? (
+      <p class:list={['mb__note', { 'is-warn': b.kind === 'warn' }]}>{b.text}</p>
+    ) : null
+  ))}
+</div>
+<style>
+  .mb h3 { font-size: 1.05rem; margin: 0 0 8px; letter-spacing: -.01em; }
+  .mb__blk { margin: 0 0 20px; }
+  .mb__h { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .mb__fields { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .mb__fields li { background: var(--soft); border-radius: 999px; padding: 5px 11px; font-size: 13.5px; }
+  .mb__check { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .mb__check li { position: relative; padding-left: 28px; }
+  .mb__check li::before { content: ''; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border: 1.6px solid var(--ink); border-radius: 4px; }
+  .mb__steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .mb__scroll { overflow-x: auto; }
+  .mb__tb { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 440px; }
+  .mb__tb th, .mb__tb td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+  .mb__tb thead th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .mb__tb tbody th { font-weight: 500; }
+  .mb__tb td { text-align: center; }
+  .mb__cols { margin: 0; font-size: 14px; }
+  .mb__cards { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .mb__cards { grid-template-columns: 1fr 1fr; } }
+  .mb__card { background: var(--soft); border-radius: 14px; padding: 12px 14px; }
+  .mb__card h4 { margin: 0 0 4px; font-size: 14.5px; }
+  .mb__card ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .mb__note { background: var(--soft); border-radius: 14px; padding: 12px 14px; margin: 0 0 20px; font-size: 14.5px; }
+  .mb__note.is-warn { background: var(--pink); }
+</style>
