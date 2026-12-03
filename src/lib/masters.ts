@@ -34,7 +34,7 @@ export const masters: Master[] = [
     role: 'Ремонт генераторів і бензотехніки', categories: ['heneratory', 'benzotekhnika'],
     phone: '+380636433383', phoneDisplay: '+38 063 643 33 83',
     area: 'Ірпінь, вул. Миколи Руденка, 3', where: 'в Ірпені', icon: 'fuel',
-    summary: 'Ремонт бензинових та інверторних генераторів, бензопил, тримерів і газонокосарок.',
+    summary: 'Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил. Продаж якісної б/в техніки з Європи.',
     rating: { value: gd.rating, count: gd.reviewCount, url: gd.mapsUrl },
   },
 ];
