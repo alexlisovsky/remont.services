@@ -15,7 +15,7 @@ import { categories } from '../../lib/categories';
 import { masterByKey } from '../../lib/masters';
 import { site } from '../../lib/site';
 import g from '../../data/atrium-google.json';
-import coverImg from '../../assets/maistry/atrium-pro-ofis-cover.jpg';
+import coverImg from '../../assets/maistry/atrium-pro-cover-unsplash.jpg';
 import ofisImg from '../../assets/maistry/atrium-pro-ofis.jpg';
 import vitrynaImg from '../../assets/maistry/atrium-pro-vitryna.jpg';
 
@@ -161,7 +161,8 @@ const jsonld = [
     <div class="col">
     <ProfileHeader
       cover={coverImg}
-      coverAlt="Приймальня сервісного центру Атріум-ПРО на Берестейському проспекті в Києві"
+      coverAlt="Офісний лазерний МФУ на тумбі"
+      coverCredit={{ label: 'Engin Akyurt', href: 'https://unsplash.com/photos/CGnoRQZGWmw', site: 'Unsplash', siteHref: 'https://unsplash.com/?utm_source=remont_services&utm_medium=referral' }}
       avatarIcon="printer"
       eyebrow="Заправка картриджів і ремонт принтерів · Київ"
       name={m.name}
