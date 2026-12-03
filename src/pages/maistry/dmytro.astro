@@ -191,7 +191,7 @@ const jsonld = [
         {brands.map((b) => (
           <figure class="brand">
             <img src={b.ph.src} srcset={b.ph.srcset} sizes="(min-width: 700px) 320px, 50vw" width="640" height="480" alt={b.ph.alt} loading="lazy" decoding="async" />
-            <figcaption><b>{b.name}</b><span>{b.text}</span><small>Фото: <a href={b.ph.profile} rel="noopener">{b.ph.credit}</a> / Unsplash</small></figcaption>
+            <figcaption><b>{b.name}</b><span>{b.text}</span><small>Фото: <a href={b.ph.profile} rel="noopener">{b.ph.credit}</a> / {b.ph.site}{b.ph.license && <>, <a href={b.ph.licenseUrl} rel="noopener license">{b.ph.license}</a></>}</small></figcaption>
           </figure>
         ))}
       </div>
