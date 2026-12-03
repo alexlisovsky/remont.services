@@ -10,6 +10,8 @@ import { paths, breadcrumbLd } from '../../../lib/paths';
 import { mastersFor } from '../../../lib/masters';
 import { related as relatedTo } from '../../../lib/articles';
 import Crumbs from '../../../components/Crumbs.astro';
+import MaterialCard from '../../../components/MaterialCard.astro';
+import { materialsFor, materials as allMaterials } from '../../../lib/materialy';
 
 export async function getStaticPaths() {
   const all = await getCollection('porady');
@@ -31,6 +33,8 @@ const fmt = (dt: Date) => dt.toLocaleDateString('uk-UA', { day: 'numeric', month
 const updated = d.updated ?? d.published;
 const ph = photoFor(entry.id, 1200, 0.5);
 const toc = headings.filter((h) => h.depth === 2);
+const direct = materialsFor(entry.id);
+const printables = (direct.length ? direct : allMaterials.filter((x) => x.cat === k)).slice(0, 3);
 
 const crumbs = [
   { name: 'Головна', href: paths.home },
@@ -50,7 +54,7 @@ const jsonld = [
     datePublished: d.published.toISOString(),
     dateModified: updated.toISOString(),
     author: { '@type': 'Organization', name: 'Редакція remont.services', url: site.url + '/' },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url + '/', logo: { '@type': 'ImageObject', url: site.url + '/favicon.svg' } },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url + '/', logo: { '@type': 'ImageObject', url: site.url + '/logo.png', width: 600, height: 248 } },
     abstract: d.answer,
     citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
     about: cat.label,
@@ -99,6 +103,15 @@ const jsonld = [
         {d.faq.map((f) => (
           <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>
         ))}
+      </section>
+    )}
+
+    {printables.length > 0 && (
+      <section class="panel print" aria-labelledby="print-h">
+        <h2 id="print-h">Роздрукувати</h2>
+        <p class="panel__sub">{direct.length ? 'Чек-лист або журнал за цією порадою — безкоштовний PDF A4.' : 'Безкоштовні PDF A4 на цю тему.'}</p>
+        <div class="print__list">{printables.map((x) => <MaterialCard m={x} compact />)}</div>
+        <p class="more"><a class="btn" href={paths.materialy}>Усі матеріали для друку</a></p>
       </section>
     )}
 
@@ -175,4 +188,6 @@ const jsonld = [
   .cta, .cta-soon { margin-bottom: 8px; }
   .sources ol { padding-left: 20px; font-size: 14px; margin: 0; }
   .sources li { margin: 6px 0; }
+  .print__list { display: grid; gap: 8px; margin-top: 10px; }
+  .print__list :global(.mc) { background: var(--soft); }
 </style>
