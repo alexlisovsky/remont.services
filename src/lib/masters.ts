@@ -4,11 +4,12 @@ import type { CategoryKey } from './categories';
 import { lisovskyi, eduard } from './site';
 import avatarOleg from '../assets/remont-vzuttia/maister-oleh-lisovskyi.jpg';
 import g from '../data/lisovskyi-google.json';
+import gd from '../data/dmytro-google.json';
 
 export type Master = {
   key: string; slug: string; name: string; person: string; role: string;
   categories: CategoryKey[]; phone: string; phoneDisplay: string;
-  area: string; summary: string; avatar?: ImageMetadata; icon: string;
+  area: string; where: string; summary: string; avatar?: ImageMetadata; icon: string;
   rating?: { value: number; count: number; url: string };
 };
 
@@ -17,7 +18,7 @@ export const masters: Master[] = [
     key: 'lisovskyi', slug: 'maisternia-lisovskoho', name: lisovskyi.name, person: lisovskyi.master,
     role: 'Майстер-шевець, майстер шкіряних виробів', categories: ['vzuttia', 'remintsi'],
     phone: lisovskyi.phone, phoneDisplay: lisovskyi.phoneDisplay,
-    area: 'Київ, вул. Петра Нестерова, 3', icon: 'shoe', avatar: avatarOleg,
+    area: 'Київ, вул. Петра Нестерова, 3', where: 'у Києві', icon: 'shoe', avatar: avatarOleg,
     summary: 'Ремонт взуття будь-якої складності, ремінці для годинників з крокодила і пітона.',
     rating: { value: g.rating, count: g.reviewCount, url: g.mapsUrl },
   },
@@ -25,8 +26,16 @@ export const masters: Master[] = [
     key: 'eduard', slug: 'eduard', name: 'Майстер Едуард', person: eduard.name,
     role: eduard.title, categories: ['smartfony'],
     phone: eduard.phone, phoneDisplay: eduard.phoneDisplay,
-    area: 'Вся Україна · Нова Пошта', icon: 'phone',
+    area: 'Вся Україна · Нова Пошта', where: 'з доставкою Новою Поштою', icon: 'phone',
     summary: 'Складна пайка плат, ремонт після води, відновлення даних.',
+  },
+  {
+    key: 'dmytro', slug: 'dmytro', name: 'Майстер Дмитро', person: 'Дмитро',
+    role: 'Ремонт генераторів і бензотехніки', categories: ['heneratory', 'benzotekhnika'],
+    phone: '+380636433383', phoneDisplay: '+38 063 643 33 83',
+    area: 'Ірпінь, вул. Миколи Руденка, 3', where: 'в Ірпені', icon: 'fuel',
+    summary: 'Ремонт бензинових та інверторних генераторів, бензопил, тримерів і газонокосарок.',
+    rating: { value: gd.rating, count: gd.reviewCount, url: gd.mapsUrl },
   },
 ];
 

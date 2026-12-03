@@ -28,6 +28,15 @@ export const services: Service[] = [
   { id: 'dani', master: 'eduard', category: 'smartfony', title: 'Відновлення даних', text: 'Відновлення плати до завантаження, щоб скопіювати фото, контакти й переписки. Потрібен ваш код-пароль.', article: 'vidnovlennia-danykh-z-telefona', image: { unsplash: 'svc-dani' } },
   { id: 'zariadka', master: 'eduard', category: 'smartfony', title: 'Не заряджається', text: 'Роз\'єм, контролер зарядки, ланцюг живлення — від чистки до заміни мікросхеми.', image: { unsplash: 'svc-zariadka' } },
   { id: 'batareia', master: 'eduard', category: 'smartfony', title: 'Батарея', text: 'Заміна зношеної або здутої батареї з перевіркою зарядки після складання.', article: 'zdutyi-akumuliator-telefona', image: { unsplash: 'svc-batareia' } },
+
+  { id: 'gen-remont', master: 'dmytro', category: 'heneratory', title: 'Ремонт бензинових генераторів', text: 'Не запускається, глохне під навантаженням, не видає напругу або «плаває» напруга — діагностика і ремонт.', article: 'obsluhovuvannia-heneratora', image: { unsplash: 'svc-gen-remont' } },
+  { id: 'gen-invertor', master: 'dmytro', category: 'heneratory', title: 'Інверторні генератори', text: 'Діагностика і ремонт компактних інверторних генераторів для дому й квартири.', article: 'henerator-invertor-chy-zariadna-stantsiia', image: { unsplash: 'bezpeka-heneratora-chadnyi-haz' } },
+  { id: 'gen-to', master: 'dmytro', category: 'heneratory', title: 'Обслуговування генератора', text: 'Заміна масла, свічки й фільтрів, перевірка перед сезоном відключень — щоб генератор завівся, коли треба.', article: 'obsluhovuvannia-heneratora', image: { unsplash: 'svc-gen-to' } },
+  { id: 'karbiurator', master: 'dmytro', category: 'heneratory', title: 'Чистка і налаштування карбюратора', text: 'Найчастіша причина, чому техніка не заводиться після простою зі старим пальним.', article: 'yak-zberihaty-benzotekhniku-mizh-sezonamy', image: { unsplash: 'svc-karbiurator' } },
+  { id: 'benzopyly', master: 'dmytro', category: 'benzotekhnika', title: 'Бензопили', text: 'Не заводиться, втрачає потужність, проблеми з подачею мастила на ланцюг.', article: 'yak-zberihaty-benzotekhniku-mizh-sezonamy', image: { unsplash: 'svc-benzopyly' } },
+  { id: 'trymery', master: 'dmytro', category: 'benzotekhnika', title: 'Тримери і мотокоси', text: 'Запуск, карбюратор, редуктор, котушка — ремонт і підготовка до сезону.', article: 'yak-zberihaty-benzotekhniku-mizh-sezonamy', image: { unsplash: 'svc-trymery' } },
+  { id: 'hazonokosarky', master: 'dmytro', category: 'benzotekhnika', title: 'Бензинові газонокосарки', text: 'Двигун, привід, ніж — діагностика і ремонт.', image: { unsplash: 'svc-hazonokosarky' } },
+  { id: 'insha', master: 'dmytro', category: 'benzotekhnika', title: 'Інша бензотехніка', text: 'Мотоблоки, культиватори, мотопомпи — уточнюйте телефоном, чи візьме майстер вашу модель.', image: { unsplash: 'svc-motobloky' } },
 ];
 
 export const servicesOf = (master: string) => services.filter((s) => s.master === master);
