@@ -208,5 +208,50 @@
     "id": "1588515603140-81bd9f7d1db0",
     "user": "joel_rohland",
     "alt": "Відкритий смартфон з батареєю всередині"
+  },
+  "dmytro-cover": {
+    "id": "1637640125496-31852f042a60",
+    "user": "kronemberger",
+    "alt": "Майстерня з ремонту техніки з інструментами на стенді"
+  },
+  "svc-gen-remont": {
+    "id": "1702146715426-2380c6ad54c5",
+    "user": "tami171091",
+    "alt": "Деталі двигуна і стартери на робочому столі майстра"
+  },
+  "svc-gen-to": {
+    "id": "1619642751034-765dfdf7c58e",
+    "user": "christianbuehner",
+    "alt": "Руки майстра обслуговують двигун"
+  },
+  "svc-karbiurator": {
+    "id": "1697227725341-b83b416fd173",
+    "user": "djburkephotography",
+    "alt": "Карбюратор двигуна крупним планом"
+  },
+  "svc-benzopyly": {
+    "id": "1474742509976-ddec6b387356",
+    "user": "timumphreys",
+    "alt": "Людина пиляє колоду бензопилою"
+  },
+  "svc-trymery": {
+    "id": "1796184309427-f25d63b917bb",
+    "user": "davca71",
+    "alt": "Людина косить траву бензотримером"
+  },
+  "svc-hazonokosarky": {
+    "id": "1780419748459-075ce111534a",
+    "user": "kenny_kalix",
+    "alt": "Чоловік косить газон бензиновою газонокосаркою"
+  },
+  "svc-motobloky": {
+    "id": "1676018366904-c083ed678e60",
+    "user": "katoblackmore",
+    "alt": "Інструменти на стіні майстерні"
+  },
+  "yak-zberihaty-benzotekhniku-mizh-sezonamy": {
+    "id": "1700317899550-610efa46cb7d",
+    "user": "flaxes",
+    "alt": "Бензопила на верстаті в майстерні"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "mapsUrl": "https://maps.app.goo.gl/y2L7MVbJ5YQmQdkE8",
+  "placeName": "Ремонт генераторів і бензотехніки",
+  "rating": 5.0,
+  "reviewCount": 19,
+  "checked": "2026-12-03",
+  "address": {
+    "street": "вулиця Миколи Руденка, 3",
+    "city": "Ірпінь",
+    "region": "Київська область",
+    "postalCode": "08200",
+    "country": "UA"
+  },
+  "geo": { "lat": 50.504506, "lng": 30.2426286 },
+  "hours": [
+    { "days": "Щодня", "time": "09:00–18:00", "schema": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "18:00" }
+  ]
+}
