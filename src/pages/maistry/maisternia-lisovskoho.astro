@@ -25,6 +25,7 @@ import strapTan from '../../assets/remont-vzuttia/remeshok-krokodyl-rudyi.jpg';
 import strapTeal from '../../assets/remont-vzuttia/remeshok-krokodyl-biruzovyi.jpg';
 import master from '../../assets/remont-vzuttia/maister-oleh-lisovskyi.jpg';
 import desk from '../../assets/remont-vzuttia/robochyi-stil.jpg';
+import cover from '../../assets/maistry/lisovskyi-brogues-cover.jpg';
 
 const path = m.path;
 const og = await getImage({ src: brogues, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
@@ -150,8 +151,9 @@ const jsonld = [
 
     <div class="col">
     <ProfileHeader
-      cover={broguesAfter}
-      coverAlt="Броги кольору бордо після ремонту — блискуча шкіра, нова підошва"
+      cover={cover}
+      coverAlt="Пара коричневих шкіряних брогів на дерев'яному столі"
+      coverCredit={{ label: 'Monaal Garg', href: 'https://unsplash.com/photos/99NxpMVxWDA', site: 'Unsplash', siteHref: 'https://unsplash.com/?utm_source=remont_services&utm_medium=referral' }}
       avatar={master}
       avatarAlt="Майстер Олег Лісовський"
       eyebrow="Ремонт взуття і ремінців для годинників · Київ"
