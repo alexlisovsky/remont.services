@@ -1,0 +1,249 @@
+---
+// Шапка з мегаменю (композиція за референсом deepvision.digital):
+// пункти з шевроном → широка панель: колонки-розділи з підписами, пункти «іконка + назва + підпис»,
+// чорна промо-картка праворуч, посилання «Усі … →» знизу. На мобільному — бургер і акордеон.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { sections, categoriesIn, categories } from '../lib/categories';
+import { paths } from '../lib/paths';
+import { masters, mastersFor, hasMaster } from '../lib/masters';
+import { inCategory, latest, articleHref } from '../lib/articles';
+
+const counts = Object.fromEntries(await Promise.all(sections.flatMap((s) => categoriesIn(s.key)).map(async (k) => [k, (await inCategory(k)).length])));
+const plural = (n: number) => (n === 1 ? 'порада' : n < 5 ? 'поради' : 'порад');
+const fresh = (await latest(1))[0];
+const top = masters.find((m) => m.rating) ?? masters[0];
+const soon = sections.flatMap((s) => categoriesIn(s.key)).filter((k) => !hasMaster(k));
+const path = Astro.url.pathname;
+
+type Item = { href: string; icon: string; title: string; sub: string; avatar?: any };
+type Col = { label: string; items: Item[] };
+type Menu = { key: string; label: string; href: string; cols: Col[]; all: { href: string; label: string }; promo: { eyebrow: string; title: string; text: string; href: string; cta: string } };
+
+const menus: Menu[] = [
+  {
+    key: 'remont', label: 'Ремонт', href: paths.remont,
+    cols: sections.map((s) => ({
+      label: s.label,
+      items: categoriesIn(s.key).map((k) => {
+        const ms = mastersFor(k);
+        return {
+          href: ms.length ? paths.remontCat(k) : paths.poradyCat(k),
+          icon: categories[k].icon,
+          title: categories[k].repair,
+          sub: ms.length ? ms.map((m) => m.name).join(', ') : 'майстер — скоро',
+        };
+      }),
+    })),
+    all: { href: paths.remont, label: 'Увесь каталог ремонту' },
+    promo: { eyebrow: 'Без посередників', title: 'Майстер передзвонить і назве ціну', text: 'Оберіть послугу і натисніть «Замовити дзвінок» — або телефонуйте напряму.', href: paths.remont, cta: 'Обрати послугу' },
+  },
+  {
+    key: 'maistry', label: 'Майстри', href: paths.maistry,
+    cols: [
+      { label: 'Перевірені майстри', items: masters.map((m) => ({ href: paths.master(m.slug), icon: m.icon, avatar: m.avatar, title: m.name, sub: m.area })) },
+      { label: 'Шукаємо майстрів', items: soon.slice(0, 4).map((k) => ({ href: paths.poradyCat(k), icon: categories[k].icon, title: categories[k].repair, sub: 'поки — поради' })) },
+    ],
+    all: { href: paths.maistry, label: 'Усі майстри' },
+    promo: {
+      eyebrow: top.rating ? `★ ${top.rating.value.toFixed(1).replace('.', ',')} · ${top.rating.count} відгуків` : 'Майстер',
+      title: top.name, text: top.summary, href: paths.master(top.slug), cta: 'Профіль майстра',
+    },
+  },
+  {
+    key: 'porady', label: 'Поради', href: paths.porady,
+    cols: sections.map((s) => ({
+      label: s.label,
+      items: categoriesIn(s.key).filter((k) => counts[k]).map((k) => ({ href: paths.poradyCat(k), icon: categories[k].icon, title: categories[k].long, sub: `${counts[k]} ${plural(counts[k])}` })),
+    })),
+    all: { href: paths.porady, label: 'Усі поради' },
+    promo: { eyebrow: 'Нова стаття', title: fresh.data.title, text: fresh.data.description, href: articleHref(fresh), cta: 'Читати' },
+  },
+];
+---
+<header class="sh" data-sh>
+  <div class="sh__bar">
+    <a class="sh__brand" href="/" aria-label="remont.services — на головну">
+      <span class="sh__logo" aria-hidden="true">r</span>
+      <span class="sh__name">remont.services</span>
+    </a>
+
+    <nav class="sh__nav" aria-label="Головне меню">
+      <ul>
+        {menus.map((m) => (
+          <li class="sh__item" data-menu={m.key}>
+            <button class:list={['sh__trigger', { 'is-current': path.startsWith(m.href) }]} type="button" aria-expanded="false" aria-controls={`mm-${m.key}`}>
+              {m.label} <svg class="sh__chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="mm" id={`mm-${m.key}`} hidden>
+              <div class="mm__in">
+                <div class="mm__cols" style={`--cols:${m.cols.length}`}>
+                  {m.cols.map((c) => (
+                    <div class="mm__col">
+                      <p class="mm__label">{c.label}</p>
+                      <ul>
+                        {c.items.map((it) => (
+                          <li>
+                            <a class="mm__link" href={it.href}>
+                              <span class="mm__ic">{it.avatar ? <Image src={it.avatar} alt="" width={64} height={64} /> : <Icon name={it.icon} size={16} />}</span>
+                              <span><strong>{it.title}</strong><span>{it.sub}</span></span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <a class="mm__promo" href={m.promo.href}>
+                  <span class="mm__eyebrow">{m.promo.eyebrow}</span>
+                  <strong>{m.promo.title}</strong>
+                  <span class="mm__ptext">{m.promo.text}</span>
+                  <span class="mm__pcta">{m.promo.cta} →</span>
+                </a>
+                <a class="mm__all" href={m.all.href}>{m.all.label} →</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="sh__cta" href={paths.remont}>Знайти майстра <span aria-hidden="true">→</span></a>
+    <button class="sh__burger" type="button" aria-expanded="false" aria-controls="sh-mobile" aria-label="Меню">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="shm" id="sh-mobile" hidden>
+    {menus.map((m) => (
+      <details class="shm__sec">
+        <summary>{m.label} <svg class="sh__chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        {m.cols.map((c) => (
+          <div class="shm__col">
+            <p class="mm__label">{c.label}</p>
+            {c.items.map((it) => (
+              <a class="mm__link" href={it.href}>
+                <span class="mm__ic"><Icon name={it.icon} size={16} /></span>
+                <span><strong>{it.title}</strong><span>{it.sub}</span></span>
+              </a>
+            ))}
+          </div>
+        ))}
+        <a class="mm__all" href={m.all.href}>{m.all.label} →</a>
+      </details>
+    ))}
+    <a class="btn btn--main shm__cta" href={paths.remont}>Знайти майстра →</a>
+  </div>
+</header>
+<div class="sh__scrim" data-sh-scrim hidden></div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-sh]');
+    if (!root) return;
+    var scrim = document.querySelector('[data-sh-scrim]');
+    var items = [].slice.call(root.querySelectorAll('.sh__item'));
+    var openItem = null, timer = null;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    function close() {
+      if (!openItem) return;
+      openItem.querySelector('.sh__trigger').setAttribute('aria-expanded', 'false');
+      openItem.querySelector('.mm').hidden = true;
+      openItem = null; scrim.hidden = true;
+    }
+    function open(it) {
+      if (openItem === it) return;
+      close();
+      it.querySelector('.sh__trigger').setAttribute('aria-expanded', 'true');
+      it.querySelector('.mm').hidden = false;
+      openItem = it; scrim.hidden = false;
+    }
+    items.forEach(function (it) {
+      var btn = it.querySelector('.sh__trigger');
+      btn.addEventListener('click', function () { openItem === it ? close() : open(it); });
+      it.addEventListener('mouseenter', function () { if (!fine.matches) return; clearTimeout(timer); timer = setTimeout(function () { open(it); }, openItem ? 0 : 120); });
+      it.addEventListener('mouseleave', function () { if (!fine.matches) return; clearTimeout(timer); timer = setTimeout(close, 180); });
+    });
+    scrim.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (openItem) { var b = openItem.querySelector('.sh__trigger'); close(); b.focus(); }
+      if (!mob.hidden) toggleMob(false);
+    });
+    root.addEventListener('focusout', function (e) { if (openItem && !openItem.contains(e.relatedTarget)) close(); });
+
+    var burger = root.querySelector('.sh__burger');
+    var mob = root.querySelector('#sh-mobile');
+    function toggleMob(on) {
+      mob.hidden = !on; burger.setAttribute('aria-expanded', String(on));
+      document.documentElement.classList.toggle('sh-lock', on);
+    }
+    burger.addEventListener('click', function () { toggleMob(mob.hidden); });
+  })();
+</script>
+
+<style>
+  .sh { position: sticky; top: 0; z-index: 50; background: rgba(239,239,239,.86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
+  .sh__bar { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .sh__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
+  .sh__logo { width: 34px; height: 34px; border: 1.6px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .sh__name { font-weight: 700; letter-spacing: -.02em; font-size: 16px; }
+  .sh__nav { display: none; }
+  .sh__nav > ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+  .sh__trigger { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; font: inherit; font-size: 14.5px; font-weight: 500; color: #333; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+  .sh__trigger:hover, .sh__trigger[aria-expanded="true"] { background: #fff; color: var(--ink); }
+  .sh__trigger.is-current { color: var(--ink); font-weight: 600; }
+  .sh__chev { transition: transform .18s ease; opacity: .7; }
+  .sh__trigger[aria-expanded="true"] .sh__chev, .shm__sec[open] summary .sh__chev { transform: rotate(180deg); }
+  .sh__cta { display: none; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+  .sh__cta:hover { background: #333; }
+  .sh__burger { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; display: grid; place-content: center; gap: 5px; cursor: pointer; }
+  .sh__burger span { display: block; width: 16px; height: 1.8px; background: var(--ink); border-radius: 2px; transition: transform .2s ease; }
+  .sh__burger[aria-expanded="true"] span:first-child { transform: translateY(3.4px) rotate(45deg); }
+  .sh__burger[aria-expanded="true"] span:last-child { transform: translateY(-3.4px) rotate(-45deg); }
+
+  /* мегапанель */
+  .mm { position: absolute; left: 0; right: 0; top: 100%; background: #fff; box-shadow: 0 24px 48px rgba(0,0,0,.08); border-top: 1px solid var(--line); }
+  .mm__in { max-width: 1080px; margin: 0 auto; padding: 22px 16px 18px; display: grid; grid-template-columns: 1fr 250px; gap: 8px 28px; animation: mmIn .16s ease-out; }
+  @keyframes mmIn { from { opacity: 0; transform: translateY(-6px); } }
+  .mm__cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 18px; }
+  .mm__label { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .mm ul, .mm__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .mm__link { display: flex; gap: 10px; align-items: flex-start; padding: 8px; margin: 0 -8px; border-radius: 12px; text-decoration: none; color: var(--ink); }
+  .mm__link:hover, .mm__link:focus-visible { background: var(--soft); }
+  .mm__ic { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--soft); display: grid; place-items: center; overflow: hidden; }
+  .mm__link:hover .mm__ic { background: #fff; }
+  .mm__ic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .mm__link strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .mm__link span span { display: block; font-size: 12.5px; color: #7a7a7a; line-height: 1.35; margin-top: 2px; }
+  .mm__promo { grid-row: span 2; align-self: start; background: var(--ink); color: #fff; border-radius: 16px; padding: 18px; text-decoration: none; display: grid; gap: 8px; }
+  .mm__promo:hover { background: #222; }
+  .mm__eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #bdbdbd; }
+  .mm__promo strong { font-size: 19px; line-height: 1.2; letter-spacing: -.02em; }
+  .mm__ptext { font-size: 13px; color: #cfcfcf; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mm__pcta { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
+  .mm__all { font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--ink); padding-top: 6px; justify-self: start; }
+  .mm__all:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sh__scrim { position: fixed; inset: 0; z-index: 40; background: rgba(17,17,17,.12); }
+
+  /* мобільне меню */
+  .shm { max-height: calc(100dvh - 60px); overflow-y: auto; padding: 4px 16px 24px; background: #fff; border-top: 1px solid var(--line); }
+  .shm__sec { border-bottom: 1px solid var(--line); }
+  .shm__sec summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 16px 2px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; }
+  .shm__sec summary::-webkit-details-marker { display: none; }
+  .shm__col { margin: 4px 0 12px; }
+  .shm__col .mm__link { margin: 0; }
+  .shm .mm__all { display: inline-block; margin: 0 0 16px; }
+  .shm__cta { width: 100%; margin-top: 18px; }
+  :global(html.sh-lock) { overflow: hidden; }
+
+  @media (min-width: 980px) {
+    .sh__nav { display: block; }
+    .sh__cta { display: inline-block; }
+    .sh__burger, .shm { display: none !important; }
+    .sh__brand { margin-right: 8px; }
+    .sh__nav { margin-right: auto; }
+  }
+  @media (max-width: 979px) { .mm, .sh__scrim { display: none !important; } }
+</style>

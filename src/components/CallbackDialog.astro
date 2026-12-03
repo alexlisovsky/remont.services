@@ -1,0 +1,134 @@
+---
+// Модальна форма «Замовити дзвінок». Відкривається кнопками [data-callback].
+// Відправляє заявку на Google Apps Script (site.leadsEndpoint): таблиця + email + Telegram майстру.
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+import { masters } from '../lib/masters';
+const cfg = {
+  endpoint: site.leadsEndpoint,
+  masters: Object.fromEntries(masters.map((m) => [m.key, { name: m.name, phone: m.phone, phoneDisplay: m.phoneDisplay }])),
+};
+---
+<dialog class="cb" id="callback" aria-labelledby="cb-title">
+  <form class="cb__form" novalidate>
+    <button class="cb__x" type="button" data-cb-close aria-label="Закрити"><span aria-hidden="true">×</span></button>
+    <p class="cb__eyebrow" data-cb-sub>Послуга</p>
+    <h2 id="cb-title">Замовити дзвінок</h2>
+    <p class="cb__lead">Залиште номер — майстер передзвонить і підкаже ціну та терміни.</p>
+
+    <label class="cb__f">
+      <span>Ваш телефон</span>
+      <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 0__ ___ __ __" required maxlength="20" />
+      <em class="cb__err" data-err="phone">Вкажіть номер, наприклад +38 067 123 45 67</em>
+    </label>
+    <label class="cb__f">
+      <span>Коротко про ваш запит</span>
+      <textarea name="request" rows="3" maxlength="500" required placeholder="Напр.: стерлися набійки на жіночих чоботях"></textarea>
+      <em class="cb__err" data-err="request">Опишіть запит кількома словами</em>
+    </label>
+    <label class="cb__hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    <input type="hidden" name="master" />
+    <input type="hidden" name="service" />
+
+    <button class="btn btn--main cb__send" type="submit"><Icon name="call" size={18} /> <span data-cb-label>Замовити дзвінок</span></button>
+    <p class="cb__note">Номер використовуємо лише для зв'язку з вами щодо цього запиту.</p>
+
+    <div class="cb__done" data-cb-done hidden>
+      <p class="cb__ok">✓</p>
+      <h3>Дякуємо! Заявку надіслано</h3>
+      <p>Майстер передзвонить найближчим часом у робочий час.</p>
+      <button class="btn" type="button" data-cb-close>Закрити</button>
+    </div>
+    <p class="cb__fail" data-cb-fail hidden>Не вдалося надіслати заявку. Зателефонуйте напряму: <a data-cb-tel href="#"></a></p>
+  </form>
+</dialog>
+
+<script is:inline define:vars={{ cfg }}>
+  (function () {
+    var dlg = document.getElementById('callback');
+    if (!dlg || !dlg.showModal) return;
+    var form = dlg.querySelector('form');
+    var sub = dlg.querySelector('[data-cb-sub]');
+    var done = dlg.querySelector('[data-cb-done]');
+    var fail = dlg.querySelector('[data-cb-fail]');
+    var tel = dlg.querySelector('[data-cb-tel]');
+    var send = dlg.querySelector('.cb__send');
+    var label = dlg.querySelector('[data-cb-label]');
+    var opened = 0, master = null;
+
+    function reset() {
+      form.reset(); done.hidden = true; fail.hidden = true; send.disabled = false; label.textContent = 'Замовити дзвінок';
+      [].forEach.call(form.querySelectorAll('.cb__f, .cb__send, .cb__note, .cb__lead, h2'), function (el) { el.hidden = false; });
+      [].forEach.call(form.querySelectorAll('.is-bad'), function (el) { el.classList.remove('is-bad'); });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-callback]');
+      if (b) {
+        reset();
+        master = cfg.masters[b.getAttribute('data-master')] || null;
+        form.master.value = b.getAttribute('data-master') || '';
+        form.service.value = b.getAttribute('data-service') || '';
+        sub.textContent = [form.service.value, master && master.name].filter(Boolean).join(' · ');
+        if (master) { tel.textContent = master.phoneDisplay; tel.href = 'tel:' + master.phone; }
+        opened = Date.now();
+        dlg.showModal();
+        setTimeout(function () { form.phone.focus(); }, 50);
+      }
+      if (e.target.closest && e.target.closest('[data-cb-close]')) dlg.close();
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+    function validPhone(v) { var d = v.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var okP = validPhone(form.phone.value), okR = form.request.value.trim().length >= 3;
+      form.phone.closest('.cb__f').classList.toggle('is-bad', !okP);
+      form.request.closest('.cb__f').classList.toggle('is-bad', !okR);
+      if (!okP || !okR) return;
+      if (!cfg.endpoint) { fail.hidden = false; return; }
+      send.disabled = true; label.textContent = 'Надсилаємо…';
+      var body = new URLSearchParams({
+        phone: form.phone.value, request: form.request.value.trim(), master: form.master.value,
+        service: form.service.value, website: form.website.value, page: location.pathname, t: String(Date.now() - opened),
+      });
+      fetch(cfg.endpoint, { method: 'POST', body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) throw new Error(j.error || 'fail');
+          [].forEach.call(form.querySelectorAll('.cb__f, .cb__send, .cb__note, .cb__lead, h2'), function (el) { el.hidden = true; });
+          done.hidden = false;
+          if (window.gtag) window.gtag('event', 'generate_lead');
+        })
+        .catch(function () { fail.hidden = false; send.disabled = false; label.textContent = 'Спробувати ще раз'; });
+    });
+  })();
+</script>
+
+<style>
+  .cb { border: 0; padding: 0; border-radius: 28px; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+  .cb::backdrop { background: rgba(17,17,17,.45); backdrop-filter: blur(2px); }
+  .cb__form { position: relative; padding: 26px 22px 22px; display: grid; gap: 12px; }
+  .cb__x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink); }
+  .cb__eyebrow { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); padding-right: 40px; }
+  .cb h2 { margin: 0; font-size: 1.6rem; letter-spacing: -.03em; }
+  .cb__lead { margin: 0; color: #555; font-size: 14px; }
+  .cb__f { display: grid; gap: 6px; }
+  .cb__f span { font-size: 13px; font-weight: 600; }
+  .cb__f input, .cb__f textarea { font: inherit; font-size: 16px; border: 1.5px solid var(--line); background: var(--soft); border-radius: 14px; padding: 12px 14px; color: var(--ink); resize: vertical; }
+  .cb__f input:focus, .cb__f textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
+  .cb__err { display: none; font-style: normal; font-size: 12px; color: var(--pink-ink); }
+  .cb__f.is-bad input, .cb__f.is-bad textarea { border-color: var(--pink-ink); }
+  .cb__f.is-bad .cb__err { display: block; }
+  .cb__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cb__send { width: 100%; margin-top: 4px; }
+  .cb__send:disabled { opacity: .6; }
+  .cb__note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+  .cb__done { text-align: center; display: grid; gap: 8px; justify-items: center; padding: 10px 0 4px; }
+  .cb__done[hidden], .cb__fail[hidden], [hidden] { display: none !important; }
+  .cb__done h3 { margin: 0; font-size: 1.3rem; }
+  .cb__done p { margin: 0; color: #555; }
+  .cb__done .btn { background: var(--soft); margin-top: 8px; }
+  .cb__ok { width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: var(--green-ink); display: grid; place-items: center; font-size: 26px; font-weight: 700; margin: 0; }
+  .cb__fail { margin: 0; font-size: 14px; background: var(--pink); color: var(--pink-ink); border-radius: 14px; padding: 12px 14px; }
+  .cb__fail a { color: inherit; font-weight: 700; }
+</style>

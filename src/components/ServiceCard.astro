@@ -1,9 +1,31 @@
 ---
 import MediaCard from './MediaCard.astro';
+import Icon from './Icon.astro';
 import type { Service } from '../lib/services';
 import { hrefById } from '../lib/articles';
+import { masterByKey } from '../lib/masters';
+import { site } from '../lib/site';
 interface Props { service: Service }
 const { service: s } = Astro.props;
 const href = s.article ? await hrefById(s.article) : undefined;
+const m = masterByKey(s.master);
 ---
-<MediaCard title={s.title} text={s.text} href={href} more={href ? 'Порада' : undefined} image={s.image} />
+<MediaCard title={s.title} text={s.text} href={href} image={s.image}>
+  <Fragment slot="actions">
+    {site.leadsEndpoint ? (
+      <button class="cb-btn" type="button" data-callback data-master={m.key} data-service={s.title}>
+        <Icon name="call" size={15} /> Замовити дзвінок
+      </button>
+    ) : (
+      <a class="cb-btn" href={`tel:${m.phone}`}><Icon name="call" size={15} /> Зателефонувати</a>
+    )}
+    {href && <a class="cb-more" href={href}>Порада <Icon name="arrow" size={14} /></a>}
+  </Fragment>
+</MediaCard>
+
+<style>
+  .cb-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--ink); color: #fff; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+  .cb-btn:hover { background: #333; }
+  .cb-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .cb-more { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink); }
+</style>
