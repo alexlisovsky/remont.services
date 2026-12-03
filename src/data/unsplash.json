@@ -244,14 +244,19 @@
     "user": "kenny_kalix",
     "alt": "Чоловік косить газон бензиновою газонокосаркою"
   },
-  "svc-motobloky": {
-    "id": "1676018366904-c083ed678e60",
-    "user": "katoblackmore",
-    "alt": "Інструменти на стіні майстерні"
-  },
   "yak-zberihaty-benzotekhniku-mizh-sezonamy": {
     "id": "1700317899550-610efa46cb7d",
     "user": "flaxes",
     "alt": "Бензопила на верстаті в майстерні"
+  },
+  "svc-motobury": {
+    "id": "1789122079737-b7683bc00ad2",
+    "user": "vikram_rathod",
+    "alt": "Шнековий бур для ґрунту"
+  },
+  "svc-prodazh": {
+    "id": "1458245201577-fc8a130b8829",
+    "user": "danielwatsondesign",
+    "alt": "Бензинова газонокосарка на траві крупним планом"
   }
 }
