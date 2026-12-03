@@ -1060,5 +1060,85 @@
     "id": "1533483770123-973c6bfd1019",
     "user": "kellymccrimmon",
     "alt": "Лічильник електроенергії"
+  },
+  "svc-zapravka-kolorova": {
+    "id": "1612815154858-60aa4c59eaa6",
+    "user": "mahrous_houses",
+    "alt": "Кольоровий лазерний МФУ HP на столі"
+  },
+  "svc-vidnovlennia": {
+    "id": "1650094980833-7373de26feb6",
+    "user": "enginakyurt",
+    "alt": "Офісний лазерний МФУ на тумбі"
+  },
+  "svc-remont-prynteriv": {
+    "id": "1721830834983-f111ad63dbf4",
+    "user": "staritsyn_stanislav",
+    "alt": "Людина натискає кнопку на панелі МФУ"
+  },
+  "svc-remont-mfu": {
+    "id": "1650094980833-7373de26feb6",
+    "user": "enginakyurt",
+    "alt": "Офісний лазерний МФУ на тумбі"
+  },
+  "svc-proshyvka": {
+    "id": "1674643736315-8630cf68b5ab",
+    "user": "alaminip",
+    "alt": "Сенсорна панель керування принтера"
+  },
+  "svc-kurier-kartrydzhi": {
+    "id": "1516409590654-e8d51fc2d25c",
+    "user": "prolabprints",
+    "alt": "Стос офісного паперу"
+  },
+  "svc-pidbir-prynteriv": {
+    "id": "1765110278462-718471787c4b",
+    "user": "greedwolf97",
+    "alt": "Компактний лазерний принтер HP на підвіконні"
+  },
+  "zapravka-chy-vidnovlennia-kartrydzha": {
+    "id": "1612815154858-60aa4c59eaa6",
+    "user": "mahrous_houses",
+    "alt": "Кольоровий лазерний МФУ HP на столі"
+  },
+  "smuhy-i-blidyi-druk-lazernoho-pryntera": {
+    "id": "1727195077380-1c0f7e7a3456",
+    "user": "heftiba",
+    "alt": "Аркуші білого паперу на столі"
+  },
+  "prynter-zhuie-papir-abo-ne-bere": {
+    "id": "1516409590654-e8d51fc2d25c",
+    "user": "prolabprints",
+    "alt": "Стос офісного паперу"
+  },
+  "resurs-kartrydzha-skilky-storinok": {
+    "id": "1650094980833-7373de26feb6",
+    "user": "enginakyurt",
+    "alt": "Офісний лазерний МФУ на тумбі"
+  },
+  "chyp-kartrydzha-i-proshyvka-pryntera": {
+    "id": "1674643736315-8630cf68b5ab",
+    "user": "alaminip",
+    "alt": "Сенсорна панель керування принтера"
+  },
+  "yak-peredaty-kartrydzh-na-zapravku": {
+    "id": "1721830834983-f111ad63dbf4",
+    "user": "staritsyn_stanislav",
+    "alt": "Людина натискає кнопку на панелі МФУ"
+  },
+  "obsluhovuvannia-ofisnykh-prynteriv": {
+    "id": "1650094980833-7373de26feb6",
+    "user": "enginakyurt",
+    "alt": "Офісний лазерний МФУ на тумбі"
+  },
+  "lazernyi-chy-strumenevyi-prynter": {
+    "id": "1706895040634-62055892cbbb",
+    "user": "jakubzerdzicki",
+    "alt": "Струменеві картриджі всередині принтера"
+  },
+  "kompiuter-ne-bachyt-prynter": {
+    "id": "1765110278462-718471787c4b",
+    "user": "greedwolf97",
+    "alt": "Компактний лазерний принтер HP на підвіконні"
   }
 }

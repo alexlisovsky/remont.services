@@ -8,7 +8,7 @@
     {
       "key": "tekhnika",
       "label": "Смартфони і техніка",
-      "lead": "Смартфони, планшети, комп'ютери і ноутбуки"
+      "lead": "Смартфони, планшети, комп'ютери, принтери і картриджі"
     },
     {
       "key": "enerhiia",
@@ -71,6 +71,16 @@
       "icon": "monitor",
       "tint": "white",
       "blurb": "Пил, перегрів, залиття"
+    },
+    "pryntery": {
+      "slug": "pryntery-i-kartrydzhi",
+      "section": "tekhnika",
+      "label": "Принтери",
+      "long": "Принтери і картриджі",
+      "repair": "Заправка картриджів і ремонт принтерів",
+      "icon": "printer",
+      "tint": "white",
+      "blurb": "Заправка і відновлення картриджів, ремонт принтерів і МФУ"
     },
     "heneratory": {
       "slug": "heneratory",
