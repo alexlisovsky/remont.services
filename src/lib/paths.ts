@@ -11,6 +11,8 @@ export const paths = {
   porady: '/porady/',
   poradyCat: (k: CategoryKey) => `/porady/${categories[k].slug}/`,
   article: (k: CategoryKey, id: string) => `/porady/${categories[k].slug}/${id}/`,
+  materialy: '/materialy/',
+  material: (slug: string) => `/materialy/${slug}/`,
 };
 
 export const abs = (p: string) => new URL(p, site.url).href;
