@@ -54,7 +54,7 @@ const jsonld = [
     abstract: d.answer,
     citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
     about: cat.label,
-    ...(ph ? { image: ph.og } : {}),
+    ...(ph ? { image: new URL(ph.og, site.url).href } : {}),
   },
   ...(d.faq.length
     ? [{
@@ -75,7 +75,7 @@ const jsonld = [
     {ph && (
       <figure class="hero">
         <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 760px) 720px, 94vw" width="1200" height="600" alt={ph.alt} fetchpriority="high" decoding="async" />
-        <figcaption>Фото: <a href={ph.profile} rel="noopener">{ph.credit}</a> / <a href={ph.page} rel="noopener">Unsplash</a></figcaption>
+        <figcaption>Фото: <a href={ph.profile} rel="noopener">{ph.credit}</a> / <a href={ph.siteHref} rel="noopener">{ph.site}</a>{ph.license && <>, <a href={ph.licenseUrl} rel="noopener license">{ph.license}</a></>}</figcaption>
       </figure>
     )}
 
