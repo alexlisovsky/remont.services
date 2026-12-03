@@ -1,0 +1,36 @@
+---
+// Атрибуція фото з Wikimedia Commons (CC BY / CC BY-SA). Фото з Unsplash підписані біля самих зображень.
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { commonsPhotos } from '../lib/unsplash';
+import { paths } from '../lib/paths';
+
+const list = commonsPhotos();
+const crumbs = [{ name: 'Головна', href: paths.home }, { name: 'Джерела фото', href: '/dzherela-foto/' }];
+---
+<Base title="Джерела фото — remont.services" description="Автори і ліцензії фотографій, використаних на remont.services.">
+  <div class="wrap">
+    <Crumbs items={crumbs} />
+    <section class="panel">
+      <h1>Джерела фото</h1>
+      <p>Частина ілюстрацій — з <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a> за вільними ліцензіями Creative Commons. Ми зменшили їх і обрізаємо кадр під макет сторінки. Фото з Unsplash підписані поруч із зображенням, фото майстрів — їхні власні.</p>
+      <ul class="fl">
+        {list.map((p) => (
+          <li>
+            <img src={`/img/foto/${p.key}-480.jpg`} alt={p.alt} width="160" height="110" loading="lazy" decoding="async" />
+            <span><b>{p.alt}</b><span>«<a href={p.page} rel="noopener">{p.title}</a>» — {p.author}, <a href={p.licenseUrl} rel="noopener license">{p.license}</a>, Wikimedia Commons</span></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .fl { list-style: none; margin: 14px 0 0; padding: 0; }
+  .fl li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .fl img { width: 112px; height: 80px; object-fit: cover; border-radius: 12px; display: block; }
+  .fl b { display: block; font-size: 14.5px; }
+  .fl li > span > span { font-size: 13px; color: var(--muted); }
+  .fl a { color: inherit; }
+</style>
