@@ -1,0 +1,255 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Icon from '../../components/Icon.astro';
+import OtherMasters from '../../components/OtherMasters.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ProfileHeader from '../../components/ProfileHeader.astro';
+import { servicesOf } from '../../lib/services';
+import { getArticles } from '../../lib/articles';
+import { paths, breadcrumbLd } from '../../lib/paths';
+import { categories } from '../../lib/categories';
+import { masterByKey } from '../../lib/masters';
+import { photoFor } from '../../lib/unsplash';
+import { site } from '../../lib/site';
+import g from '../../data/dmytro-google.json';
+
+const m = masterByKey('dmytro');
+const path = paths.master(m.slug);
+const cover = photoFor('dmytro-cover', 1400, 0.33)!;
+const addressLine = `${g.address.street}, ${g.address.city}`;
+const mapEmbed = `https://www.google.com/maps?q=${g.geo.lat},${g.geo.lng}&z=16&output=embed&hl=uk`;
+const rating = g.rating.toFixed(1).replace('.', ',');
+const cats = m.categories;
+const articles = (await getArticles()).filter((e) => (cats as readonly string[]).includes(e.data.category)).slice(0, 6);
+const services = servicesOf('dmytro');
+
+const faq = [
+  {
+    q: 'Де знаходиться майстер Дмитро?',
+    a: `В Ірпені Київської області: ${addressLine}. За Google Maps працює щодня з 09:00 до 18:00. Перед візитом краще зателефонувати: ${m.phoneDisplay}.`,
+  },
+  {
+    q: 'Яку техніку ремонтує майстер?',
+    a: 'Генератори (бензинові та інверторні), бензокоси (тримери), газонокосарки, мотобури і бензопили. Якщо вашої техніки немає в переліку — зателефонуйте й назвіть модель.',
+  },
+  {
+    q: 'Чи можна купити вживану техніку?',
+    a: 'Так. Майстер продає якісну вживану бензотехніку з Європи. Наявність, моделі й ціни уточнюйте телефоном.',
+  },
+  {
+    q: 'Скільки коштує ремонт генератора?',
+    a: 'Залежить від несправності і запчастин, тому ціну майстер називає після діагностики. Опишіть телефоном, що сталося і яка модель, — майстер підкаже орієнтир.',
+  },
+  {
+    q: 'Генератор не заводиться після простою — що робити?',
+    a: 'Найчастіша причина — старе пальне, яке залишило відкладення в карбюраторі. Не смикайте стартер десятки разів: злийте старий бензин, залийте свіжий і, якщо не допомогло, віддайте на чистку карбюратора.',
+  },
+  {
+    q: 'Як швидко роблять ремонт?',
+    a: 'Залежить від несправності й наявності запчастин. У відгуках на Google Maps клієнти згадують ремонт у той самий день — уточнюйте телефоном.',
+  },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': site.url + path + '#business',
+    name: g.placeName,
+    alternateName: m.name,
+    description: 'Ремонт бензинової техніки в Ірпені: генератори, бензокоси, газонокосарки, мотобури, бензопили. Продаж якісної вживаної техніки з Європи.',
+    url: site.url + path,
+    telephone: m.phone,
+    image: cover.og,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: g.address.street,
+      addressLocality: g.address.city,
+      addressRegion: g.address.region,
+      postalCode: g.address.postalCode,
+      addressCountry: g.address.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: g.geo.lat, longitude: g.geo.lng },
+    hasMap: g.mapsUrl,
+    openingHoursSpecification: g.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+    areaServed: [{ '@type': 'City', name: 'Ірпінь' }, { '@type': 'City', name: 'Буча' }, { '@type': 'City', name: 'Київ' }],
+    founder: { '@type': 'Person', name: m.person, jobTitle: 'Майстер з ремонту генераторів і бензотехніки' },
+    sameAs: [g.mapsUrl],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Послуги майстра',
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  breadcrumbLd([
+    { name: 'Головна', href: paths.home },
+    { name: 'Майстри', href: paths.maistry },
+    { name: m.name, href: path },
+  ]),
+];
+---
+<Base
+  title="Ремонт генераторів і бензотехніки в Ірпені — майстер Дмитро"
+  description={`Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил. Продаж б/в техніки з Європи. Ірпінь, ${g.address.street}, щодня 09:00–18:00. ★ ${rating} (${g.reviewCount} відгуків).`}
+  ogImage={cover.og}
+  jsonld={jsonld}
+  call={{ phone: m.phone, label: 'Зателефонувати майстру Дмитру' }}
+  wide
+>
+  <div class="layout">
+    <aside class="rail" aria-label="Звʼязатися з майстром">
+      <section class="panel">
+        <h2>Не заводиться?</h2>
+        <p>Зателефонуйте, назвіть техніку й модель і опишіть, що сталося. Майстер підкаже, чи варто везти, і назве ціну після діагностики.</p>
+        <a class="pill status" href={g.mapsUrl} rel="noopener">
+          <span data-status-ic aria-hidden="true">🕘</span> <span data-status-text>Щодня 09:00–18:00</span>
+        </a>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${m.phone}`}><Icon name="call" size={18} /> {m.phoneDisplay}</a>
+        </div>
+      </section>
+      <OtherMasters except="dmytro" />
+    </aside>
+
+    <div class="col">
+    <ProfileHeader
+      cover={cover.src}
+      coverAlt={cover.alt}
+      coverCredit={{ label: cover.credit, href: cover.profile, site: 'Unsplash', siteHref: cover.page }}
+      avatarIcon="fuel"
+      eyebrow="Ремонт генераторів і бензотехніки · Ірпінь"
+      name={m.name}
+      badges={['Перевірений майстер', `★ ${rating} · ${g.reviewCount} відгуків`, 'щодня 09–18']}
+      actions={[
+        { href: `tel:${m.phone}`, label: 'Зателефонувати', primary: true, icon: 'call' },
+        { href: g.mapsUrl, label: 'Відгуки в Google', rel: 'noopener' },
+      ]}
+      tabs={[
+        { href: '#ohliad', label: 'Огляд' },
+        { href: '#poslugy', label: 'Послуги' },
+        { href: '#vidguky', label: 'Відгуки' },
+        { href: '#kontakty', label: 'Контакти' },
+        { href: '#porady', label: 'Поради' },
+        { href: '#faq', label: 'Питання' },
+      ]}
+    />
+
+    <section class="panel snap" id="ohliad" aria-labelledby="o-h">
+      <h2 id="o-h">Майстер коротко</h2>
+      <div class="snap__top">
+        <a class="snap__score" href={g.mapsUrl} rel="noopener">
+          <b>{rating}<small>★</small></b>
+          <span>на основі {g.reviewCount} відгуків на Google Maps</span>
+          <strong>{g.reviews.length} відгуків є на цій сторінці</strong>
+        </a>
+        <div class="snap__person">
+          <span class="snap__ic"><Icon name="fuel" size={24} /></span>
+          <span><b>{m.person}</b><span>майстер з ремонту бензотехніки</span></span>
+        </div>
+      </div>
+      <div class="facts">
+        <a class="fact" href={g.mapsUrl} rel="noopener"><Icon name="pin" size={22} /><b>Руденка, 3</b><span>Ірпінь</span></a>
+        <div class="fact"><Icon name="clock" size={22} /><b>09:00–18:00</b><span>Щодня</span></div>
+        <a class="fact" href={`tel:${m.phone}`}><Icon name="call" size={22} /><b>063 643 33 83</b><span>Телефон</span></a>
+        <a class="fact" href={paths.remontCat('heneratory')}><Icon name="fuel" size={22} /><b>Генератори</b><span>Бензинові, інверторні</span></a>
+        <a class="fact" href={paths.remontCat('benzotekhnika')}><Icon name="saw" size={22} /><b>Бензотехніка</b><span>Коси, косарки, мотобури, пили</span></a>
+        <a class="fact" href="#poslugy"><Icon name="star" size={22} /><b>Б/в з Європи</b><span>Продаж техніки</span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="poslugy" aria-labelledby="svc-h">
+      <h2 id="svc-h"><Icon name="wrench" /> Послуги</h2>
+      <p class="panel__sub">вашої техніки немає — зателефонуйте · розділи: {cats.map((c, i) => <>{i > 0 && ', '}<a href={paths.remontCat(c)}>{categories[c].repair.toLowerCase()}</a></>)}</p>
+      {services.map((s) => <ServiceCard service={s} />)}
+    </section>
+
+    <p class="lead panel intro">Майстер Дмитро в Ірпені ремонтує бензинову техніку — генератори, бензокоси, газонокосарки, мотобури, бензопили — і продає якісну вживану техніку з Європи. Пояснює, що зламалось і як користуватися технікою далі, а ціну називає після діагностики.</p>
+
+    <section class="panel" id="vidguky" aria-labelledby="rv-h">
+      <h2 id="rv-h"><Icon name="star" /> Відгуки клієнтів</h2>
+      <p class="panel__sub">з Google Maps, мовою оригіналу · ★ {rating} на основі {g.reviewCount} оцінок</p>
+      {g.reviews.map((r) => (
+        <blockquote class="review">
+          <span class="stars" aria-label={`Оцінка ${r.rating} з 5`}>{'★'.repeat(r.rating)}</span>
+          <p>{r.text}</p>
+          <footer><cite>{r.author}</cite> · Google Maps, {r.when}</footer>
+        </blockquote>
+      ))}
+      <p class="more"><a class="btn" href={g.mapsUrl} rel="noopener">Усі відгуки на Google Maps</a></p>
+    </section>
+
+    <section class="panel" id="kontakty" aria-labelledby="c-h">
+      <h2 id="c-h"><Icon name="pin" /> Як знайти</h2>
+      <p class="panel__sub">{addressLine}, {g.address.region}, {g.address.postalCode} · графік за Google Maps на {new Date(g.checked).toLocaleDateString('uk-UA')}</p>
+      <iframe class="map" src={mapEmbed} title={`Карта: ${g.placeName}, ${addressLine}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="hours">
+        {g.hours.map((h) => <div class="row"><span><strong>{h.days}</strong></span><span class="row__go">{h.time}</span></div>)}
+      </div>
+      <div class="actions">
+        <a class="btn btn--main" href={`tel:${m.phone}`}>Зателефонувати</a>
+        <a class="btn soft" href={g.mapsUrl} rel="noopener">Маршрут у Google Maps</a>
+      </div>
+    </section>
+
+    <section class="panel" id="porady" aria-labelledby="p-h">
+      <h2 id="p-h"><Icon name="book" /> Поради</h2>
+      <p class="panel__sub">безпека, обслуговування і зберігання</p>
+      <div class="cards">
+        {articles.map((a) => <ArticleCard entry={a} />)}
+      </div>
+      <p class="more">{cats.map((c) => <a class="btn" href={paths.poradyCat(c)}>Усі поради: {categories[c].long.toLowerCase()}</a>)}</p>
+    </section>
+
+    <section class="panel" id="faq" aria-labelledby="f-h">
+      <h2 id="f-h">Часті питання</h2>
+      {faq.map((f) => (
+        <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </section>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ hours: g.hours }}>
+    (function () {
+      try {
+        var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Kyiv' }));
+        var mins = now.getHours() * 60 + now.getMinutes();
+        var h = hours[0];
+        var toM = function (s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; };
+        var t = document.querySelector('[data-status-text]'), ic = document.querySelector('[data-status-ic]');
+        if (mins >= toM(h.opens) && mins < toM(h.closes)) { ic.textContent = '🟢'; t.textContent = 'Відчинено · до ' + h.closes; }
+        else { ic.textContent = '⚪'; t.textContent = 'Зачинено зараз · щодня 09–18'; }
+      } catch (e) {}
+    })();
+  </script>
+</Base>
+
+<style>
+  .status { margin: 4px 0 0; font-size: 13px; background: var(--soft); }
+  .snap__score { text-decoration: none; }
+  .snap__score strong { font-weight: 500; color: #444; }
+  .more { margin: 12px 0 0; display: grid; gap: 8px; }
+  .more .btn, .btn.soft { background: var(--soft); }
+  .more .btn { width: 100%; }
+  .map { width: 100%; height: 260px; border: 0; border-radius: 22px; background: var(--soft); }
+  .hours .row { margin-top: 6px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .intro { color: #333; }
+  .review { margin: 8px 0 0; background: var(--soft); border-radius: 18px; padding: 14px 16px; }
+  .review p { margin: 6px 0; white-space: pre-line; }
+  .review footer { font-size: 12px; color: var(--muted); }
+  .review cite { font-style: normal; font-weight: 600; color: var(--ink); }
+  .stars { color: #e7a500; letter-spacing: 2px; font-size: 13px; }
+  .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
+  .panel__sub a { color: var(--ink); }
+</style>

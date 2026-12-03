@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Icon from '../../components/Icon.astro';
+import OtherMasters from '../../components/OtherMasters.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { servicesOf } from '../../lib/services';
 import { getArticles } from '../../lib/articles';
@@ -142,11 +143,7 @@ const jsonld = [
           <a class="btn btn--line" href={`viber://chat?number=%2B${m.phone.slice(1)}`}>Viber</a>
         </div>
       </section>
-      <section class="panel">
-        <h2>Інші майстри</h2>
-        <a class="row" href={paths.master('eduard')}><span class="row__ic"><Icon name="phone" size={18} /></span><span><strong>Ремонт смартфонів</strong><span>Едуард · Нова Пошта</span></span></a>
-        <a class="row" href={paths.maistry}><span class="row__ic"><Icon name="user" size={18} /></span><span><strong>Усі майстри</strong><span>за розділами</span></span></a>
-      </section>
+      <OtherMasters except="lisovskyi" />
     </aside>
 
     <div class="col">
