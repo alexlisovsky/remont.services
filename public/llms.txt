@@ -68,12 +68,98 @@
   - [Генератор і чадний газ: правила безпеки](https://remont.services/porady/heneratory/bezpeka-heneratora-chadnyi-haz/)
   - [Як доглядати за генератором: масло, фільтр, зберігання](https://remont.services/porady/heneratory/obsluhovuvannia-heneratora/)
 - [Сонячні панелі — усі поради](https://remont.services/porady/soniachni-paneli/)
+  - [Як працює домашня сонячна електростанція: з чого вона складається](https://remont.services/porady/soniachni-paneli/yak-pratsiuie-soniachna-elektrostantsiia/)
+  - [Мережева, автономна чи гібридна СЕС: що обрати для дому](https://remont.services/porady/soniachni-paneli/merezheva-avtonomna-chy-hibrydna-ses/)
+  - [Скільки виробляє сонячна панель в Україні влітку і взимку](https://remont.services/porady/soniachni-paneli/skilky-vyrobliaie-soniachna-panel-v-ukraini/)
+  - [Скільки сонячних панелей потрібно для будинку: простий розрахунок](https://remont.services/porady/soniachni-paneli/skilky-paneley-potribno-dlia-budynku/)
+  - [Як читати паспорт сонячної панелі: Pmax, Voc, Isc, температурний коефіцієнт](https://remont.services/porady/soniachni-paneli/yak-chytaty-pasport-soniachnoi-paneli/)
+  - [Монокристал, TOPCon, HJT, двосторонні: які сонячні панелі бувають](https://remont.services/porady/soniachni-paneli/typy-soniachnykh-paneley/)
+  - [Орієнтація і кут нахилу сонячних панелей: як поставити в Україні](https://remont.services/porady/soniachni-paneli/oriientatsiia-i-kut-nakhylu-paneley/)
+  - [Тінь на сонячних панелях: чому мала тінь дає великі втрати](https://remont.services/porady/soniachni-paneli/zatinennia-soniachnykh-paneley/)
+  - [Монтаж сонячних панелей на дах: що перевірити до і після](https://remont.services/porady/soniachni-paneli/montazh-soniachnykh-paneley-na-dakh/)
+  - [Наземний монтаж сонячних панелей: коли він кращий за дах](https://remont.services/porady/soniachni-paneli/nazemnyi-montazh-soniachnykh-paneley/)
+  - [Конектори MC4: чому не можна з'єднувати різні бренди](https://remont.services/porady/soniachni-paneli/konektory-mc4-ne-zmishuvaty/)
+  - [Кабель для сонячних панелей: який потрібен і якого перерізу](https://remont.services/porady/soniachni-paneli/kabel-dlia-soniachnykh-paneley/)
+  - [Скільки панелей у рядку: чому на морозі напруга зростає](https://remont.services/porady/soniachni-paneli/skilky-paneley-u-riadku-napruha-na-morozi/)
+  - [Контролер заряду PWM чи MPPT: що обрати для панелей і акумулятора](https://remont.services/porady/soniachni-paneli/kontroler-zariadu-pwm-chy-mppt/)
+  - [Захист сонячної станції: запобіжники, DC-вимикачі, ПЗВ, обмежувачі перенапруги](https://remont.services/porady/soniachni-paneli/zakhyst-ses-zapobizhnyky-i-vymykachi/)
+  - [Заземлення і захист від блискавки для сонячної станції](https://remont.services/porady/soniachni-paneli/zazemlennia-i-blyskavkozakhyst-ses/)
+  - [Сніг на сонячних панелях: знімати чи ні і як не пошкодити](https://remont.services/porady/soniachni-paneli/snih-na-soniachnykh-paneliakh/)
+  - [Град і сонячні панелі: що витримують і як обрати стійкіші](https://remont.services/porady/soniachni-paneli/hrad-i-soniachni-paneli/)
+  - [Гарячі точки, мікротріщини і «равлики» на сонячних панелях](https://remont.services/porady/soniachni-paneli/hariachi-tochky-i-mikrotrishchyny/)
+  - [Скільки служать сонячні панелі: деградація потужності за роками](https://remont.services/porady/soniachni-paneli/dehradatsiia-soniachnykh-paneley/)
+  - [Моніторинг сонячної станції: як за цифрами помітити несправність](https://remont.services/porady/soniachni-paneli/monitorynh-vyroblennia-ses/)
+  - [Вживані сонячні панелі: чи варто купувати і як перевірити](https://remont.services/porady/soniachni-paneli/vzhyvani-soniachni-paneli/)
+  - [Портативна сонячна панель для зарядної станції: як обрати і підключити](https://remont.services/porady/soniachni-paneli/portatyvni-soniachni-paneli/)
+  - [Пожежна безпека сонячної станції: що зробити власнику](https://remont.services/porady/soniachni-paneli/pozhezhna-bezpeka-ses/)
+  - [«Зелений» тариф і самовиробництво: як продавати надлишок з домашньої СЕС](https://remont.services/porady/soniachni-paneli/zelenyi-taryf-i-samovyrobnytstvo/)
+  - [Як підключити домашню СЕС до мережі: порядок дій і документи](https://remont.services/porady/soniachni-paneli/yak-pidkliuchyty-ses-do-merezhi/)
+  - [Кредит на сонячні панелі для приватного будинку: державна програма](https://remont.services/porady/soniachni-paneli/kredyt-na-soniachni-paneli/)
+  - [Утилізація сонячних панелей: що робити зі старими чи розбитими модулями](https://remont.services/porady/soniachni-paneli/utylizatsiia-soniachnykh-paneley/)
+  - [Як порівняти комерційні пропозиції на сонячну станцію](https://remont.services/porady/soniachni-paneli/yak-porivniaty-propozytsii-ses/)
   - [Як чистити сонячні панелі і не втратити гарантію](https://remont.services/porady/soniachni-paneli/yak-chystyty-soniachni-paneli/)
   - [Сонячні панелі на балконі: що реально отримати і як встановити безпечно](https://remont.services/porady/soniachni-paneli/soniachni-paneli-na-balkoni/)
 - [Інвертори — усі поради](https://remont.services/porady/invertory/)
+  - [Типи інверторів: мережевий, автономний, гібридний, інвертор-зарядний](https://remont.services/porady/invertory/typy-invertoriv/)
+  - [Чиста синусоїда чи модифікована: який інвертор потрібен](https://remont.services/porady/invertory/chysta-synusoida-chy-modyfikovana/)
+  - [Як підібрати потужність інвертора: ВА, Вт, пікова потужність і спека](https://remont.services/porady/invertory/yak-pidibraty-potuzhnist-invertora/)
+  - [Інвертор або ДБЖ для газового котла: що потрібно знати](https://remont.services/porady/invertory/invertor-dlia-hazovoho-kotla/)
+  - [Інвертор для холодильника: пусковий струм і скільки протримається](https://remont.services/porady/invertory/invertor-dlia-kholodylnyka/)
+  - [Інвертор для насоса свердловини чи станції водопостачання](https://remont.services/porady/invertory/invertor-dlia-nasosa/)
+  - [ДБЖ чи інвертор: що обрати для комп'ютера, котла і будинку](https://remont.services/porady/invertory/dbzh-chy-invertor/)
+  - [Час перемикання інвертора на батарею: коли техніка перезавантажується](https://remont.services/porady/invertory/chas-peremykannia-invertora/)
+  - [Пріоритети джерел в інверторі: SBU, SUB, Utility first — що обрати](https://remont.services/porady/invertory/priorytety-dzherel-sbu-sub/)
+  - [Налаштування заряду батареї в інверторі: тип, напруги, струм, BMS](https://remont.services/porady/invertory/nalashtuvannia-zariadu-batarei/)
+  - [Де встановити інвертор і батареї: вентиляція, температура, безпека](https://remont.services/porady/invertory/de-vstanovyty-invertor/)
+  - [Кабелі і запобіжник між акумулятором та інвертором: як не перегріти](https://remont.services/porady/invertory/kabeli-i-zapobizhnyky-akb-invertor/)
+  - [Заземлення інвертора і ПЗВ: як зробити резервне живлення безпечним](https://remont.services/porady/invertory/zazemlennia-invertora-i-uzo/)
+  - [Інвертор і генератор разом: як налаштувати, щоб не вибивало](https://remont.services/porady/invertory/invertor-i-henerator/)
+  - [Інвертор пищить або показує помилку: що означає і що робити](https://remont.services/porady/invertory/invertor-pyshchyt/)
+  - [Інвертор не заряджає батарею: 8 причин і що перевірити](https://remont.services/porady/invertory/invertor-ne-zariadzhaie-batareiu/)
+  - [Інвертор гріється і шумить: коли це норма, а коли проблема](https://remont.services/porady/invertory/invertor-hriietsia-i-shumyt/)
+  - [Однофазний чи трифазний інвертор: що обрати для будинку](https://remont.services/porady/invertory/odnofaznyi-chy-tryfaznyi-invertor/)
+  - [Паралельне підключення інверторів: коли варто і що врахувати](https://remont.services/porady/invertory/paralelne-pidkliuchennia-invertoriv/)
+  - [Нульовий експорт і датчик струму: як не віддавати енергію в мережу](https://remont.services/porady/invertory/nulovyi-eksport-ct-datchyk/)
+  - [Кібербезпека інвертора: Wi-Fi-модуль, застосунок, паролі](https://remont.services/porady/invertory/kiberbezpeka-invertora/)
+  - [Скільки споживає інвертор без навантаження і як це зменшити](https://remont.services/porady/invertory/spozhyvannia-invertora-bez-navantazhennia/)
+  - [ККД інвертора: скільки енергії втрачається на перетворення](https://remont.services/porady/invertory/kkd-invertora/)
+  - [Інвертор з батареєю для квартири: що можна і що варто врахувати](https://remont.services/porady/invertory/invertor-dlia-kvartyry/)
+  - [Вживаний інвертор: що перевірити перед покупкою](https://remont.services/porady/invertory/vzhyvanyi-invertor/)
+  - [Стабілізатор напруги чи інвертор: що потрібно і коли](https://remont.services/porady/invertory/stabilizator-chy-invertor/)
+  - [Як безпечно вимкнути інвертор і батареї для обслуговування](https://remont.services/porady/invertory/bezpechne-vymknennia-invertora/)
+  - [ДБЖ для комп'ютера: як обрати потужність і тип](https://remont.services/porady/invertory/dbzh-dlia-kompiutera/)
+  - [Як вибрати інвертор для дому: чек-лист на 10 пунктів](https://remont.services/porady/invertory/yak-vybraty-invertor/)
   - [Догляд за інвертором: вентиляція, пил, помилки](https://remont.services/porady/invertory/dohliad-za-hibrydnym-invertorom/)
   - [Генератор, інвертор чи зарядна станція: що обрати для дому](https://remont.services/porady/invertory/henerator-invertor-chy-zariadna-stantsiia/)
 - [Акумулятори і зарядні станції — усі поради](https://remont.services/porady/akumuliatory/)
+  - [Ємність акумулятора: А·год, Вт·год і що з цього справді важливо](https://remont.services/porady/akumuliatory/yemnist-akumuliatora-ah-i-vt-hod/)
+  - [Скільки протримається акумулятор: формула для інвертора і станції](https://remont.services/porady/akumuliatory/skilky-protrymaietsia-akumuliator/)
+  - [Глибина розряду і ресурс акумулятора: скільки циклів реально](https://remont.services/porady/akumuliatory/hlybyna-rozriadu-i-resurs/)
+  - [BMS батареї: що робить система керування і чому вона відключає акумулятор](https://remont.services/porady/akumuliatory/bms-shcho-tse/)
+  - [Як заряджати LiFePO4: напруги, струм, температура](https://remont.services/porady/akumuliatory/zariadka-lifepo4-napruhy/)
+  - [LiFePO4 на морозі: чому не можна заряджати нижче 0 °C](https://remont.services/porady/akumuliatory/lifepo4-na-morozi/)
+  - [Батарея 12, 24 чи 48 В: яку напругу системи обрати](https://remont.services/porady/akumuliatory/batareia-12-24-48-v/)
+  - [Послідовне і паралельне з'єднання батарей: правила і помилки](https://remont.services/porady/akumuliatory/poslidovne-i-paralelne-zyednannia-batarei/)
+  - [Пожежна безпека літієвих батарей і зарядних станцій вдома](https://remont.services/porady/akumuliatory/pozhezhna-bezpeka-batarei-vdoma/)
+  - [Температура і ресурс акумулятора: спека шкодить більше за мороз](https://remont.services/porady/akumuliatory/temperatura-i-resurs-akumuliatora/)
+  - [Інтернет без світла: як живити роутер і ONU від батареї](https://remont.services/porady/akumuliatory/internet-bez-svitla-router/)
+  - [Заряд зарядної станції від сонячної панелі: що треба знати](https://remont.services/porady/akumuliatory/zariadka-stantsii-vid-sontsia/)
+  - [Догляд за свинцевими батареями AGM і GEL: як не вбити їх за сезон](https://remont.services/porady/akumuliatory/dohliad-za-svyntsevymy-agm-gel/)
+  - [Автомобільний акумулятор для інвертора: чому це погана ідея надовго](https://remont.services/porady/akumuliatory/avtomobilnyi-akumuliator-dlia-invertora/)
+  - [Як перевірити реальну ємність акумулятора вдома](https://remont.services/porady/akumuliatory/yak-pereviryty-yemnist-akumuliatora/)
+  - [Балансування літієвої батареї: навіщо і як працює](https://remont.services/porady/akumuliatory/balansuvannia-batarei/)
+  - [Зберігання LiFePO4 батареї: заряд, температура, підзарядка](https://remont.services/porady/akumuliatory/zberihannia-lifepo4/)
+  - [Батарея електровелосипеда і самоката: безпечний заряд удома](https://remont.services/porady/akumuliatory/akumuliatory-elektrovelosypediv/)
+  - [Реальна ємність павербанка: чому 20 000 мА·год — це не 20 000](https://remont.services/porady/akumuliatory/realna-yemnist-pavebanka/)
+  - [Павербанк і зарядна станція в літаку: правила IATA](https://remont.services/porady/akumuliatory/pavebank-u-litaku/)
+  - [Як вибрати зарядну станцію для відключень: чек-лист](https://remont.services/porady/akumuliatory/yak-vybraty-zariadnu-stantsiiu/)
+  - [Зарядна станція як ДБЖ: час перемикання і що можна живити](https://remont.services/porady/akumuliatory/zariadna-stantsiia-yak-dbzh/)
+  - [Заряд зарядної станції від автомобіля: прикурювач чи генератор авто](https://remont.services/porady/akumuliatory/zariadka-stantsii-vid-avtomobilia/)
+  - [Заряд зарядної станції або інвертора від генератора](https://remont.services/porady/akumuliatory/zariadka-stantsii-vid-heneratora/)
+  - [Утилізація батарей і акумуляторів: куди здати і як підготувати](https://remont.services/porady/akumuliatory/utylizatsiia-batarei/)
+  - [Батарея з вживаних елементів 18650: чому це ризиковано](https://remont.services/porady/akumuliatory/diy-batareia-z-vzhyvanykh-elementiv/)
+  - [Підробні елементи 18650 і батареї: як розпізнати](https://remont.services/porady/akumuliatory/pidrobni-elementy-18650/)
+  - [Гарантія і цикли акумулятора: як читати обіцянки виробника](https://remont.services/porady/akumuliatory/harantiia-ta-tsykly-akumuliatora/)
   - [Як зберігати і заряджати зарядну станцію, щоб вона прослужила довше](https://remont.services/porady/akumuliatory/yak-zberihaty-zariadnu-stantsiiu/)
   - [Безпека павербанків і зарядних станцій: як не допустити пожежі](https://remont.services/porady/akumuliatory/bezpeka-pavebankiv-i-zariadnykh-stantsii/)
   - [LiFePO4 чи свинцевий акумулятор для резервного живлення](https://remont.services/porady/akumuliatory/lifepo4-chy-svyntsevyi-akumuliator/)
@@ -174,7 +260,7 @@
 - Шнек не крутиться або прослизає: Причина зазвичай у зчепленні або редукторі. Не продовжуйте свердлити — так руйнується редуктор.
 - Втратив потужність: Фільтр, карбюратор, знос поршневої групи — що саме, покаже діагностика.
 
-## Матерιали для друку
+## Матеріали для друку
 
 Безкоштовні PDF A4 з логотипом і QR-кодом на статтю-джерело: [усі матеріали](https://remont.services/materialy/).
 
@@ -220,6 +306,35 @@
 - [Інвертор: щомісячний чек-лист і журнал помилок](https://remont.services/materialy/invertor-shchomisiachnyi-chek-lyst/) — чек-лист, PDF: https://remont.services/materialy/invertor-shchomisiachnyi-chek-lyst.pdf
 - [План на відключення: що живити і скільки потрібно ємності](https://remont.services/materialy/plan-na-vidkliuchennia/) — планер, PDF: https://remont.services/materialy/plan-na-vidkliuchennia.pdf
 - [Безпека павербанків і зарядних станцій: картка](https://remont.services/materialy/bezpeka-pavebankiv-kartka/) — картка, PDF: https://remont.services/materialy/bezpeka-pavebankiv-kartka.pdf
+- [Приймання сонячної станції від монтажника: чек-лист](https://remont.services/materialy/priiom-ses-vid-montazhnyka/) — чек-лист, PDF: https://remont.services/materialy/priiom-ses-vid-montazhnyka.pdf
+- [Скільки панелей у рядку: бланк розрахунку напруги на морозі](https://remont.services/materialy/rozrakhunok-riadka-panelei/) — калькулятор, PDF: https://remont.services/materialy/rozrakhunok-riadka-panelei.pdf
+- [СЕС після граду, бурі чи снігопаду: чек-лист огляду](https://remont.services/materialy/ses-pislia-negody/) — чек-лист, PDF: https://remont.services/materialy/ses-pislia-negody.pdf
+- [Журнал виробітку сонячної станції по місяцях](https://remont.services/materialy/zhurnal-vyroblennia-ses/) — журнал, PDF: https://remont.services/materialy/zhurnal-vyroblennia-ses.pdf
+- [Картка безпеки сонячної станції для дому і рятувальників](https://remont.services/materialy/kartka-bezpeky-ses/) — картка, PDF: https://remont.services/materialy/kartka-bezpeky-ses.pdf
+- [Паспорт сонячної станції: усі дані в одному місці](https://remont.services/materialy/pasport-ses/) — паспорт, PDF: https://remont.services/materialy/pasport-ses.pdf
+- [Порівняння комерційних пропозицій на СЕС: таблиця](https://remont.services/materialy/porivniannia-propozytsii-ses/) — порівняння, PDF: https://remont.services/materialy/porivniannia-propozytsii-ses.pdf
+- [Річний планер обслуговування сонячної станції](https://remont.services/materialy/richnyi-planer-ses/) — планер, PDF: https://remont.services/materialy/richnyi-planer-ses.pdf
+- [Щоквартальний огляд сонячної станції власником](https://remont.services/materialy/chek-lyst-ohliadu-ses/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-ohliadu-ses.pdf
+- [Скільки сонячних панелей потрібно: бланк розрахунку](https://remont.services/materialy/skilky-paneley-blank/) — калькулятор, PDF: https://remont.services/materialy/skilky-paneley-blank.pdf
+- [Навантаження на інвертор: бланк підбору потужності](https://remont.services/materialy/navantazhennia-invertora/) — калькулятор, PDF: https://remont.services/materialy/navantazhennia-invertora.pdf
+- [Картка налаштувань інвертора: запишіть параметри](https://remont.services/materialy/kartka-nalashtuvan-invertora/) — картка, PDF: https://remont.services/materialy/kartka-nalashtuvan-invertora.pdf
+- [Монтаж інвертора і батареї: чек-лист для власника](https://remont.services/materialy/chek-lyst-montazhu-invertora/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-montazhu-invertora.pdf
+- [Журнал подій інвертора: помилки, відключення, налаштування](https://remont.services/materialy/zhurnal-podii-invertora/) — журнал, PDF: https://remont.services/materialy/zhurnal-podii-invertora.pdf
+- [Інвертор і щиток: картка груп і перемикань](https://remont.services/materialy/invertor-pyshchyt-kartka/) — картка, PDF: https://remont.services/materialy/invertor-pyshchyt-kartka.pdf
+- [Порядок вмикання і вимикання інвертора з батареєю](https://remont.services/materialy/poriadok-vmykannia-invertora/) — інструкція, PDF: https://remont.services/materialy/poriadok-vmykannia-invertora.pdf
+- [Як вибрати інвертор: чек-лист і порівняння моделей](https://remont.services/materialy/chek-lyst-vyboru-invertora/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-vyboru-invertora.pdf
+- [Паспорт системи резервного живлення](https://remont.services/materialy/pasport-systemy-zhyvlennia/) — паспорт, PDF: https://remont.services/materialy/pasport-systemy-zhyvlennia.pdf
+- [Річний планер обслуговування інвертора і батареї](https://remont.services/materialy/richnyi-planer-invertora/) — планер, PDF: https://remont.services/materialy/richnyi-planer-invertora.pdf
+- [Калькулятор ємності батареї: скільки Вт·год потрібно](https://remont.services/materialy/kalkuliator-yemnosti-akb/) — калькулятор, PDF: https://remont.services/materialy/kalkuliator-yemnosti-akb.pdf
+- [Картка заряду: LiFePO4, AGM, GEL](https://remont.services/materialy/kartka-zariadu-lifepo4-agm/) — картка, PDF: https://remont.services/materialy/kartka-zariadu-lifepo4-agm.pdf
+- [Безпека літієвих батарей вдома: чек-лист](https://remont.services/materialy/chek-lyst-bezpeky-litiievykh-batarei/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-bezpeky-litiievykh-batarei.pdf
+- [Інтернет без світла: картка живлення роутера](https://remont.services/materialy/internet-bez-svitla-kartka/) — картка, PDF: https://remont.services/materialy/internet-bez-svitla-kartka.pdf
+- [Журнал тесту ємності акумулятора](https://remont.services/materialy/zhurnal-testu-yemnosti/) — журнал, PDF: https://remont.services/materialy/zhurnal-testu-yemnosti.pdf
+- [Паспорт акумулятора: дані, тести, обслуговування](https://remont.services/materialy/pasport-batarei/) — паспорт, PDF: https://remont.services/materialy/pasport-batarei.pdf
+- [Вибір зарядної станції: чек-лист і порівняння](https://remont.services/materialy/chek-lyst-vyboru-zariadnoi-stantsii/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-vyboru-zariadnoi-stantsii.pdf
+- [Павербанк у літаку: пам'ятка](https://remont.services/materialy/pavebank-u-litaku-kartka/) — картка, PDF: https://remont.services/materialy/pavebank-u-litaku-kartka.pdf
+- [Електровелосипед і самокат: картка безпечного заряду](https://remont.services/materialy/e-transport-bezpeka-kartka/) — картка, PDF: https://remont.services/materialy/e-transport-bezpeka-kartka.pdf
+- [Журнал роботи батареї в сезон відключень](https://remont.services/materialy/zhurnal-tsykliv-batarei/) — журнал, PDF: https://remont.services/materialy/zhurnal-tsykliv-batarei.pdf
 
 ### Сад і бензотехніка
 
