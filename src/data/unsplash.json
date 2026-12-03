@@ -307,25 +307,5 @@
     "page": "https://commons.wikimedia.org/wiki/File:Viking_lawn_mower.jpg",
     "title": "Viking lawn mower.jpg",
     "alt": "Бензинова газонокосарка Viking на газоні"
-  },
-  "brand-stihl": {
-    "id": "1696883186987-299ff16b0cac",
-    "user": "linxphotography",
-    "alt": "Бензопила STIHL на стосі дров"
-  },
-  "brand-husqvarna": {
-    "src": "commons",
-    "w": [
-      480,
-      960,
-      1280
-    ],
-    "ratio": 0.6664,
-    "author": "Jiří Sedláček",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Chainsaw_Husqvarna_135_near_T%C5%99eb%C3%AD%C4%8D,_T%C5%99eb%C3%AD%C4%8D_District.jpg",
-    "title": "Chainsaw Husqvarna 135 near Třebíč, Třebíč District.jpg",
-    "alt": "Побутова бензопила Husqvarna 135 на траві"
   }
 }
