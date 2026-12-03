@@ -174,6 +174,68 @@
 - Шнек не крутиться або прослизає: Причина зазвичай у зчепленні або редукторі. Не продовжуйте свердлити — так руйнується редуктор.
 - Втратив потужність: Фільтр, карбюратор, знос поршневої групи — що саме, покаже діагностика.
 
+## Матерιали для друку
+
+Безкоштовні PDF A4 з логотипом і QR-кодом на статтю-джерело: [усі матеріали](https://remont.services/materialy/).
+
+### Взуття і шкіра
+
+- [Догляд за шкіряним взуттям: 4 кроки і трекер на рік](https://remont.services/materialy/doglyad-za-shkirianym-vzuttiam-chek-lyst/) — чек-лист, PDF: https://remont.services/materialy/doglyad-za-shkirianym-vzuttiam-chek-lyst.pdf
+- [Річний планер догляду за взуттям по сезонах](https://remont.services/materialy/richnyi-planer-doglyadu-za-vzuttiam/) — планер, PDF: https://remont.services/materialy/richnyi-planer-doglyadu-za-vzuttiam.pdf
+- [Інвентар взуття: усі пари, догляд і ремонти](https://remont.services/materialy/inventar-vzuttia/) — журнал, PDF: https://remont.services/materialy/inventar-vzuttia.pdf
+- [Журнал ремонтів взуття](https://remont.services/materialy/zhurnal-remontiv-vzuttia/) — журнал, PDF: https://remont.services/materialy/zhurnal-remontiv-vzuttia.pdf
+- [Пам'ятка: як доглядати за взуттям з різних матеріалів](https://remont.services/materialy/pamiatka-doglyad-za-materialamy-vzuttia/) — пам'ятка, PDF: https://remont.services/materialy/pamiatka-doglyad-za-materialamy-vzuttia.pdf
+- [Чек-лист: взуття на зберігання між сезонами](https://remont.services/materialy/chek-lyst-zberigannia-vzuttia/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-zberigannia-vzuttia.pdf
+- [Зимова картка: сніг, сіль, мокре взуття](https://remont.services/materialy/zymovyi-doglyad-vzuttia/) — картка, PDF: https://remont.services/materialy/zymovyi-doglyad-vzuttia.pdf
+- [Огляд пари: коли нести взуття до майстра](https://remont.services/materialy/ogliad-vzuttia-koly-do-maistra/) — чек-лист, PDF: https://remont.services/materialy/ogliad-vzuttia-koly-do-maistra.pdf
+- [Набір для догляду за взуттям: список покупок](https://remont.services/materialy/nabir-dlia-doglyadu-za-vzuttiam/) — список, PDF: https://remont.services/materialy/nabir-dlia-doglyadu-za-vzuttiam.pdf
+- [Шкіряний ремінець годинника: картка догляду і журнал](https://remont.services/materialy/doglyad-za-remintsem-godynnyka/) — картка, PDF: https://remont.services/materialy/doglyad-za-remintsem-godynnyka.pdf
+- [Бланк замовлення ремінця для годинника: розміри і побажання](https://remont.services/materialy/blank-zamovlennia-remintsia/) — бланк, PDF: https://remont.services/materialy/blank-zamovlennia-remintsia.pdf
+
+### Смартфони і техніка
+
+- [Паспорт пристрою: модель, IMEI, гарантія, резервні копії](https://remont.services/materialy/pasport-prystroiu/) — бланк, PDF: https://remont.services/materialy/pasport-prystroiu.pdf
+- [Журнал ремонтів і обслуговування техніки](https://remont.services/materialy/zhurnal-remontiv-tekhniky/) — журнал, PDF: https://remont.services/materialy/zhurnal-remontiv-tekhniky.pdf
+- [Батарея смартфона: звички і щомісячний трекер стану](https://remont.services/materialy/batareia-smartfona-zvychky-i-trekker/) — трекер, PDF: https://remont.services/materialy/batareia-smartfona-zvychky-i-trekker.pdf
+- [Екстрена картка: телефон упав у воду](https://remont.services/materialy/telefon-u-vodi-ekstrena-kartka/) — картка, PDF: https://remont.services/materialy/telefon-u-vodi-ekstrena-kartka.pdf
+- [Екстрена картка: залили ноутбук водою чи кавою](https://remont.services/materialy/zalyly-noutbuk-ekstrena-kartka/) — картка, PDF: https://remont.services/materialy/zalyly-noutbuk-ekstrena-kartka.pdf
+- [Чек-лист: підготувати телефон до ремонту чи відправки Новою Поштою](https://remont.services/materialy/chek-lyst-pered-remontom-telefona/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-pered-remontom-telefona.pdf
+- [Резервні копії: чек-лист і трекер на рік](https://remont.services/materialy/rezervni-kopii-trekker/) — трекер, PDF: https://remont.services/materialy/rezervni-kopii-trekker.pdf
+- [Чистка комп'ютера і ноутбука від пилу: чек-лист і журнал](https://remont.services/materialy/chystka-kompiutera-vid-pylu/) — чек-лист, PDF: https://remont.services/materialy/chystka-kompiutera-vid-pylu.pdf
+- [Річний планер обслуговування домашньої техніки](https://remont.services/materialy/richnyi-planer-obsluhovuvannia-tekhniky/) — планер, PDF: https://remont.services/materialy/richnyi-planer-obsluhovuvannia-tekhniky.pdf
+- [Здута батарея і тривожні ознаки: що робити](https://remont.services/materialy/zdutyi-akumuliator-tryvozhni-oznaky/) — картка, PDF: https://remont.services/materialy/zdutyi-akumuliator-tryvozhni-oznaky.pdf
+- [Гарантії і чеки: облік домашньої техніки](https://remont.services/materialy/garantii-i-cheky-tekhniky/) — журнал, PDF: https://remont.services/materialy/garantii-i-cheky-tekhniky.pdf
+
+### Резервне живлення
+
+- [Журнал роботи генератора: мотогодини, пальне, масло](https://remont.services/materialy/zhurnal-roboty-generatora/) — журнал, PDF: https://remont.services/materialy/zhurnal-roboty-generatora.pdf
+- [Графік ТО бензинового генератора](https://remont.services/materialy/grafik-to-generatora/) — графік то, PDF: https://remont.services/materialy/grafik-to-generatora.pdf
+- [Чек-лист перед запуском генератора](https://remont.services/materialy/chek-lyst-zapusku-generatora/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-zapusku-generatora.pdf
+- [Бланк розрахунку потужності генератора](https://remont.services/materialy/rozrakhunok-potuzhnosti-generatora/) — калькулятор, PDF: https://remont.services/materialy/rozrakhunok-potuzhnosti-generatora.pdf
+- [Картка безпеки: генератор і чадний газ](https://remont.services/materialy/kartka-bezpeky-chadnyi-gaz/) — картка, PDF: https://remont.services/materialy/kartka-bezpeky-chadnyi-gaz.pdf
+- [Генератор узимку: чек-лист підготовки](https://remont.services/materialy/zymova-pidgotovka-generatora/) — чек-лист, PDF: https://remont.services/materialy/zymova-pidgotovka-generatora.pdf
+- [Журнал пального: закупівля, заправки, витрата](https://remont.services/materialy/zhurnal-palnogo-generatora/) — журнал, PDF: https://remont.services/materialy/zhurnal-palnogo-generatora.pdf
+- [Зарядна станція і павербанки: журнал зберігання і зарядки](https://remont.services/materialy/zariadna-stantsiia-zhurnal-zberigannia/) — журнал, PDF: https://remont.services/materialy/zariadna-stantsiia-zhurnal-zberigannia.pdf
+- [Сонячні панелі: журнал чистки, огляду і виробітку](https://remont.services/materialy/soniachni-paneli-zhurnal/) — журнал, PDF: https://remont.services/materialy/soniachni-paneli-zhurnal.pdf
+- [Інвертор: щомісячний чек-лист і журнал помилок](https://remont.services/materialy/invertor-shchomisiachnyi-chek-lyst/) — чек-лист, PDF: https://remont.services/materialy/invertor-shchomisiachnyi-chek-lyst.pdf
+- [План на відключення: що живити і скільки потрібно ємності](https://remont.services/materialy/plan-na-vidkliuchennia/) — планер, PDF: https://remont.services/materialy/plan-na-vidkliuchennia.pdf
+- [Безпека павербанків і зарядних станцій: картка](https://remont.services/materialy/bezpeka-pavebankiv-kartka/) — картка, PDF: https://remont.services/materialy/bezpeka-pavebankiv-kartka.pdf
+
+### Сад і бензотехніка
+
+- [Графік ТО бензопили: перед роботою, після, щотижня, щомісяця](https://remont.services/materialy/grafik-to-benzopyly/) — графік то, PDF: https://remont.services/materialy/grafik-to-benzopyly.pdf
+- [Чек-лист перед роботою з бензопилою](https://remont.services/materialy/chek-lyst-pered-robotoiu-benzopyloiu/) — чек-лист, PDF: https://remont.services/materialy/chek-lyst-pered-robotoiu-benzopyloiu.pdf
+- [Таблиця паливної суміші 1:50, 1:40, 1:25](https://remont.services/materialy/tablytsia-palyvnoi-sumishi/) — картка, PDF: https://remont.services/materialy/tablytsia-palyvnoi-sumishi.pdf
+- [Книжка ТО бензотехніки: шаблон на кілька років](https://remont.services/materialy/knyzhka-to-benzotekhniky/) — книжка то, PDF: https://remont.services/materialy/knyzhka-to-benzotekhniky.pdf
+- [Облік ланцюгів і заточувань бензопили](https://remont.services/materialy/oblik-lantsiugiv-i-zatochuvan/) — журнал, PDF: https://remont.services/materialy/oblik-lantsiugiv-i-zatochuvan.pdf
+- [Сезонний планер садової техніки на рік](https://remont.services/materialy/sezonnyi-planer-sadovoi-tekhniky/) — планер, PDF: https://remont.services/materialy/sezonnyi-planer-sadovoi-tekhniky.pdf
+- [Консервація бензотехніки на зиму: чек-лист](https://remont.services/materialy/konservatsiia-tekhniky-na-zymu/) — чек-лист, PDF: https://remont.services/materialy/konservatsiia-tekhniky-na-zymu.pdf
+- [Газонокосарка: чек-лист перед косінням і графік ТО](https://remont.services/materialy/gazonokosarka-chek-lyst-i-to/) — чек-лист, PDF: https://remont.services/materialy/gazonokosarka-chek-lyst-i-to.pdf
+- [Тример: волосінь, котушка і редуктор — картка](https://remont.services/materialy/trymer-volosin-i-reduktor/) — картка, PDF: https://remont.services/materialy/trymer-volosin-i-reduktor.pdf
+- [Бензопила, тример чи косарка не заводиться: картка діагностики](https://remont.services/materialy/ne-zavodytsia-diagnostyka/) — картка, PDF: https://remont.services/materialy/ne-zavodytsia-diagnostyka.pdf
+- [Захисне спорядження для бензопили і тримера: чек-лист](https://remont.services/materialy/sporiadzhennia-dlia-benzopyly/) — чек-лист, PDF: https://remont.services/materialy/sporiadzhennia-dlia-benzopyly.pdf
+- [Мотобур: чек-лист безпеки і догляду](https://remont.services/materialy/motobur-chek-lyst/) — чек-лист, PDF: https://remont.services/materialy/motobur-chek-lyst.pdf
+
 ## Джерела
 
 - [Майстерня Лісовського у Facebook](https://www.facebook.com/MasterLisovskiy/)
