@@ -90,9 +90,19 @@
     "alt": "Портативний бензиновий генератор надворі"
   },
   "obsluhovuvannia-heneratora": {
-    "id": "1614447428943-52ec0bdbc7aa",
-    "user": "elimendeinagella",
-    "alt": "Деталі двигуна крупним планом"
+    "src": "commons",
+    "w": [
+      480,
+      960,
+      1280
+    ],
+    "ratio": 0.5625,
+    "author": "Petra19783",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Notstromaggregat.jpg",
+    "title": "Notstromaggregat.jpg",
+    "alt": "Інверторний генератор Honda EU20i на подвір'ї з підключеним кабелем"
   },
   "yak-chystyty-soniachni-paneli": {
     "id": "1624397640148-949b1732bb0a",
@@ -235,29 +245,68 @@
     "alt": "Бензопила STIHL на колодах"
   },
   "svc-trymery": {
-    "id": "1796184309427-f25d63b917bb",
-    "user": "davca71",
-    "alt": "Людина косить траву бензотримером"
+    "id": "1779636489744-76eb81c44925",
+    "user": "kenny_kalix",
+    "alt": "Чоловік підкошує траву тримером довкола дерева на подвір'ї"
   },
   "svc-hazonokosarky": {
-    "id": "1780419748459-075ce111534a",
-    "user": "kenny_kalix",
-    "alt": "Чоловік косить газон бензиновою газонокосаркою"
+    "src": "commons",
+    "w": [
+      480,
+      960,
+      1280
+    ],
+    "ratio": 0.6711,
+    "author": "Charles & Hudson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_mowers.jpg",
+    "title": "Husqvarna mowers.jpg",
+    "alt": "Бензинові газонокосарки Husqvarna на траві"
   },
   "yak-zberihaty-benzotekhniku-mizh-sezonamy": {
-    "id": "1700317899550-610efa46cb7d",
-    "user": "flaxes",
-    "alt": "Бензопила на верстаті в майстерні"
+    "src": "commons",
+    "w": [
+      480,
+      960
+    ],
+    "ratio": 0.75,
+    "author": "dvs",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Husqvarna_350_chainsaw.jpg",
+    "title": "Husqvarna 350 chainsaw.jpg",
+    "alt": "Бензопила Husqvarna 350 на верстаті поруч із мастилом і рукавицями"
   },
   "svc-motobury": {
-    "id": "1789122079737-b7683bc00ad2",
-    "user": "vikram_rathod",
-    "alt": "Шнековий бур для ґрунту"
+    "src": "commons",
+    "w": [
+      480,
+      960,
+      1280
+    ],
+    "ratio": 0.9602,
+    "author": "Robbie Morrison (RobbieIanMorrison)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pflanzfuchs_earth_auger_in_Mecklenburg-Vorpommern.jpg",
+    "title": "Pflanzfuchs earth auger in Mecklenburg-Vorpommern.jpg",
+    "alt": "Чоловік бурить ямку в саду ручним мотобуром"
   },
   "svc-prodazh": {
-    "id": "1458245201577-fc8a130b8829",
-    "user": "danielwatsondesign",
-    "alt": "Бензинова газонокосарка на траві крупним планом"
+    "src": "commons",
+    "w": [
+      480,
+      960,
+      1280
+    ],
+    "ratio": 0.8133,
+    "author": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Viking_lawn_mower.jpg",
+    "title": "Viking lawn mower.jpg",
+    "alt": "Бензинова газонокосарка Viking на газоні"
   },
   "brand-stihl": {
     "id": "1696883186987-299ff16b0cac",
@@ -265,8 +314,18 @@
     "alt": "Бензопила STIHL на стосі дров"
   },
   "brand-husqvarna": {
-    "id": "1708346061362-821b049acf48",
-    "user": "rkkuva",
-    "alt": "Бензопила Husqvarna на колоді в снігу"
+    "src": "commons",
+    "w": [
+      480,
+      960,
+      1280
+    ],
+    "ratio": 0.6664,
+    "author": "Jiří Sedláček",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chainsaw_Husqvarna_135_near_T%C5%99eb%C3%AD%C4%8D,_T%C5%99eb%C3%AD%C4%8D_District.jpg",
+    "title": "Chainsaw Husqvarna 135 near Třebíč, Třebíč District.jpg",
+    "alt": "Побутова бензопила Husqvarna 135 на траві"
   }
 }
