@@ -23,6 +23,10 @@ const rating = g.rating.toFixed(1).replace('.', ',');
 const cats = m.categories;
 const articles = (await getArticles()).filter((e) => (cats as readonly string[]).includes(e.data.category)).slice(0, 6);
 const services = servicesOf('dmytro');
+const brands = [
+  { name: 'STIHL', text: 'Бензопили, бензокоси, мотобури', ph: photoFor('brand-stihl', 640, 0.75)! },
+  { name: 'Husqvarna', text: 'Бензопили, тримери, газонокосарки', ph: photoFor('brand-husqvarna', 640, 0.75)! },
+];
 
 const faq = [
   {
@@ -32,6 +36,10 @@ const faq = [
   {
     q: 'Яку техніку ремонтує майстер?',
     a: 'Генератори (бензинові та інверторні), бензокоси (тримери), газонокосарки, мотобури і бензопили. Якщо вашої техніки немає в переліку — зателефонуйте й назвіть модель.',
+  },
+  {
+    q: 'З якими марками працює майстер?',
+    a: 'Здебільшого зі STIHL і Husqvarna — бензопили, бензокоси, мотобури, газонокосарки. Техніку інших марок теж беруть: назвіть модель телефоном.',
   },
   {
     q: 'Чи можна купити вживану техніку?',
@@ -58,7 +66,7 @@ const jsonld = [
     '@id': site.url + path + '#business',
     name: g.placeName,
     alternateName: m.name,
-    description: 'Ремонт бензинової техніки в Ірпені: генератори, бензокоси, газонокосарки, мотобури, бензопили. Продаж якісної вживаної техніки з Європи.',
+    description: 'Ремонт бензинової техніки в Ірпені: генератори, бензокоси, газонокосарки, мотобури, бензопили, здебільшого STIHL і Husqvarna. Продаж якісної вживаної техніки з Європи.',
     url: site.url + path,
     telephone: m.phone,
     image: cover.og,
@@ -95,8 +103,8 @@ const jsonld = [
 ];
 ---
 <Base
-  title="Ремонт генераторів і бензотехніки в Ірпені — майстер Дмитро"
-  description={`Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил. Продаж б/в техніки з Європи. Ірпінь, ${g.address.street}, щодня 09:00–18:00. ★ ${rating} (${g.reviewCount} відгуків).`}
+  title="Ремонт генераторів і бензотехніки STIHL, Husqvarna в Ірпені — майстер Дмитро"
+  description={`Ремонт генераторів, бензокос, газонокосарок, мотобурів і бензопил STIHL, Husqvarna. Продаж б/в техніки з Європи. Ірпінь, ${g.address.street}, щодня 09:00–18:00. ★ ${rating} (${g.reviewCount} відгуків).`}
   ogImage={cover.og}
   jsonld={jsonld}
   call={{ phone: m.phone, label: 'Зателефонувати майстру Дмитру' }}
@@ -133,6 +141,7 @@ const jsonld = [
       tabs={[
         { href: '#ohliad', label: 'Огляд' },
         { href: '#poslugy', label: 'Послуги' },
+        { href: '#brendy', label: 'Марки' },
         { href: '#vidguky', label: 'Відгуки' },
         { href: '#kontakty', label: 'Контакти' },
         { href: '#porady', label: 'Поради' },
@@ -159,6 +168,7 @@ const jsonld = [
         <a class="fact" href={`tel:${m.phone}`}><Icon name="call" size={22} /><b>063 643 33 83</b><span>Телефон</span></a>
         <a class="fact" href={paths.remontCat('heneratory')}><Icon name="fuel" size={22} /><b>Генератори</b><span>Бензинові, інверторні</span></a>
         <a class="fact" href={paths.remontCat('benzotekhnika')}><Icon name="saw" size={22} /><b>Бензотехніка</b><span>Коси, косарки, мотобури, пили</span></a>
+        <a class="fact" href="#brendy"><Icon name="saw" size={22} /><b>STIHL, Husqvarna</b><span>Основні марки</span></a>
         <a class="fact" href="#poslugy"><Icon name="star" size={22} /><b>Б/в з Європи</b><span>Продаж техніки</span></a>
       </div>
     </section>
@@ -169,7 +179,20 @@ const jsonld = [
       {services.map((s) => <ServiceCard service={s} />)}
     </section>
 
-    <p class="lead panel intro">Майстер Дмитро в Ірпені ремонтує бензинову техніку — генератори, бензокоси, газонокосарки, мотобури, бензопили — і продає якісну вживану техніку з Європи. Пояснює, що зламалось і як користуватися технікою далі, а ціну називає після діагностики.</p>
+    <section class="panel" id="brendy" aria-labelledby="br-h">
+      <h2 id="br-h"><Icon name="saw" /> Марки, з якими працює</h2>
+      <p class="panel__sub">здебільшого STIHL і Husqvarna · інші марки — уточнюйте телефоном</p>
+      <div class="brands">
+        {brands.map((b) => (
+          <figure class="brand">
+            <img src={b.ph.src} srcset={b.ph.srcset} sizes="(min-width: 700px) 320px, 50vw" width="640" height="480" alt={b.ph.alt} loading="lazy" decoding="async" />
+            <figcaption><b>{b.name}</b><span>{b.text}</span><small>Фото: <a href={b.ph.profile} rel="noopener">{b.ph.credit}</a> / Unsplash</small></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <p class="lead panel intro">Майстер Дмитро в Ірпені ремонтує бензинову техніку — генератори, бензокоси, газонокосарки, мотобури, бензопили, здебільшого STIHL і Husqvarna — і продає якісну вживану техніку з Європи. Пояснює, що зламалось і як користуватися технікою далі, а ціну називає після діагностики.</p>
 
     <section class="panel" id="vidguky" aria-labelledby="rv-h">
       <h2 id="rv-h"><Icon name="star" /> Відгуки клієнтів</h2>
@@ -252,4 +275,12 @@ const jsonld = [
   .row-q[open] summary::after { content: '–'; }
   .row-q p { margin: 10px 0 0; color: #555; }
   .panel__sub a { color: var(--ink); }
+  .brands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .brand { margin: 0; background: var(--soft); border-radius: 20px; overflow: hidden; }
+  .brand img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .brand figcaption { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px; }
+  .brand b { font-size: 17px; letter-spacing: .02em; }
+  .brand span { font-size: 13px; color: #5f5f5f; }
+  .brand small { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .brand small a { color: inherit; }
 </style>
