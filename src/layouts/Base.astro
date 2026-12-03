@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/inter';
 import Icon from '../components/Icon.astro';
+import CallbackDialog from '../components/CallbackDialog.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../lib/site';
 import { sections, categoriesIn, categories } from '../lib/categories';
 import { paths } from '../lib/paths';
@@ -48,11 +50,7 @@ const dock = [
 </head>
 <body class:list={{ 'is-wide': wide }}>
   <a class="skip" href="#main">До змісту</a>
-  <header class="wrap top">
-    <a class="logo" href="/" aria-label="remont.services — на головну">r</a>
-    <span class="today" data-today>remont.services · Київ</span>
-    <a class="top__link" href={paths.remont}>Ремонт</a>
-  </header>
+  <SiteHeader />
 
   <main id="main"><slot /></main>
 
@@ -74,6 +72,8 @@ const dock = [
     <p class="muted credit">design <a href="https://ftr.media" rel="noopener">ftr.media</a></p>
   </footer>
 
+  <CallbackDialog />
+
   <nav class="dock" aria-label="Швидка навігація">
     {dock.map((d) => (
       <a href={d.href} class:list={['dock__btn', { 'is-active': d.match(path) }]} aria-label={d.label} aria-current={d.match(path) ? 'page' : undefined}>
@@ -89,12 +89,6 @@ const dock = [
 
   <script is:inline>
     (function () {
-      var el = document.querySelector('[data-today]');
-      if (!el) return;
-      try {
-        var s = new Date().toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
-      } catch (e) {}
       var g = document.querySelector('[data-greet]');
       if (g) {
         var h = new Date().getHours();
@@ -131,6 +125,7 @@ const dock = [
   .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 30; border-radius: 999px; }
 
   /* top bar */
+  html { scroll-padding-top: 72px; }
   .top { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 6px; }
   .logo { width: 40px; height: 40px; border: 1.6px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 700; text-decoration: none; font-size: 17px; }
   .today { text-align: center; font-size: 13px; color: var(--muted); font-weight: 500; }
@@ -190,7 +185,7 @@ const dock = [
   .rail { order: 2; display: grid; gap: 8px; align-content: start; }
   @media (min-width: 980px) {
     .layout { grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
-    .rail { order: 0; position: sticky; top: 16px; margin-top: 18px; }
+    .rail { order: 0; position: sticky; top: 76px; margin-top: 18px; }
     .layout > .col { max-width: 790px; }
   }
   .rail .panel { padding: 20px 18px; margin: 0; }
