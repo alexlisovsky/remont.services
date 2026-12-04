@@ -20,6 +20,12 @@ import imgShoe from '../assets/home/vzuttia-proshyvka-rantu.jpg';
 import imgStraps from '../assets/home/remintsi-z-pitona.jpg';
 import imgPhone from '../assets/home/smartfon-remont-platy.jpg';
 import imgGen from '../assets/maistry/dmytro-husqvarna-545.jpg';
+import imgHen from '../assets/dmytro/henerator-husqvarna.jpg';
+import imgPyla from '../assets/dmytro/benzopyla-husqvarna-353.jpg';
+import imgKosa from '../assets/dmytro/benzokosa-trymer.jpg';
+import imgOfis from '../assets/maistry/atrium-pro-ofis.jpg';
+import imgPatina from '../assets/remont-vzuttia/oxfords-patyna-syni.jpg';
+import { photoFor } from '../lib/unsplash';
 
 const articles = await getArticles();
 const fresh = await latest(6);
@@ -37,16 +43,33 @@ const catalog = sections.map((sec) => ({
   }),
 }));
 const r = (v: number) => v.toFixed(1).replace('.', ',');
-type Svc = { href: string; img: ImageMetadata; alt: string; title: string; who: string; meta: string; badge?: string; rating?: string };
+type Svc = { href: string; img?: ImageMetadata; ph?: string; alt?: string; title: string; who: string; meta: string; badge?: string; rating?: string; soon?: boolean };
+const ra = `${r(ga.rating)} (${ga.reviewCount})`, rl = `${r(g.rating)} (${g.reviewCount})`, rd = `${r(gd.rating)} (${gd.reviewCount})`;
+const atrium = paths.master('atrium-pro'), lis = paths.master('maisternia-lisovskoho'), dm = paths.master('dmytro');
 const kyiv: Svc[] = [
-  { href: paths.remontCat('pryntery'), img: imgPrinter, alt: 'Кольоровий лазерний МФУ на стійці', title: 'Заправка картриджів і ремонт принтерів', who: 'Атріум-ПРО · Берестейський просп.', meta: 'кур’єр по Києву · з 2005 року', badge: 'Новий сервіс', rating: `${r(ga.rating)} (${ga.reviewCount})` },
-  { href: paths.remontCat('vzuttia'), img: imgShoe, alt: 'Майстер прошиває рант черевика вручну', title: 'Ремонт взуття', who: 'Майстерня Лісовського · Нестерова, 3', meta: 'набійки, підошви, реставрація, патина', badge: 'Улюблене клієнтів', rating: `${r(g.rating)} (${g.reviewCount})` },
-  { href: paths.remontCat('remintsi'), img: imgStraps, alt: 'Ремінці для годинника зі шкіри пітона', title: 'Ремінці для годинників', who: 'Майстерня Лісовського', meta: 'крокодил і пітон, під вашу застібку', rating: `${r(g.rating)} (${g.reviewCount})` },
+  { href: paths.remontCat('pryntery'), img: imgPrinter, alt: 'Кольоровий лазерний МФУ на стійці', title: 'Заправка картриджів і ремонт принтерів', who: 'Атріум-ПРО · Берестейський просп.', meta: 'кур’єр по Києву · з 2005 року', badge: 'Новий сервіс', rating: ra },
+  { href: paths.remontCat('vzuttia'), img: imgShoe, alt: 'Майстер прошиває рант черевика вручну', title: 'Ремонт взуття', who: 'Майстерня Лісовського · Нестерова, 3', meta: 'набійки, підошви, прошивка', badge: 'Улюблене клієнтів', rating: rl },
+  { href: paths.remontCat('remintsi'), img: imgStraps, alt: 'Ремінці для годинника зі шкіри пітона', title: 'Ремінці для годинників', who: 'Майстерня Лісовського', meta: 'крокодил і пітон, під вашу застібку', rating: rl },
+  { href: atrium + '#posluha-obsluhovuvannia', img: imgOfis, alt: 'Приймальня сервісного центру Атріум-ПРО', title: 'Обслуговування офісної техніки', who: 'Атріум-ПРО', meta: 'принтери й МФУ для офісів і мереж', rating: ra },
+  { href: lis + '#posluha-restavratsiia', img: imgPatina, alt: 'Сині оксфорди після фарбування і патини', title: 'Реставрація і патина', who: 'Майстерня Лісовського', meta: 'фарбування шкіри, подряпини, колір', rating: rl },
+  { href: atrium + '#posluha-remont-mfu', ph: 'svc-remont-mfu', title: 'Ремонт МФУ і копірів', who: 'Атріум-ПРО', meta: 'A4, A3, підлогові апарати', rating: ra },
 ];
 const remote: Svc[] = [
-  { href: paths.remontCat('smartfony'), img: imgPhone, alt: 'Розібраний смартфон і викрутка на столі майстра', title: 'Ремонт смартфонів', who: 'Майстер Едуард', meta: 'складна пайка, після води · Нова Пошта' },
-  { href: paths.remontCat('heneratory'), img: imgGen, alt: 'Бензопила Husqvarna у майстерні Дмитра', title: 'Генератори і бензотехніка', who: 'Майстер Дмитро · Ірпінь', meta: 'генератори, бензокоси, пили, мотобури', rating: `${r(gd.rating)} (${gd.reviewCount})` },
+  { href: paths.posluha('dmytro', 'remont-benzopyl'), img: imgPyla, alt: 'Бензопила Husqvarna 353 на колодах', title: 'Ремонт бензопил', who: 'Майстер Дмитро · Ірпінь', meta: 'STIHL, Husqvarna та інші', badge: 'Окрема послуга', rating: rd },
+  { href: paths.posluha('dmytro', 'remont-benzokos'), img: imgKosa, alt: 'Садівник косить траву бензокосою', title: 'Ремонт бензокос і тримерів', who: 'Майстер Дмитро · Ірпінь', meta: 'після зими, редуктор, котушка', rating: rd },
+  { href: paths.posluha('dmytro', 'remont-benzynovykh-heneratoriv'), img: imgHen, alt: 'Бензиновий генератор Husqvarna на траві', title: 'Ремонт бензинових генераторів', who: 'Майстер Дмитро · Ірпінь', meta: 'не заводиться, немає напруги, ТО', rating: rd },
+  { href: paths.remontCat('smartfony'), img: imgPhone, alt: 'Розібраний смартфон і викрутка на столі майстра', title: 'Ремонт смартфонів', who: 'Майстер Едуард · Нова Пошта', meta: 'складна пайка, після води' },
+  { href: dm + '#posluha-hazonokosarky', ph: 'svc-hazonokosarky', title: 'Газонокосарки і мотобури', who: 'Майстер Дмитро · Ірпінь', meta: 'двигун, привід, ніж, редуктор', rating: rd },
+  { href: dm + '#posluha-prodazh', img: imgGen, alt: 'Бензопила Husqvarna 545 після роботи', title: 'Б/в бензотехніка з Європи', who: 'Майстер Дмитро · Ірпінь', meta: 'перевірена майстром · наявність телефоном' },
 ];
+const soonCards: Svc[] = ([
+  ['soniachni-paneli', 'dehradatsiia-soniachnykh-paneley'],
+  ['invertory', 'bezpechne-vymknennia-invertora'],
+  ['batarei', 'batareia-12-24-48-v'],
+  ['pk', 'yak-pochystyty-kompiuter-vid-pylu'],
+  ['planshety', 'yak-dohliadaty-za-planshetom'],
+] as const).map(([k, ph]) => ({ href: paths.poradyCat(k), ph, title: categories[k].repair, who: 'майстер — скоро', meta: `${porad(countBy(k))} з догляду і ремонту`, soon: true }));
+const cardImg = (c: Svc) => (c.ph ? photoFor(c.ph, 480, 1) : null);
 
 const jsonld = [
   {
@@ -111,31 +134,66 @@ const jsonld = [
     <section class="svc" aria-labelledby="svc-kyiv">
       <h2 id="svc-kyiv" class="svc__h">Київ: сервіси поруч</h2>
       <div class="svc__grid">
-        {kyiv.map((c, i) => (
-          <a class="sc" href={c.href}>
-            <span class="sc__media">
-              <Image src={c.img} alt={c.alt} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading={i < 2 ? 'eager' : 'lazy'} />
-              {c.badge && <span class="sc__badge">{c.badge}</span>}
-            </span>
-            <span class="sc__title">{c.title}</span>
-            <span class="sc__who">{c.who}</span>
-            <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
-          </a>
-        ))}
+        {kyiv.map((c, i) => {
+          const ph = cardImg(c);
+          return (
+            <a class:list={['sc', { 'sc--soon': c.soon }]} href={c.href}>
+              <span class="sc__media">
+                {c.img ? <Image src={c.img} alt={c.alt ?? ''} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading={i < 2 ? 'eager' : 'lazy'} />
+                  : ph && <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 900px) 240px, 50vw" width="480" height="480" alt={ph.alt} loading="lazy" decoding="async" />}
+                {c.badge && <span class="sc__badge">{c.badge}</span>}
+                {c.soon && <span class="sc__badge sc__badge--soon">Шукаємо майстра</span>}
+              </span>
+              <span class="sc__title">{c.title}</span>
+              <span class="sc__who">{c.who}</span>
+              <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
+            </a>
+          );
+        })}
       </div>
     </section>
 
     <section class="svc" aria-labelledby="svc-np">
-      <h2 id="svc-np" class="svc__h">Ірпінь і Нова Пошта</h2>
+      <h2 id="svc-np" class="svc__h">Ірпінь і Нова Пошта <span class="svc__note">бензотехніка і смартфони</span></h2>
       <div class="svc__grid">
-        {remote.map((c) => (
-          <a class="sc" href={c.href}>
-            <span class="sc__media"><Image src={c.img} alt={c.alt} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading="lazy" /></span>
-            <span class="sc__title">{c.title}</span>
-            <span class="sc__who">{c.who}</span>
-            <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
-          </a>
-        ))}
+        {remote.map((c, i) => {
+          const ph = cardImg(c);
+          return (
+            <a class:list={['sc', { 'sc--soon': c.soon }]} href={c.href}>
+              <span class="sc__media">
+                {c.img ? <Image src={c.img} alt={c.alt ?? ''} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading={'lazy'} />
+                  : ph && <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 900px) 240px, 50vw" width="480" height="480" alt={ph.alt} loading="lazy" decoding="async" />}
+                {c.badge && <span class="sc__badge">{c.badge}</span>}
+                {c.soon && <span class="sc__badge sc__badge--soon">Шукаємо майстра</span>}
+              </span>
+              <span class="sc__title">{c.title}</span>
+              <span class="sc__who">{c.who}</span>
+              <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="svc" aria-labelledby="svc-soon">
+      <h2 id="svc-soon" class="svc__h">Скоро на remont.services <span class="svc__note">поки — поради</span></h2>
+      <div class="svc__grid">
+        {soonCards.map((c, i) => {
+          const ph = cardImg(c);
+          return (
+            <a class:list={['sc', { 'sc--soon': c.soon }]} href={c.href}>
+              <span class="sc__media">
+                {c.img ? <Image src={c.img} alt={c.alt ?? ''} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading={'lazy'} />
+                  : ph && <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 900px) 240px, 50vw" width="480" height="480" alt={ph.alt} loading="lazy" decoding="async" />}
+                {c.badge && <span class="sc__badge">{c.badge}</span>}
+                {c.soon && <span class="sc__badge sc__badge--soon">Шукаємо майстра</span>}
+              </span>
+              <span class="sc__title">{c.title}</span>
+              <span class="sc__who">{c.who}</span>
+              <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
+            </a>
+          );
+        })}
       </div>
     </section>
 
@@ -219,6 +277,8 @@ const jsonld = [
   .all__sub { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px 44px; }
   .all__sub a { white-space: nowrap; font-size: 12px; background: var(--soft); border-radius: 999px; padding: 3px 9px; text-decoration: none; color: var(--ink); }
   .all__sub a:hover { background: #e6e6e6; }
+  .sc__badge--soon { background: #111; color: #fff; }
+  .sc--soon .sc__media img { filter: saturate(.75); }
   .sc__meta b { color: var(--ink); font-weight: 600; }
   .more .btn { background: var(--soft); width: 100%; }
   .row__ic { font-weight: 700; font-size: 14px; }
