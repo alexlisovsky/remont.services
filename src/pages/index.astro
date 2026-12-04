@@ -3,17 +3,37 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getArticles, latest } from '../lib/articles';
+import type { ImageMetadata } from 'astro';
 import { paths } from '../lib/paths';
 import gd from '../data/dmytro-google.json';
 import { hasMaster } from '../lib/masters';
 import { site } from '../lib/site';
 import { categories, categoryKeys } from '../lib/categories';
 import g from '../data/lisovskyi-google.json';
+import ga from '../data/atrium-google.json';
+import { Image } from 'astro:assets';
+import { masters } from '../lib/masters';
+import imgPrinter from '../assets/home/kartrydzhi-lazernyi-mfu.jpg';
+import imgShoe from '../assets/home/vzuttia-proshyvka-rantu.jpg';
+import imgStraps from '../assets/home/remintsi-z-pitona.jpg';
+import imgPhone from '../assets/home/smartfon-remont-platy.jpg';
+import imgGen from '../assets/maistry/dmytro-husqvarna-545.jpg';
 
 const articles = await getArticles();
 const fresh = await latest(6);
 const countBy = (k: string) => articles.filter((a) => a.data.category === k).length;
 const topicTiles = categoryKeys.filter((k) => !hasMaster(k));
+const r = (v: number) => v.toFixed(1).replace('.', ',');
+type Svc = { href: string; img: ImageMetadata; alt: string; title: string; who: string; meta: string; badge?: string; rating?: string };
+const kyiv: Svc[] = [
+  { href: paths.remontCat('pryntery'), img: imgPrinter, alt: 'Кольоровий лазерний МФУ на стійці', title: 'Заправка картриджів і ремонт принтерів', who: 'Атріум-ПРО · Берестейський просп.', meta: 'кур’єр по Києву · з 2005 року', badge: 'Новий сервіс', rating: `${r(ga.rating)} (${ga.reviewCount})` },
+  { href: paths.remontCat('vzuttia'), img: imgShoe, alt: 'Майстер прошиває рант черевика вручну', title: 'Ремонт взуття', who: 'Майстерня Лісовського · Нестерова, 3', meta: 'набійки, підошви, реставрація, патина', badge: 'Улюблене клієнтів', rating: `${r(g.rating)} (${g.reviewCount})` },
+  { href: paths.remontCat('remintsi'), img: imgStraps, alt: 'Ремінці для годинника зі шкіри пітона', title: 'Ремінці для годинників', who: 'Майстерня Лісовського', meta: 'крокодил і пітон, під вашу застібку', rating: `${r(g.rating)} (${g.reviewCount})` },
+];
+const remote: Svc[] = [
+  { href: paths.remontCat('smartfony'), img: imgPhone, alt: 'Розібраний смартфон і викрутка на столі майстра', title: 'Ремонт смартфонів', who: 'Майстер Едуард', meta: 'складна пайка, після води · Нова Пошта' },
+  { href: paths.remontCat('heneratory'), img: imgGen, alt: 'Бензопила Husqvarna у майстерні Дмитра', title: 'Генератори і бензотехніка', who: 'Майстер Дмитро · Ірпінь', meta: 'генератори, бензокоси, пили, мотобури', rating: `${r(gd.rating)} (${gd.reviewCount})` },
+];
 
 const jsonld = [
   {
@@ -22,7 +42,7 @@ const jsonld = [
     name: site.name,
     url: site.url + '/',
     inLanguage: 'uk',
-    description: 'Перевірені майстри з ремонту в Києві і поради з догляду за взуттям, технікою та автономним живленням.',
+    description: 'Перевірені майстри з ремонту в Києві: заправка картриджів і ремонт принтерів, ремонт взуття і ремінців, смартфонів, генераторів. Поради з догляду за речами.',
     publisher: { '@type': 'Organization', name: site.name, url: site.url + '/', logo: { '@type': 'ImageObject', url: site.url + '/logo.png', width: 600, height: 248 } },
   },
   {
@@ -30,18 +50,20 @@ const jsonld = [
     '@type': 'ItemList',
     name: 'Сервіси remont.services',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Ремонт взуття', url: site.url + paths.remontCat('vzuttia') },
-      { '@type': 'ListItem', position: 2, name: 'Ремонт смартфонів', url: site.url + paths.remontCat('smartfony') },
-      { '@type': 'ListItem', position: 3, name: 'Ремонт генераторів і бензотехніки', url: site.url + paths.remontCat('heneratory') },
-      { '@type': 'ListItem', position: 4, name: 'Поради з догляду та ремонту', url: site.url + '/porady/' },
-      { '@type': 'ListItem', position: 5, name: 'Матеріали для друку', url: site.url + '/materialy/' },
+      { '@type': 'ListItem', position: 1, name: 'Заправка картриджів і ремонт принтерів', url: site.url + paths.remontCat('pryntery') },
+      { '@type': 'ListItem', position: 2, name: 'Ремонт взуття', url: site.url + paths.remontCat('vzuttia') },
+      { '@type': 'ListItem', position: 3, name: 'Ремінці для годинників', url: site.url + paths.remontCat('remintsi') },
+      { '@type': 'ListItem', position: 4, name: 'Ремонт смартфонів', url: site.url + paths.remontCat('smartfony') },
+      { '@type': 'ListItem', position: 5, name: 'Ремонт генераторів і бензотехніки', url: site.url + paths.remontCat('heneratory') },
+      { '@type': 'ListItem', position: 6, name: 'Поради з догляду та ремонту', url: site.url + '/porady/' },
+      { '@type': 'ListItem', position: 7, name: 'Матеріали для друку', url: site.url + '/materialy/' },
     ],
   },
 ];
 ---
 <Base
   title="remont.services — ремонт у Києві і поради з догляду за речами"
-  description="Ремонт взуття і ремінців для годинників, складна пайка смартфонів, ремонт генераторів і бензотехніки, поради з догляду за планшетами, ПК, генераторами, сонячними панелями, інверторами і батареями."
+  description="Заправка картриджів і ремонт принтерів, ремонт взуття і ремінців для годинників, складна пайка смартфонів, ремонт генераторів і бензотехніки, поради з догляду за планшетами, ПК, генераторами, сонячними панелями, інверторами і батареями."
   jsonld={jsonld}
   wide
 >
@@ -64,7 +86,7 @@ const jsonld = [
     <h1 class="hello"><span class="grey" data-greet>Добрий день,</span>що полагодимо сьогодні?</h1>
     <ul class="chips">
       <li class="chip">Київ</li>
-      <li class="chip">2 майстри</li>
+      <li class="chip">{masters.length} сервіси</li>
       <li class="chip">{articles.length} порад</li>
       <li class="chip">без посередників</li>
     </ul>
@@ -73,37 +95,40 @@ const jsonld = [
       <span class="meta">як це працює</span>
     </a>
 
-    <section aria-labelledby="svc-h">
-      <h2 id="svc-h" class="sr">Сервіси</h2>
+    <section class="svc" aria-labelledby="svc-kyiv">
+      <h2 id="svc-kyiv" class="svc__h">Київ: сервіси поруч</h2>
+      <div class="svc__grid">
+        {kyiv.map((c, i) => (
+          <a class="sc" href={c.href}>
+            <span class="sc__media">
+              <Image src={c.img} alt={c.alt} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading={i < 2 ? 'eager' : 'lazy'} />
+              {c.badge && <span class="sc__badge">{c.badge}</span>}
+            </span>
+            <span class="sc__title">{c.title}</span>
+            <span class="sc__who">{c.who}</span>
+            <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="svc" aria-labelledby="svc-np">
+      <h2 id="svc-np" class="svc__h">Ірпінь і Нова Пошта</h2>
+      <div class="svc__grid">
+        {remote.map((c) => (
+          <a class="sc" href={c.href}>
+            <span class="sc__media"><Image src={c.img} alt={c.alt} widths={[320, 480, 640]} sizes="(min-width: 900px) 240px, 50vw" loading="lazy" /></span>
+            <span class="sc__title">{c.title}</span>
+            <span class="sc__who">{c.who}</span>
+            <span class="sc__meta">{c.rating && <b>★ {c.rating}</b>}{c.rating && ' · '}{c.meta}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="topics-h">
+      <h2 id="topics-h" class="svc__h">Поради за темами <span class="svc__note">майстер — скоро</span></h2>
       <div class="tiles">
-        <a class="tile tile--wide tile--yellow" href={paths.remontCat('vzuttia')}>
-          <span class="tile__label">Майстерня Лісовського</span>
-          <span class="dot dot--on" aria-hidden="true"></span>
-          <Icon name="shoe" size={26} />
-          <span class="tile__value">Ремонт взуття</span>
-          <span class="tile__sub">★ {g.rating.toFixed(1).replace('.', ',')} · {g.reviewCount} відгуків · вул. Петра Нестерова, 3</span>
-        </a>
-        <a class="tile" href={paths.remontCat('smartfony')}>
-          <span class="tile__label">Майстер Едуард</span>
-          <span class="dot dot--on" aria-hidden="true"></span>
-          <Icon name="phone" />
-          <span class="tile__value">Смартфони</span>
-          <span class="tile__sub">складна пайка, після води · Нова Пошта</span>
-        </a>
-        <a class="tile" href={paths.remontCat('remintsi')}>
-          <span class="tile__label">Майстерня Лісовського</span>
-          <span class="dot dot--on" aria-hidden="true"></span>
-          <Icon name="watch" />
-          <span class="tile__value">Ремінці</span>
-          <span class="tile__sub">крокодил і пітон, під вашу застібку</span>
-        </a>
-        <a class="tile tile--wide tile--pink" href={paths.remontCat('heneratory')}>
-          <span class="tile__label">Майстер Дмитро · Ірпінь</span>
-          <span class="dot dot--on" aria-hidden="true"></span>
-          <Icon name="fuel" />
-          <span class="tile__value">Генератори і бензотехніка</span>
-          <span class="tile__sub">★ {gd.rating.toFixed(1).replace('.', ',')} · {gd.reviewCount} відгуків · бензокоси, косарки, мотобури, пили</span>
-        </a>
         {topicTiles.map((k) => {
           const c = categories[k];
           return (
@@ -146,6 +171,20 @@ const jsonld = [
   .seg .chip.is-on { background: var(--ink); color: #fff; }
   .row[hidden] { display: none; }
   .more { margin: 14px 0 0; }
+  .svc { margin: 6px 0 18px; }
+  .svc__h { font-size: 20px; letter-spacing: -.01em; margin: 8px 2px 12px; display: flex; align-items: baseline; gap: 10px; }
+  .svc__note { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .svc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  @media (min-width: 900px) { .svc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sc { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--ink); }
+  .sc__media { position: relative; display: block; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--soft); margin-bottom: 8px; }
+  .sc__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .sc:hover .sc__media img { transform: scale(1.03); }
+  .sc__badge { position: absolute; top: 10px; left: 10px; background: #fff; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .sc__title { font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .sc__who { font-size: 13.5px; color: #5f5f5f; }
+  .sc__meta { font-size: 13px; color: var(--muted); }
+  .sc__meta b { color: var(--ink); font-weight: 600; }
   .more .btn { background: var(--soft); width: 100%; }
   .row__ic { font-weight: 700; font-size: 14px; }
 </style>
