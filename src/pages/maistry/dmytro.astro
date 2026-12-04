@@ -15,6 +15,7 @@ import { masterByKey } from '../../lib/masters';
 import { photoFor } from '../../lib/unsplash';
 import { site } from '../../lib/site';
 import g from '../../data/dmytro-google.json';
+import { poslugy } from '../../data/dmytro-poslugy';
 import coverImg from '../../assets/maistry/dmytro-husqvarna-545.jpg';
 
 const m = masterByKey('dmytro');
@@ -87,7 +88,7 @@ const jsonld = [
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Послуги майстра',
-      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })),
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, ...(poslugy.find((p) => p.serviceId === s.id) ? { url: site.url + paths.posluha(m.slug, poslugy.find((p) => p.serviceId === s.id)!.slug) } : {}) } })),
     },
   },
   {
@@ -176,6 +177,9 @@ const jsonld = [
     <section class="panel" id="poslugy" aria-labelledby="svc-h">
       <h2 id="svc-h"><Icon name="list" /> Усі послуги</h2>
       <p class="panel__sub">вашої техніки немає — зателефонуйте · розділи: {cats.map((c, i) => <>{i > 0 && ', '}<a href={paths.remontCat(c)}>{categories[c].repair.toLowerCase()}</a></>)}</p>
+      <ul class="chips svc-links">
+        {poslugy.map((p) => <li><a class="chip" href={paths.posluha(m.slug, p.slug)}>{p.name.replace(/ \(.*\)/, '')} <Icon name="arrow" size={13} /></a></li>)}
+      </ul>
       <ServiceList services={services} />
     </section>
 
@@ -262,4 +266,6 @@ const jsonld = [
   .row-q[open] summary::after { content: '–'; }
   .row-q p { margin: 10px 0 0; color: #555; }
   .panel__sub a { color: var(--ink); }
+  .svc-links { margin: 8px 0 4px; }
+  .svc-links .chip { display: inline-flex; align-items: center; gap: 4px; background: var(--soft); border: 0; text-decoration: none; color: var(--ink); font-weight: 600; }
 </style>
