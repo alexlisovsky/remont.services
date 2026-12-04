@@ -8,6 +8,7 @@ export const paths = {
   remontCat: (k: CategoryKey) => `/remont/${categories[k].slug}/`,
   maistry: '/maistry/',
   master: (slug: string) => `/maistry/${slug}/`,
+  posluha: (master: string, slug: string) => `/maistry/${master}/${slug}/`,
   porady: '/porady/',
   poradyCat: (k: CategoryKey) => `/porady/${categories[k].slug}/`,
   article: (k: CategoryKey, id: string) => `/porady/${categories[k].slug}/${id}/`,
