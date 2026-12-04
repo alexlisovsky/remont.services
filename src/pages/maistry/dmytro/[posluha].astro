@@ -1,0 +1,229 @@
+---
+// Окрема сторінка послуги майстра Дмитра: генератори, бензопили, бензокоси.
+import Base from '../../../layouts/Base.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Icon from '../../../components/Icon.astro';
+import OtherMasters from '../../../components/OtherMasters.astro';
+import ProblemFinder from '../../../components/ProblemFinder.astro';
+import ProfileHeader from '../../../components/ProfileHeader.astro';
+import { devices } from '../../../data/problems';
+import { poslugy, type Posluha } from '../../../data/dmytro-poslugy';
+import { getArticles } from '../../../lib/articles';
+import { paths, breadcrumbLd } from '../../../lib/paths';
+import { masterByKey } from '../../../lib/masters';
+import { photoFor } from '../../../lib/unsplash';
+import { site } from '../../../lib/site';
+import g from '../../../data/dmytro-google.json';
+
+export function getStaticPaths() {
+  return poslugy.map((p) => ({ params: { posluha: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Posluha };
+
+const m = masterByKey('dmytro');
+const masterPath = paths.master(m.slug);
+const path = paths.posluha(m.slug, p.slug);
+const hero = photoFor(p.hero, 1400, 0.36)!;
+const og = photoFor(p.hero, 1200, 0.525)!;
+const gallery = p.gallery.map((k) => photoFor(k, 800, 0.75)).filter((x) => x !== null);
+const dev = devices.filter((d) => d.id === p.device);
+const all = await getArticles();
+const articles = p.articles.map((id) => all.find((a) => a.id === id)).filter((a) => a !== undefined);
+const reviews = p.reviews.map((i) => g.reviews[i]).filter(Boolean);
+const rating = g.rating.toFixed(1).replace('.', ',');
+const addressLine = `${g.address.street}, ${g.address.city}`;
+const others = poslugy.filter((x) => x.slug !== p.slug);
+
+const steps = [
+  { t: 'Зателефонуйте', d: `Назвіть техніку, модель і що сталося: ${m.phoneDisplay}. Майстер підкаже, чи варто везти.` },
+  { t: 'Привезіть в Ірпінь', d: `${addressLine}. Щодня 09:00–18:00.` },
+  { t: 'Діагностика і ціна', d: 'Майстер знаходить причину й називає ціну до ремонту.' },
+  { t: 'Ремонт і порада', d: 'Забираєте справну техніку і пояснення, як нею користуватися, щоб поломка не повторилась.' },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': site.url + path + '#service',
+    name: p.name,
+    alternateName: p.alsoKnown.split(', '),
+    serviceType: p.name,
+    description: p.answer,
+    url: site.url + path,
+    image: og.og,
+    areaServed: [{ '@type': 'City', name: 'Ірпінь' }, { '@type': 'City', name: 'Буча' }, { '@type': 'City', name: 'Київ' }],
+    provider: {
+      '@type': 'LocalBusiness',
+      '@id': site.url + masterPath + '#business',
+      name: g.placeName,
+      alternateName: m.name,
+      url: site.url + masterPath,
+      telephone: m.phone,
+      address: { '@type': 'PostalAddress', streetAddress: g.address.street, addressLocality: g.address.city, addressRegion: g.address.region, postalCode: g.address.postalCode, addressCountry: g.address.country },
+      geo: { '@type': 'GeoCoordinates', latitude: g.geo.lat, longitude: g.geo.lng },
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: p.name,
+      itemListElement: p.works.map((w) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: w.t, description: w.d } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  breadcrumbLd([
+    { name: 'Головна', href: paths.home },
+    { name: 'Майстри', href: paths.maistry },
+    { name: m.name, href: masterPath },
+    { name: p.name, href: path },
+  ]),
+];
+---
+<Base title={p.title} description={p.description} ogImage={og.og} jsonld={jsonld} call={{ phone: m.phone, label: 'Зателефонувати майстру Дмитру' }} wide>
+  <div class="layout">
+    <aside class="rail" aria-label="Звʼязатися з майстром">
+      <section class="panel">
+        <h2>{p.name}</h2>
+        <p>Зателефонуйте, назвіть модель і опишіть, що сталося. Ціну майстер назве після діагностики.</p>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${m.phone}`}><Icon name="call" size={18} /> {m.phoneDisplay}</a>
+        </div>
+        <p class="rail__meta">{addressLine} · щодня 09:00–18:00</p>
+      </section>
+      <section class="panel">
+        <h2>Інші послуги майстра</h2>
+        {others.map((o) => <a class="row" href={paths.posluha(m.slug, o.slug)}><span><strong>{o.name}</strong></span><Icon name="arrow" size={16} /></a>)}
+        <a class="row" href={masterPath + '#poslugy'}><span><strong>Газонокосарки, мотобури, б/в техніка</strong></span><Icon name="arrow" size={16} /></a>
+      </section>
+      <OtherMasters except="dmytro" />
+    </aside>
+
+    <div class="col">
+      <nav class="crumbs" aria-label="Навігація"><a href={paths.home}>Головна</a> / <a href={paths.maistry}>Майстри</a> / <a href={masterPath}>{m.name}</a></nav>
+      <ProfileHeader
+        cover={hero.src}
+        coverAlt={hero.alt}
+        coverCredit={{ label: hero.credit, href: hero.profile, site: hero.site, siteHref: hero.siteHref }}
+        avatarIcon="wrenches"
+        eyebrow={p.eyebrow}
+        name={p.h1}
+        badges={['Перевірений майстер', `★ ${rating} · ${g.reviewCount} відгуків`, 'ціна після діагностики']}
+        actions={[
+          { href: `tel:${m.phone}`, label: 'Зателефонувати', primary: true, icon: 'call' },
+          { href: masterPath, label: 'Про майстра' },
+        ]}
+        tabs={[
+          { href: '#vidpovid', label: 'Коротко' },
+          { href: '#shcho-stalosia', label: 'Що сталося?' },
+          { href: '#roboty', label: 'Що робимо' },
+          { href: '#vidguky', label: 'Відгуки' },
+          { href: '#faq', label: 'Питання' },
+        ]}
+      />
+
+      <section class="panel" id="vidpovid" aria-labelledby="a-h">
+        <h2 id="a-h">Коротко</h2>
+        <p class="answer">{p.answer}</p>
+        <p class="panel__sub">Ще кажуть: {p.alsoKnown}. {p.brands}</p>
+      </section>
+
+      <div class="panel"><ProblemFinder devices={dev} /></div>
+
+      <section class="panel" id="roboty" aria-labelledby="w-h">
+        <h2 id="w-h"><Icon name="list" /> Що робить майстер</h2>
+        <p class="panel__sub">перелік — за потреби, після діагностики</p>
+        <ul class="works">
+          {p.works.map((w) => <li><h3>{w.t}</h3><p>{w.d}</p></li>)}
+        </ul>
+      </section>
+
+      <div class="gallery">
+        {gallery.map((ph) => (
+          <figure>
+            <img src={ph.src} srcset={ph.srcset} sizes="(min-width: 980px) 390px, 50vw" alt={ph.alt} width="800" height="600" loading="lazy" decoding="async" />
+            <figcaption>Фото: <a href={ph.profile} rel="noopener">{ph.credit}</a> / <a href={ph.siteHref} rel="noopener">{ph.site}</a></figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <section class="panel" aria-labelledby="s-h">
+        <h2 id="s-h">Як це працює</h2>
+        <ol class="steps">
+          {steps.map((s) => <li><strong>{s.t}</strong><span>{s.d}</span></li>)}
+        </ol>
+      </section>
+
+      <section class="panel" id="vidguky" aria-labelledby="rv-h">
+        <h2 id="rv-h"><Icon name="star" /> Відгуки</h2>
+        <p class="panel__sub">{p.reviewsNote} · мовою оригіналу · ★ {rating} на основі {g.reviewCount} оцінок</p>
+        {reviews.map((r) => (
+          <blockquote class="review">
+            <span class="stars" aria-label={`Оцінка ${r.rating} з 5`}>{'★'.repeat(r.rating)}</span>
+            <p>{r.text}</p>
+            <footer><cite>{r.author}</cite> · Google Maps, {r.when}</footer>
+          </blockquote>
+        ))}
+        <p class="more"><a class="btn" href={g.mapsUrl} rel="noopener">Усі відгуки на Google Maps</a></p>
+      </section>
+
+      <section class="panel" id="porady" aria-labelledby="p-h">
+        <h2 id="p-h"><Icon name="book" /> Поради перед ремонтом</h2>
+        <p class="panel__sub">що можна перевірити самому — за інструкціями виробників</p>
+        <div class="cards">{articles.map((a) => <ArticleCard entry={a} />)}</div>
+      </section>
+
+      <section class="panel" id="faq" aria-labelledby="f-h">
+        <h2 id="f-h">Часті питання</h2>
+        {p.faq.map((f) => <details class="row-q"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </section>
+
+      <section class="panel cta" aria-label="Звʼязатися">
+        <h2>Майстер Дмитро, Ірпінь</h2>
+        <p>{addressLine} · щодня 09:00–18:00 · <a href={g.mapsUrl} rel="noopener">маршрут у Google Maps</a></p>
+        <div class="actions">
+          <a class="btn btn--main" href={`tel:${m.phone}`}><Icon name="call" size={18} /> {m.phoneDisplay}</a>
+          <a class="btn soft" href={masterPath}>Усі послуги майстра</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .crumbs { font-size: 13px; color: var(--muted); margin: 0 4px 10px; }
+  .crumbs a { color: inherit; }
+  .answer { font-size: 17px; line-height: 1.55; margin: 6px 0 8px; }
+  .rail__meta { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn.soft, .more .btn { background: var(--soft); }
+  .more { margin: 12px 0 0; }
+  .more .btn { width: 100%; }
+  .works { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  @media (min-width: 640px) { .works { grid-template-columns: 1fr 1fr; } }
+  .works li { background: var(--soft); border-radius: 18px; padding: 14px 16px; }
+  .works h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .works p { margin: 0; font-size: 14px; color: #555; line-height: 1.45; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .gallery figure { margin: 0; position: relative; border-radius: 22px; overflow: hidden; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .gallery figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; background: rgba(0,0,0,.5); color: #fff; padding: 3px 8px; border-radius: 999px; }
+  .gallery figcaption a { color: #fff; }
+  .steps { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+  .steps li { counter-increment: s; background: var(--soft); border-radius: 18px; padding: 12px 16px 12px 52px; position: relative; display: flex; flex-direction: column; gap: 2px; }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .steps span { font-size: 14px; color: #555; }
+  .review { margin: 8px 0 0; background: var(--soft); border-radius: 18px; padding: 14px 16px; }
+  .review p { margin: 6px 0; white-space: pre-line; }
+  .review footer { font-size: 12px; color: var(--muted); }
+  .review cite { font-style: normal; font-weight: 600; color: var(--ink); }
+  .stars { color: #e7a500; letter-spacing: 2px; font-size: 13px; }
+  .row-q { background: var(--soft); border-radius: 18px; padding: 14px 16px; margin-top: 8px; }
+  .row-q summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .row-q summary::after { content: '+'; color: var(--muted); }
+  .row-q[open] summary::after { content: '–'; }
+  .row-q p { margin: 10px 0 0; color: #555; }
+  .cta p a { color: var(--ink); }
+</style>
