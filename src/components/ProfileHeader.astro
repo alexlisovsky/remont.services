@@ -16,11 +16,12 @@ interface Props {
   badges?: string[];
   actions: Act[];
   tabs: { href: string; label: string }[];
+  coverPosition?: string;
 }
-const { cover, coverAlt, coverCredit, avatar, avatarAlt = '', avatarIcon = 'wrench', eyebrow, name, badges = [], actions, tabs } = Astro.props;
+const { cover, coverAlt, coverCredit, avatar, avatarAlt = '', avatarIcon = 'wrench', eyebrow, name, badges = [], actions, tabs, coverPosition } = Astro.props;
 ---
 <header class="profile">
-  <div class="profile__cover">
+  <div class="profile__cover" style={coverPosition ? `--cover-pos: ${coverPosition}` : undefined}>
     {typeof cover === 'string'
       ? <img src={cover} alt={coverAlt} width="1200" height="400" fetchpriority="high" decoding="async" />
       : <Image src={cover} alt={coverAlt} widths={[640, 1000, 1400]} sizes="(min-width: 980px) 790px, 100vw" loading="eager" />}
@@ -75,7 +76,7 @@ const { cover, coverAlt, coverCredit, avatar, avatarAlt = '', avatarIcon = 'wren
   .profile { background: var(--card); border-radius: var(--r); overflow: hidden; margin: 18px 0 8px; }
   .profile__cover { position: relative; height: 150px; background: #ddd; }
   @media (min-width: 640px) { .profile__cover { height: 200px; } }
-  .profile__cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .profile__cover img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cover-pos, center 60%); }
   .profile__credit { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 999px; }
   .profile__credit a { color: inherit; }
   .profile__body { padding: 0 20px; }
